@@ -1,0 +1,102 @@
+{
+ "Sales teams": {
+  "name": "Sales teams",
+  "summary": "Respond to new leads, book meetings, and keep follow-ups moving over messaging and calls, with every conversation connected to the right Salesforce record.",
+  "tags": [
+   "Speed-to-lead",
+   "Meeting confirmations",
+   "Automated follow-ups",
+   "Calling lists"
+  ],
+  "paragraphs": [
+   "When a new inquiry arrives, sales teams need a way to respond without losing the context behind it. Bold Text & Call brings messaging and calling into Salesforce so reps can text a prospect, answer a question, or make a call from the record they already use. Salesforce Flow can trigger an initial message when a lead arrives, while the team takes over the conversation personally. Reps can share product information, confirm meetings, send reminders, and follow up after a demo without keeping separate conversations on personal phones. Messages, replies, and call activity stay connected to the Salesforce record, giving the next rep the history they need before reaching out.",
+   "For larger outreach efforts, teams can select an audience from a list view or report, send relevant updates, and use drip campaigns to keep follow-ups moving. Calling lists help reps work through their next conversations, while AI-suggested replies can draft responses for a person to review and send. Optional AI messaging and voice agents can answer initial questions, qualify interest, book meetings, and hand off to a team member when needed. Consent and opt-out controls support the team's messaging policies, and reporting in Salesforce helps managers review delivery, responses, and calling activity. The BTC team handles installation and setup around your Salesforce workflows."
+  ]
+ },
+ "Healthcare and wellness": {
+  "name": "Healthcare & Wellness",
+  "summary": "Coordinate appointment reminders, confirmations, and general scheduling updates from Salesforce, with communication history connected to the patient record.",
+  "tags": [
+   "Appointment reminders",
+   "Refill nudges",
+   "Intake form links",
+   "Patient communication preferences"
+  ],
+  "paragraphs": [
+   "Healthcare and wellness practices can use Bold Text & Call for appointment reminders, confirmations, and general scheduling updates from Salesforce. Message history stays connected to the relevant record so authorized staff can follow up with context. Teams can direct patients to their practice's approved portal for intake forms or other information that should not be included in a text.",
+   "Use communication preferences, consent records, and opt-out controls to support your practice's messaging policies. Keep routine messages limited to scheduling and logistics; do not include diagnoses, test results, or other sensitive health information in ordinary messages. This website does not claim that a particular product or configuration meets healthcare privacy requirements. Your practice should review applicable requirements, provider agreements, and channel suitability with its privacy and security advisers before use."
+  ]
+ },
+ "Real estate": {
+  "name": "Real Estate",
+  "summary": "Reply to property inquiries the moment they land in Salesforce, and run showings, listings, and follow-ups over text, with every conversation on the lead record.",
+  "tags": [
+   "Instant lead response",
+   "MMS listings & tours",
+   "Showing reminders",
+   "Bulk listing updates"
+  ],
+  "paragraphs": [
+   "In real estate, the agent who replies first usually wins the deal — and most buyers move on within minutes if nobody answers. Bold Text & Call lets agents and brokerages respond to property inquiries the moment they hit Salesforce, with a personalized text instead of a callback that happens hours later. From there, the whole buyer journey runs through messaging: MMS photos and virtual tour links to showcase listings, scheduled reminders for showings and open houses, two-way texting to answer \"is this still available?\" questions, and WhatsApp for overseas or NRI buyers coordinating across time zones. AI-suggested replies help agents answer the same handful of common questions fast, and bulk texting from a filtered list view pushes new listings, price drops, and market updates to the right segment in minutes instead of hours.",
+   "Everything — texts, replies, call logs — stays attached to the lead and property record, so a buyer never has to repeat themselves to whichever agent picks up next. Drip campaigns keep nurturing leads who aren't ready yet (new listings, tips, a nudge before an open house), and ringless voicemail and voice drops let brokerages reach large buyer lists without anyone's phone actually ringing. Property managers use the same tools for rent reminders, maintenance alerts, and inspection updates."
+  ]
+ },
+ "Education": {
+  "name": "Education",
+  "summary": "Reach students where they actually respond: instant inquiry replies, application and deadline nudges, and WhatsApp for international recruiting, all logged to the student record.",
+  "tags": [
+   "Instant inquiry replies",
+   "Application nudges",
+   "WhatsApp recruiting",
+   "24/7 chatbot"
+  ],
+  "paragraphs": [
+   "Students rarely check email, and they almost never answer a call from a number they don't recognize — but they'll read a text within minutes. Admissions teams running Bold Text & Call fire an automatic text the moment an inquiry hits Salesforce, so a student hears back before they've closed the browser tab and moved on to the next school. From there, messaging carries the whole admissions and enrollment lifecycle: application-incomplete nudges, document-collection reminders, counseling confirmations, deadline alerts, and an offer-letter text the same day it's issued instead of buried in an inbox. WhatsApp is especially important for international recruiting — it's the default channel for students across India, Southeast Asia, the Middle East, and Latin America — and supports brochures, campus videos, and application forms as rich media in one thread.",
+   "Once a student enrolls, the same platform handles fee reminders, exam schedules, attendance alerts, event invitations, and emergency closures — all logged to the student record so counselors, faculty, and administrators see one shared history instead of scattered texts on personal phones. A 24/7 chatbot can field routine questions (program details, deadlines, fee amounts) and hand off to a human the moment a conversation needs a real answer."
+  ]
+ },
+ "Legal": {
+  "name": "Legal",
+  "summary": "Turn client texting into firm property: confirmations, deadline reminders, and intake follow-ups that log to the matter record, not someone's personal phone.",
+  "tags": [
+   "Consultation confirmations",
+   "Deadline reminders",
+   "Document-signing follow-ups",
+   "Payment links"
+  ],
+  "paragraphs": [
+   "At most law firms, client communication happens wherever it happens — a paralegal's personal phone, an associate's inbox, a call with no notes attached. The moment that person is out sick or leaves the firm, that history disappears with them. Bold Text & Call fixes that by running client texting through Salesforce itself: every message, from either side of the conversation, logs automatically to the right contact or matter record, visible to the whole team instead of one person's phone. Firms use it for appointment and consultation confirmations, hearing-date and deadline reminders, intake and document-signing follow-ups, on-brand payment links for invoices, and quick surveys or questionnaires to capture case details without a long call.",
+   "Automated drip sequences chase down unsigned engagement letters or missing intake documents on a schedule (a reminder on day two, a second nudge on day five) so nobody has to remember to follow up manually. Because every text lives on the matter record, a firm can answer \"did we ever tell the client that?\" in seconds instead of guessing — which matters for both client trust and defensibility if a dispute ever comes up."
+  ]
+ },
+ "Finance and mortgage": {
+  "name": "Finance & Mortgage",
+  "summary": "Keep clients and borrowers informed with consent-gated messaging, advisor reminders, loan milestone updates, and document follow-ups, all logged to the Salesforce record.",
+  "tags": [
+   "Consent-gated messaging",
+   "Advisor reminders",
+   "Loan milestone updates",
+   "Document follow-ups"
+  ],
+  "paragraphs": [
+   "Financial services firms have historically been slower to adopt texting than other industries, for good reason — every send carries compliance weight (consent, retention, audit trails), and one wrong message isn't hypothetical risk. Bold Text & Call is built for that reality: transaction and fraud alerts that reach a customer the moment something unusual happens (faster than a call that goes to voicemail), appointment reminders for advisor meetings, application and account status updates, and re-engagement texts for clients who've gone quiet. Because every send is gated by a documented consent field on the Salesforce record — no valid consent, no message goes out — compliance isn't a manual review step bolted on afterward, it's built into how the platform actually sends.",
+   "Every message, delivered or replied to, logs automatically with a timestamp, satisfying record-keeping obligations like FINRA Rule 4511 and the UK's FCA SYSC 10A, and exports straight to PDF or Excel for an audit instead of requiring a separate reporting tool. Advisors and institutions use the same platform for market-update sequences to opted-in clients, document requests that unstick a stalled process, and reducing inbound \"just checking in\" call volume by proactively texting status instead of waiting to be asked.",
+   "A mortgage is the biggest purchase most people will ever make, and the process feels like a black box — weeks of silence punctuated by urgent document demands. Bold Text & Call gives loan officers a way to close that gap without adding staff: a personalized text within minutes of a new inquiry (speed-to-lead is everything in mortgage, since borrowers are shopping several lenders at once), milestone-triggered updates as a loan moves from application to clear-to-close, and multi-channel document chasing — SMS first, email for the full checklist, a voice drop for anyone who doesn't respond to either. Text-to-pay links let borrowers pay in one tap instead of logging into a portal, and rate-drop or equity triggers automatically flag refinance opportunities the moment the data supports them.",
+   "Because 10DLC registration and TCPA consent rules apply directly to mortgage texting, every number and campaign is set up to stay compliant from day one — consent captured at application, quiet hours enforced automatically, and a complete, exportable message history on every loan file. Loan officers can even text-enable their existing business landline, so borrowers text the same number that's already on their business card and closing documents."
+  ]
+ },
+ "Insurance": {
+  "name": "Insurance",
+  "summary": "Stop silent lapses with staged renewal reminders, quote follow-ups, and claims status updates, all logged to the policy record.",
+  "tags": [
+   "Renewal reminders",
+   "Quote follow-ups",
+   "Claims updates",
+   "Cross-sell campaigns"
+  ],
+  "paragraphs": [
+   "Policyholders rarely leave because they found a cheaper quote — more often, a renewal reminder never landed, or a claims update took two weeks to show up, and they quietly assumed nobody was paying attention. Bold Text & Call closes that gap for insurance teams running Salesforce: quote confirmations the moment a prospect is still thinking it over, staged renewal and payment reminders (30, 14, and 3 days out, not just once), claims status updates that keep anxious policyholders informed without a call, and document-follow-up texts for anything still outstanding. Chatbots can handle routine coverage questions and eligibility qualification over text around the clock, freeing agents to focus on conversations that actually need a person.",
+   "Claims messaging stays deliberately general — status updates and document requests, never settlement figures or anything that reads like a legal determination in an unsecured text — while everything still logs to the policy record automatically, giving the firm a defensible, timestamped history if a policyholder ever disputes what they were told. Insurers also use bulk, segmented texting to cross-sell related products (life, health, auto) to existing customers based on what they've already purchased."
+  ]
+ }
+}

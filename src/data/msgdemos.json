@@ -1,0 +1,66 @@
+[
+ {
+  "id": "messaging",
+  "tab": "Record messaging",
+  "description": "Text, WhatsApp, or RCS right from any Salesforce record, with every message logged where your team can see it.",
+  "src": "record-messaging-v6.mp4",
+  "title": "Multiple channels. One Salesforce conversation.",
+  "alt": "Record messaging demonstration showing SMS, WhatsApp and RCS messages inside Salesforce.",
+  "cap": "Watch messaging directly from a Salesforce record. Use the player controls to pause, replay or view fullscreen."
+ },
+ {
+  "id": "bulk",
+  "tab": "Bulk messaging",
+  "description": "Text hundreds of contacts at once from any Salesforce list view, report, or campaign, with each message personalized and logged.",
+  "src": "bulk-send-demo-v4.mp4",
+  "title": "Creating a bulk message in Salesforce",
+  "alt": "Bulk messaging product demonstration",
+  "testId": "video-bulk-messaging",
+  "cap": "Choose your audience from any Salesforce list view or report, then select the number, channel and message. Watch the demonstration, pause or replay it, or open a larger view."
+ },
+ {
+  "id": "automated-ai",
+  "tab": "AI automated replies",
+  "description": "Answer every lead in seconds, accurately from your own knowledge base, so your team can focus on closing.",
+  "src": "ai-automated-replies-v2.mp4",
+  "title": "AI automated replies from your knowledge base",
+  "alt": "AI SMS agent demonstration showing automated messaging replies for any industry.",
+  "cap": "Watch an AI messaging agent respond using your knowledge base. These agents can be configured for any industry."
+ },
+ {
+  "id": "ai",
+  "tab": "AI suggested replies",
+  "description": "Can't find the right words? Use AI to suggest a reply BEFORE sending",
+  "src": "ai-suggested-replies-v2.mp4",
+  "title": "AI suggested replies in the composer",
+  "alt": "AI suggested replies demonstration in the Salesforce message composer.",
+  "cap": "Watch AI suggest a reply for your team to review, edit and send."
+ },
+ {
+  "id": "conversation-analysis",
+  "tab": "Conversational Summary/Analysis",
+  "description": "Turn messaging conversations into clear summaries and actionable insights, without leaving Salesforce.",
+  "src": "ai-conversation-analysis-v2.mp4",
+  "title": "Conversational Summary/Analysis",
+  "alt": "AI conversation summary and analysis demonstration inside Salesforce.",
+  "cap": "See an AI-generated summary and analysis of a messaging conversation in Salesforce."
+ },
+ {
+  "id": "flow",
+  "tab": "Flow automation",
+  "description": "Send the right text automatically when anything changes in Salesforce: new lead, status update, missed appointment.",
+  "src": "flow-automation-v1.mp4",
+  "title": "Flow automation in Salesforce",
+  "alt": "360SMS Flow Automation product demonstration.",
+  "cap": "Watch automated messaging workflows in Salesforce. Pause, replay or open a larger view using the player controls."
+ },
+ {
+  "id": "agent-example",
+  "tab": "Industry Example: Real Estate",
+  "description": "One real estate example. Configure messaging agents for any industry with your knowledge base and workflows.",
+  "src": "ai-messaging-real-estate-demo-v3.mp4",
+  "title": "Industry Example: Real Estate",
+  "alt": "AI SMS messaging agent demonstration: a real estate industry example",
+  "cap": "This is one example, not a limit: AI messaging agents can be configured for any industry."
+ }
+]

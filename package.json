@@ -1,0 +1,11 @@
+{
+  "name": "boldtextcall-site",
+  "private": true,
+  "type": "module",
+  "description": "Static rebuild of boldtextcall.com. No runtime dependencies.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/check.mjs",
+    "serve": "node src/serve.mjs 8080"
+  }
+}
