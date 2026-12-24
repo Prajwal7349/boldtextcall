@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 535" width="760" height="535" role="img" aria-labelledby="t t-d">
+  <title id="t">Sample RCS appointment flow &amp; fallback</title>
+  <desc id="t-d">Build the plain SMS fallback first, then upgrade supported devices with rich cards.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="534" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · DELIVERY FLOW</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Sample RCS appointment flow &amp; fallback</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Build the plain SMS fallback first, then upgrade supported devices with rich cards.</text>
+  <rect x="172" y="114" width="416" height="52" rx="26" fill="#0c2f3e"/>
+  <text x="380.0" y="145" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Can recipient&#x27;s device receive RCS?</text>
+  <path d="M380.0 166 V178 M202 178 H558 M202 178 V188 M558 178 V188" fill="none" stroke="#0a5c80" stroke-width="2"/>
+  <rect x="32" y="188" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="46" y="214">Yes — supported phone &amp; carrier</tspan></text>
+  <text x="46" y="235" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80">→ Send rich RCS card</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="257">Title, time/location, map image +</tspan><tspan x="46" y="275">Confirm / Reschedule / Directions</tspan><tspan x="46" y="293">buttons.</tspan></text>
+  <rect x="388" y="188" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="402" y="214">No — unsupported or offline</tspan></text>
+  <text x="402" y="235" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80">→ Fall back to plain SMS</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="257">&quot;Your visit is {Date} at {Time}.</tspan><tspan x="402" y="275">Reply C to confirm or R to</tspan><tspan x="402" y="293">reschedule.&quot;</tspan></text>
+  <rect x="32" y="335" width="340" height="117" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="46" y="361">Tap &quot;Confirm&quot; (or reply C)</tspan></text>
+  <text x="46" y="382" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80">→ Update Salesforce record</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="404">Mark appointment confirmed</tspan><tspan x="46" y="422">automatically on the record.</tspan></text>
+  <rect x="388" y="335" width="340" height="117" rx="12" fill="#fdf1ef" stroke="#f3c3bd"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="402" y="361">Tap &quot;Reschedule&quot; (or reply R)</tspan></text>
+  <text x="402" y="382" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#7a271a">→ Open booking / alert staff</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="404">Route to booking link or staff queue</tspan><tspan x="402" y="422">for follow-up.</tspan></text>
+  <rect x="32" y="468" width="696" height="41" rx="10" fill="#e7f3f7"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="48" y="490">Always write the SMS fallback first so every recipient gets a clear, working message.</tspan></text>
+</svg>

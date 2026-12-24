@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 555" width="760" height="555" role="img" aria-labelledby="t t-d">
+  <title id="t">Marketing or transactional? Check wording</title>
+  <desc id="t-d">Adding a promotional offer can shift a service message into the marketing category.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="554" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · MESSAGE CATEGORY</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Marketing or transactional? Check wording</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Adding a promotional offer can shift a service message into the marketing category.</text>
+  <rect x="172" y="114" width="416" height="52" rx="26" fill="#0c2f3e"/>
+  <text x="380.0" y="145" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Does the message include a promotion or offer?</text>
+  <path d="M380.0 166 V178 M202 178 H558 M202 178 V188 M558 178 V188" fill="none" stroke="#0a5c80" stroke-width="2"/>
+  <rect x="32" y="188" width="340" height="136" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="46" y="214">&quot;Your appointment is tomorrow at 2</tspan><tspan x="46" y="233">p.m.&quot;</tspan></text>
+  <text x="46" y="254" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80">→ Service / transactional</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="276">Purely about something the person</tspan><tspan x="46" y="294">already booked.</tspan></text>
+  <rect x="388" y="188" width="340" height="136" rx="12" fill="#fdf1ef" stroke="#f3c3bd"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="402" y="214">&quot;Your appointment is tomorrow.</tspan><tspan x="402" y="233">Save 10%...&quot;</tspan></text>
+  <text x="402" y="254" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#7a271a">→ Marketing (higher bar)</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="276">Adding a discount pushes a reminder</tspan><tspan x="402" y="294">into marketing.</tspan></text>
+  <rect x="32" y="336" width="340" height="117" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="46" y="362">&quot;Your quote is ready.&quot;</tspan></text>
+  <text x="46" y="383" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80">→ Service / transactional</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="405">Directly responds to a customer</tspan><tspan x="46" y="423">request.</tspan></text>
+  <rect x="388" y="336" width="340" height="117" rx="12" fill="#fdf1ef" stroke="#f3c3bd"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="402" y="362">&quot;Our spring sale starts Friday.&quot;</tspan></text>
+  <text x="402" y="383" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#7a271a">→ Marketing (higher bar)</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="405">Promotional outreach — separate opt-</tspan><tspan x="402" y="423">in required.</tspan></text>
+  <rect x="32" y="469" width="696" height="60" rx="10" fill="#e7f3f7"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="48" y="491">Keep reminders clean and put offers in separate messages. Ask counsel which category and</tspan><tspan x="48" y="510">consent rule applies.</tspan></text>
+</svg>

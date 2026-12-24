@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 621" width="760" height="621" role="img" aria-labelledby="t t-d">
+  <title id="t">Three ways to add messaging to Salesforce</title>
+  <desc id="t-d">Compare setup ownership, time to first text, risk and best fit.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="620" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">WHITEPAPER · COMPARISON</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Three ways to add messaging to Salesforce</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Compare setup ownership, time to first text, risk and best fit.</text>
+  <rect x="32" y="114" width="696" height="46" rx="10" fill="#0c2f3e"/>
+  <rect x="32" y="150" width="696" height="10" fill="#0c2f3e"/>
+  <text x="44" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Dimension</text>
+  <text x="196" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Route 1: Build</text>
+  <text x="376" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Route 2: Self-install</text>
+  <text x="556" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#8ed8f8">Route 3: Partner</text>
+  <rect x="32" y="160" width="696" height="66" fill="#ffffff"/>
+  <rect x="544" y="160" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="160" x2="728" y2="160" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="187">What you get</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="187">Code you control on</tspan><tspan x="196" y="206">an API</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="187">Packaged AppExchange</tspan><tspan x="376" y="206">app</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="187">App installed &amp;</tspan><tspan x="556" y="206">supported by partner</tspan></text>
+  <rect x="32" y="226" width="696" height="66" fill="#f8fbfc"/>
+  <rect x="544" y="226" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="226" x2="728" y2="226" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="253">Who sets up</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="253">Developers &amp; admin</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="253">Your admin</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="253">Partner with your</tspan><tspan x="556" y="272">admin</tspan></text>
+  <rect x="32" y="292" width="696" height="66" fill="#ffffff"/>
+  <rect x="544" y="292" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="292" x2="728" y2="292" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="319">Time to first</tspan><tspan x="44" y="338">text</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="319">Longest (build +</tspan><tspan x="196" y="338">register)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="319">Shorter (install +</tspan><tspan x="376" y="338">register)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="319">Depends on</tspan><tspan x="556" y="338">registration &amp; scope</tspan></text>
+  <rect x="32" y="358" width="696" height="66" fill="#f8fbfc"/>
+  <rect x="544" y="358" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="358" x2="728" y2="358" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="385">Main risk</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="385">Unbudgeted upkeep &amp;</tspan><tspan x="196" y="404">gaps</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="385">Stalled when admin</tspan><tspan x="376" y="404">time ends</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="385">Service cost; check</tspan><tspan x="556" y="404">scope</tspan></text>
+  <rect x="32" y="424" width="696" height="66" fill="#ffffff"/>
+  <rect x="544" y="424" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="424" x2="728" y2="424" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="451">Fits best</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="451">Unusual needs + dev</tspan><tspan x="196" y="470">team</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="451">Simple use case +</tspan><tspan x="376" y="470">admin time</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="451">Small/mid teams, no</tspan><tspan x="556" y="470">spare dev</tspan></text>
+  <rect x="32" y="490" width="696" height="66" fill="#f8fbfc"/>
+  <rect x="544" y="490" width="184" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="490" x2="728" y2="490" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="517">Watch for</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="196" y="517">Opt-out, retries,</tspan><tspan x="196" y="536">inbox</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="376" y="517">Registration &amp;</tspan><tspan x="376" y="536">permissions</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="556" y="517">Vague scope &amp; support</tspan><tspan x="556" y="536">terms</tspan></text>
+  <rect x="32" y="114" width="696" height="442" rx="10" fill="none" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="582">Bold Text &amp; Call sells Route 3 (installing, configuring and supporting 360SMS).</tspan></text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 471" width="760" height="471" role="img" aria-labelledby="t t-d">
+  <title id="t">Fields a consent record needs</title>
+  <desc id="t-d">Store consent proof on Lead and Contact records — and copy on conversion.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="470" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">WHITEPAPER · CONSENT EVIDENCE</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Fields a consent record needs</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Store consent proof on Lead and Contact records — and copy on conversion.</text>
+  <path d="M244 151.0 C262 151.0, 262 262.0, 280 262.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M244 225.0 C262 225.0, 262 262.0, 280 262.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M244 299.0 C262 299.0, 262 262.0, 280 262.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M244 373.0 C262 373.0, 262 262.0, 280 262.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M480 262.0 C498 262.0, 498 151.0, 516 151.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M480 262.0 C498 262.0, 498 225.0, 516 225.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M480 262.0 C498 262.0, 498 299.0, 516 299.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <path d="M480 262.0 C498 262.0, 498 373.0, 516 373.0" fill="none" stroke="#18a0db" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <rect x="32" y="120" width="212" height="62" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text x="46" y="146" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Phone number</text>
+  <text x="46" y="166" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#5f7077">Consent attaches to number</text>
+  <rect x="32" y="194" width="212" height="62" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text x="46" y="220" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Date &amp; time</text>
+  <text x="46" y="240" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#5f7077">With stated time zone</text>
+  <rect x="32" y="268" width="212" height="62" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text x="46" y="294" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Method</text>
+  <text x="46" y="314" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#5f7077">Form, paper, verbal, SMS</text>
+  <rect x="32" y="342" width="212" height="62" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <text x="46" y="368" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Wording shown</text>
+  <text x="46" y="388" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#5f7077">Exact text seen or heard</text>
+  <rect x="516" y="120" width="212" height="62" rx="10" fill="#e7f3f7" stroke="#d7e3ea"/>
+  <text x="530" y="146" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Wording version</text>
+  <text x="530" y="166" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#344b54">Which version applied</text>
+  <rect x="516" y="194" width="212" height="62" rx="10" fill="#e7f3f7" stroke="#d7e3ea"/>
+  <text x="530" y="220" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Source detail</text>
+  <text x="530" y="240" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#344b54">URL, campaign, rep or ID</text>
+  <rect x="516" y="268" width="212" height="62" rx="10" fill="#e7f3f7" stroke="#d7e3ea"/>
+  <text x="530" y="294" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Status</text>
+  <text x="530" y="314" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#344b54">Opted in / out / unknown</text>
+  <rect x="516" y="342" width="212" height="62" rx="10" fill="#e7f3f7" stroke="#d7e3ea"/>
+  <text x="530" y="368" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#103746">Status date</text>
+  <text x="530" y="388" font-family="'DM Sans', system-ui, sans-serif" font-size="14" fill="#344b54">Last change timestamp</text>
+  <rect x="280" y="195.0" width="200" height="134" rx="16" fill="#0c2f3e" stroke="#8ed8f8" stroke-width="2"/>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle"><tspan x="380.0" y="243.0">Consent Record</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#8ed8f8" text-anchor="middle"><tspan x="380.0" y="291.0">On Lead &amp; Contact</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="432">Record-triggered Flows should check consent before sending and handle errors cleanly.</tspan></text>
+</svg>
