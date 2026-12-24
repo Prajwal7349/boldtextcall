@@ -14,9 +14,9 @@
       e.preventDefault();
       t.textContent = a.dataset.title || 'Product demo';
       v.poster = a.dataset.poster || a.getAttribute('href').replace(/\.mp4$/, '-poster.webp'); v.src = a.href; dl.href = a.href;
-      // English captions (WebVTT) sit next to each video, on by default (god, BTC-9). Added only for /media/ clips with a .vtt.
+      // English captions (WebVTT) sit next to each video, off by default: the picture already has burned-in captions (god, BTC-9). Added only for /media/ clips with a .vtt.
       $$('track', v).forEach(x => x.remove());
-      if (/^\/media\/.+\.mp4$/.test(a.getAttribute('href'))) { const tr = d.createElement('track'); tr.kind = 'captions'; tr.srclang = 'en'; tr.label = 'English'; tr.default = true; tr.src = a.getAttribute('href').replace(/\.mp4$/, '.vtt'); v.appendChild(tr); }
+      if (/^\/media\/.+\.mp4$/.test(a.getAttribute('href'))) { const tr = d.createElement('track'); tr.kind = 'captions'; tr.srclang = 'en'; tr.label = 'English'; tr.src = a.getAttribute('href').replace(/\.mp4$/, '.vtt'); v.appendChild(tr); }
       v.setAttribute('aria-label', a.dataset.title || 'Product demo');
       $('#vd-desc', vd).textContent = (a.dataset.desc ? a.dataset.desc + ' ' : '') + 'Narrated demo. English captions are available from the player.';
       vd.showModal(); v.play().catch(() => {});

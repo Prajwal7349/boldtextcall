@@ -56,7 +56,7 @@ for (const dir of ['pages', 'whitepapers', 'guides', 'ebooks']) {
   for (const f of fs.readdirSync(dp).filter(f => f.endsWith('.md'))) {
     const src = fs.readFileSync(path.join(dp, f), 'utf8'), { data, body } = frontMatter(src);
     const url = String(data.url || '').replace(SITE, '') || null; if (!url || !META[url]) { console.warn(`content-v2/${dir}/${f}: url "${data.url}" not in ia-v2.csv, skipped`); continue; }
-    const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[(?:CLIENT )?VERIFY/g) || []).length;
+    const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[(?:CLIENT )?VERIFY/gi) || []).length;
     const why = data.status ? `status: ${data.status}` : verify ? `${verify} [VERIFY] note(s)` : '';
     // In DRAFTS mode a draft renders in full (banner, noindex, not in the sitemap); in production it gets a placeholder.
     V2[url] = { data, body, file: `content-v2/${dir}/${f}`, ready: !why || DRAFTS, draft: !!why, why };
@@ -620,7 +620,7 @@ const ovBody = `
 <a class="back" href="/" style="color:var(--sky)">← Back to home</a>
 <h1 id="ov-h1" class="h2">See it working in Salesforce.</h1>
 <p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds. Bold Text &amp; Call is powered by 360SMS: our team installs, configures and supports it in your Salesforce org.</p>
-<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"><track kind="captions" src="${vtt('product-overview-v2.mp4')}" srclang="en" label="English" default></video></div>
+<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"><track kind="captions" src="${vtt('product-overview-v2.mp4')}" srclang="en" label="English"></video></div>
 <p class="note" id="ov-desc">A 2 minute 42 second narrated walkthrough of messaging, calling and automation inside Salesforce. English captions are available from the player. Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
 </div></section>
 <section class="sec" aria-labelledby="ov-cta"><div class="wrap" style="max-width:1000px"><div class="band"><div><h2 id="ov-cta">Want this in your org?</h2><p>We will walk through it with your own Salesforce use case.</p></div>${book()}</div>
@@ -724,9 +724,13 @@ if (FIX_LOG.length !== TEXT_FIXES.length) throw new Error(`text fixes: ${FIX_LOG
 const V2_LOG = [];
 const routeLabel = r => r === '/pricing' ? 'the pricing page' : r === '/contact' ? 'our contact page' : r.startsWith('/blog/') && CARDS[r.slice(6)] ? CARDS[r.slice(6)].h.replace(/&amp;/g, '&') : null;
 const linkRoutes = md => md.replace(/(^|[\s"“])(\/(?:pricing|contact|blog\/[a-z0-9-]+))(?=[\s.,;:)!?"”]|$)/gm, (m, pre, r) => { const l = routeLabel(r); return l ? `${pre}[${l}](${r})` : m; });
-const markVerify = html => html.replace(/\[(CLIENT )?VERIFY(?::?\s*([^\]]*))?\]/g, (m, c, t) => `<mark class="verify">${c ? 'Client verify' : 'Verify'}${t ? ': ' + t.trim() : ''}</mark>`);
+const VERIFY_RE = /\[(CLIENT )?VERIFY(?::?\s*([^\]]*))?\]/gi;
+const verifyText = (c, t) => `${c ? 'Client verify' : 'Verify'}${t ? ': ' + t.trim() : ''}`;
+const markVerify = html => html.replace(VERIFY_RE, (m, c, t) => `<mark class="verify">${verifyText(c, t)}</mark>`);
+// JSON-LD in a draft carries the same words as the visible marker (AEO pass 2 #11).
+const ldVerify = o => typeof o === 'string' ? o.replace(VERIFY_RE, (m, c, t) => verifyText(c, t)) : Array.isArray(o) ? o.map(ldVerify) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ldVerify(v)])) : o;
 const draftBanner = e => e && e.draft ? `<p class="draft-banner" role="note"><b>Draft: not yet approved.</b> ${esc(e.why)}. Preview only: not indexed, not in the sitemap.</p>` : '';
-const publish = (e, p) => e && e.draft ? page({ ...p, noindex: true, body: draftBanner(e) + markVerify(p.body) }) : add(p);
+const publish = (e, p) => e && e.draft ? page({ ...p, noindex: true, body: draftBanner(e) + markVerify(p.body), nodes: ldVerify(p.nodes) }) : add(p);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const crumbList = url => { const m = META[url]; const parts = [['Home', '/']];
   if (url.startsWith('/resources')) { parts.push(['Resources', '/resources']); const t = url.split('/')[2]; if (t && TYPE[t]) parts.push([TYPE[t][1], `/resources/${t}`]); }
