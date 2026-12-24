@@ -166,3 +166,12 @@ body.drawer-open{overflow:hidden}
 @media(max-width:1000px){.site-footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.site-footer .cols{grid-template-columns:1fr}}
 .dark .score{color:var(--sky)}
+/* draft preview mode (DRAFTS=1) */
+.draft-banner{position:sticky;top:80px;z-index:9;margin:0;padding:10px 24px;background:var(--warn-bg);border-bottom:1px solid var(--warn-line);color:var(--warn-ink);font-size:.9375rem;text-align:center}
+@media(max-width:1279px){.draft-banner{top:72px}}
+mark.verify{background:#fff3c4;color:#5c4200;border-radius:4px;padding:1px 6px;font:500 .75em/1.4 var(--mono);box-shadow:inset 0 0 0 1px #e8c95a}
+.draft-tag{position:absolute;margin:10px;padding:4px 8px;border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font:600 .75rem var(--mono)}
+.cards.res a{position:relative}
+/* writers use blockquotes for notes and disclaimers: render as a callout, not a pull quote */
+.prose-v2 blockquote,.longform .post blockquote{font:400 1.0625rem/1.6 var(--sans);color:var(--body);background:#fff;border-left:4px solid var(--link);padding:14px 20px;border-radius:0 12px 12px 0;box-shadow:0 0 0 1px var(--line)}
+.prose-v2 blockquote p,.longform .post blockquote p{font:inherit;color:inherit}

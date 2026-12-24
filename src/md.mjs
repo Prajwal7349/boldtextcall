@@ -34,6 +34,7 @@ export const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')
 
 // Returns { html, headings: [{level, text, id}], faq: [[q, answerHtml]] }.
 export function markdown(body) {
+  const usedLabels = new Set();
   body = body.replace(/<!--[\s\S]*?-->/g, '');
   const lines = body.split(/\r?\n/), out = [], headings = [], ids = new Set(), faq = [];
   const uid = t => { let id = slugify(t), n = 2; while (ids.has(id)) id = slugify(t) + '-' + n++; ids.add(id); return id; };
@@ -61,8 +62,13 @@ export function markdown(body) {
       const rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
       const cells = r => r.replace(/^\||\|\s*$/g, '').split('|').map(c => c.trim());
       const head = cells(rows[0]), bodyRows = rows.slice(/^\|[\s:|-]+\|?\s*$/.test(rows[1] || '') ? 2 : 1).map(cells);
-      const label = headings.length ? headings[headings.length - 1].text : head.join(', ');
-      emit(`<section class="table" tabindex="0" aria-label="${esc(label)}"><table><thead><tr>${head.map(c => `<th scope="col">${inline(c)}</th>`).join('')}</tr></thead><tbody>${bodyRows.map(r => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`);
+      // Table label: nearest heading; when that repeats (e.g. "What fits" in every chapter), prefix the chapter (h2).
+      const near = headings.length ? headings[headings.length - 1] : null, h2 = [...headings].reverse().find(h => h.level === 2);
+      let label = near ? near.text : head.join(', ');
+      if (near && h2 && near !== h2) label = `${h2.text}: ${near.text}`;
+      for (let n = 2; usedLabels.has(label); n++) label = label.replace(/ \(\d+\)$/, '') + ` (${n})`;
+      usedLabels.add(label);
+      emit(`<section class="table" tabindex="0" aria-label="${esc(label)}"><table><thead><tr>${head.map(c => c.trim() ? `<th scope="col">${inline(c)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${bodyRows.map(r => `<tr>${r.map((c, j) => j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`);
       continue;
     }
     if (/^>\s?/.test(l)) { const buf = []; while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, '')); emit(`<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`); continue; }

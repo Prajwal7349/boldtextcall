@@ -4,3 +4,6 @@ node_modules/
 .env.*
 .replit
 node_modules/
+media-src/
+media-tools/
+preview/

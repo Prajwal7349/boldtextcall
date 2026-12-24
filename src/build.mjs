@@ -7,7 +7,11 @@ import { frontMatter, markdown as mdRender, inline as mdInline, plain as plainTe
 import { applyBlogEdits, applyTextFixes, fixCrumbs, LINK_EDITS, FAQ_EDITS, TEXT_FIXES } from './blog-edits.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const OUT = path.join(ROOT, 'site');
+// DRAFTS=1 (the local preview, src/preview.mjs) renders every draft in full into preview/; the default production build writes site/.
+const DRAFTS = process.env.DRAFTS === '1';
+const OUT = path.join(ROOT, DRAFTS ? 'preview' : 'site');
+// The preview reuses site/'s static assets (fonts, brand, product, team, blog images); pages are rebuilt.
+if (DRAFTS) fs.cpSync(path.join(ROOT, 'site'), OUT, { recursive: true, filter: f => !/\.html$|[\/]media[\/]?/.test(f.slice(ROOT.length)) || /[\/]blog[\/]images/.test(f) });
 const SRC = path.join(ROOT, 'src');
 const BLOG_SRC = '/Users/admin/boldtextcall/publish/blog';
 const SITE = 'https://boldtextcall.com';
@@ -52,10 +56,10 @@ for (const dir of ['pages', 'whitepapers', 'guides', 'ebooks']) {
   for (const f of fs.readdirSync(dp).filter(f => f.endsWith('.md'))) {
     const src = fs.readFileSync(path.join(dp, f), 'utf8'), { data, body } = frontMatter(src);
     const url = String(data.url || '').replace(SITE, '') || null; if (!url || !META[url]) { console.warn(`content-v2/${dir}/${f}: url "${data.url}" not in ia-v2.csv, skipped`); continue; }
-    const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[VERIFY/g) || []).length;
+    const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[(?:CLIENT )?VERIFY/g) || []).length;
     const why = data.status ? `status: ${data.status}` : verify ? `${verify} [VERIFY] note(s)` : '';
-    // V2_PREVIEW=1 renders drafts too (local review only; never commit that build: drafts carry [VERIFY]).
-    V2[url] = { data, body, file: `content-v2/${dir}/${f}`, ready: !why || process.env.V2_PREVIEW === '1', why };
+    // In DRAFTS mode a draft renders in full (banner, noindex, not in the sitemap); in production it gets a placeholder.
+    V2[url] = { data, body, file: `content-v2/${dir}/${f}`, ready: !why || DRAFTS, draft: !!why, why };
   }
 }
 const json = f => JSON.parse(fs.readFileSync(path.join(SRC, 'data', f), 'utf8'));
@@ -243,7 +247,7 @@ const TYPE = { whitepapers: ['Whitepaper', 'Whitepapers'], guides: ['Guide', 'Gu
 const cover = url => { const n = url.split('/').pop(); return fs.existsSync(path.join(OG_DIR, 'v2', n + '.png')) ? `/og/v2/${n}.png` : null; };
 const BLOG_TOPIC = s => /10dlc|personal-phones|pricing|implementation/.test(s) ? 'Setup and compliance' : /cti|dialer|voice/.test(s) ? 'Calling' : 'Messaging';
 const blogCard = s => CARDS[s] ? `<li data-format="blog"><a href="/blog/${s}"><img src="/blog/images/${s}-0-card.webp" width="800" height="420" alt="" loading="lazy" decoding="async"><div><p class="fmt">Blog · ${BLOG_TOPIC(s)}</p><h3>${CARDS[s].h}</h3><p>${CARDS[s].p}</p></div></a></li>` : '';
-const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}"><img src="${cover(u) || '/og/v2/resources.png'}" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a></li>`; };
+const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}">${V2[u] && V2[u].draft ? '<span class="draft-tag">Draft</span>' : ''}<img src="${cover(u) || '/og/v2/resources.png'}" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a></li>`; };
 
 const footer = () => `<footer class="site-footer"><div class="wrap">
 <div class="cols">
@@ -613,7 +617,7 @@ const ovBody = `
 <a class="back" href="/" style="color:var(--sky)">← Back to home</a>
 <h1 id="ov-h1" class="h2">See it working in Salesforce.</h1>
 <p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds. Bold Text &amp; Call is powered by 360SMS: our team installs, configures and supports it in your Salesforce org.</p>
-<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"><track kind="captions" src="${vtt('product-overview-v2.mp4')}" srclang="en" label="English"></video></div>
+<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"><track kind="captions" src="${vtt('product-overview-v2.mp4')}" srclang="en" label="English" default></video></div>
 <p class="note" id="ov-desc">A 2 minute 42 second narrated walkthrough of messaging, calling and automation inside Salesforce. English captions are available from the player. Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
 </div></section>
 <section class="sec" aria-labelledby="ov-cta"><div class="wrap" style="max-width:1000px"><div class="band"><div><h2 id="ov-cta">Want this in your org?</h2><p>We will walk through it with your own Salesforce use case.</p></div>${book()}</div>
@@ -715,6 +719,9 @@ console.log(EDIT_LOG.map(e => e.join(' | ')).join('\n'));
 if (FIX_LOG.length !== TEXT_FIXES.length) throw new Error(`text fixes: ${FIX_LOG.length} of ${TEXT_FIXES.length}`);
 // ---------- V2 PAGES (BTC-9): templates from research/THEME-RESEARCH.md + wireframes ----------
 const V2_LOG = [];
+const markVerify = html => html.replace(/\[(CLIENT )?VERIFY(?::?\s*([^\]]*))?\]/g, (m, c, t) => `<mark class="verify">${c ? 'Client verify' : 'Verify'}${t ? ': ' + t.trim() : ''}</mark>`);
+const draftBanner = e => e && e.draft ? `<p class="draft-banner" role="note"><b>Draft: not yet approved.</b> ${esc(e.why)}. Preview only: not indexed, not in the sitemap.</p>` : '';
+const publish = (e, p) => e && e.draft ? page({ ...p, noindex: true, body: draftBanner(e) + markVerify(p.body) }) : add(p);
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const crumbList = url => { const m = META[url]; const parts = [['Home', '/']];
   if (url.startsWith('/resources')) { parts.push(['Resources', '/resources']); const t = url.split('/')[2]; if (t && TYPE[t]) parts.push([TYPE[t][1], `/resources/${t}`]); }
@@ -775,8 +782,8 @@ ${extraAfter}${b.html}
 ${kind === 'industry' || kind === 'solution' ? relatedStrip(slug) : ''}${kind === 'industry' ? otherIndustries(slug) : ''}
 ${endCta(b.end ? b.end.h : 'See it running in your Salesforce org', b.end ? (b.end.body.match(/<p>([\s\S]*?)<\/p>/) || [])[1] : 'Short walkthrough tailored to your team.')}`;
   const updated = String(e.data.updated || e.data.date || TODAY).slice(0, 10);
-  add({ url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, pageLd(url, kind === 'hub' ? 'CollectionPage' : 'WebPage'), crumbs(crumbList(url)), ...faqLdNode(faq)] });
-  V2_LOG.push([url, 'published', e.file]);
+  publish(e, { url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, pageLd(url, kind === 'hub' ? 'CollectionPage' : 'WebPage'), crumbs(crumbList(url)), ...faqLdNode(faq)] });
+  V2_LOG.push([url, e.draft ? 'DRAFT preview (noindex, not in sitemap)' : 'published', e.file]);
 }
 // Long-form (whitepaper, guide, e-book): split hero with format pill and print button, sticky chapter TOC, related strip.
 function v2Doc(url) {
@@ -801,8 +808,8 @@ ${html}
 ${endCta('See it running in your Salesforce org', 'Short walkthrough tailored to your team.')}
 <p class="print-url">Online version: ${SITE}${url}</p>`;
   const art = { '@type': 'Article', '@id': `${SITE}${url}#article`, headline: m.h1, description: m.desc, datePublished: date, dateModified: updated, inLanguage: 'en-US', author: { '@type': 'Organization', name: e.data.author || 'Bold Text & Call team', url: `${SITE}/our-team` }, publisher: { '@id': ORG['@id'] }, mainEntityOfPage: `${SITE}${url}`, articleSection: TYPE[t][0], wordCount: words, ...(cover(url) ? { image: SITE + cover(url) } : {}) };
-  add({ url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, art, crumbs(crumbList(url)), ...faqLdNode(faq)] });
-  V2_LOG.push([url, 'published', e.file]);
+  publish(e, { url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, art, crumbs(crumbList(url)), ...faqLdNode(faq)] });
+  V2_LOG.push([url, e.draft ? 'DRAFT preview (noindex, not in sitemap)' : 'published', e.file]);
 }
 // Resource hubs: format cards with counts, format filter (site.js; without JS every card shows), card grid, then the writer's copy.
 function v2Hub(url) {
@@ -847,7 +854,7 @@ console.log(V2_LOG.map(x => x.join(' | ')).join('\n'));
 
 // ---------- demo videos (BTC-2/BTC-9): media-out/*.mp4 + *.vtt -> site/media/ ----------
 if (fs.existsSync(MEDIA_SRC)) { fs.mkdirSync(path.join(OUT, 'media'), { recursive: true });
-  for (const f of fs.readdirSync(MEDIA_SRC).filter(f => /\.(mp4|vtt)$/.test(f))) { const a = path.join(MEDIA_SRC, f), b = path.join(OUT, 'media', f); if (!fs.existsSync(b) || fs.statSync(b).size !== fs.statSync(a).size) fs.copyFileSync(a, b); } }
+  for (const f of fs.readdirSync(MEDIA_SRC).filter(f => /\.(mp4|vtt)$|-poster\.(webp|jpg)$/.test(f))) { const a = path.join(MEDIA_SRC, f), b = path.join(OUT, 'media', f); if (!fs.existsSync(b) || fs.statSync(b).size !== fs.statSync(a).size) fs.copyFileSync(a, b); } }
 
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>

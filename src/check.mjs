@@ -1,6 +1,8 @@
 // Checks site/: node src/check.mjs. No dependencies. Exit code 1 on any failure.
 import fs from 'fs'; import path from 'path';
-const ROOT = new URL('../site/', import.meta.url).pathname, SITE = 'https://boldtextcall.com';
+const ROOT = new URL(`../${process.argv[2] === 'preview' ? 'preview' : 'site'}/`, import.meta.url).pathname, SITE = 'https://boldtextcall.com';
+// In the DRAFTS preview, pages with the draft banner show [VERIFY] markers on purpose; production (site/) never has the banner.
+const isDraft = h => process.argv[2] === 'preview' && /class="draft-banner"/.test(h);
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(ROOT);
 const urlOf = f => { const r = '/' + path.relative(ROOT, f).replace(/\.html$/, ''); return r === '/index' ? '/' : r; };
 const fileOf = u => { if (u === '/') return path.join(ROOT, 'index.html'); const a = path.join(ROOT, u); if (fs.existsSync(a) && fs.statSync(a).isFile()) return a; return fs.existsSync(a + '.html') ? a + '.html' : null; };
@@ -34,12 +36,12 @@ for (const f of files) {
   if (!/<a class="skip" href="#main"/.test(h) || !/<main id="main"/.test(h)) bad(u, 'skip link or main landmark');
   if (!/<html lang="en-US">/.test(h)) bad(u, 'lang');
   const types = [];
-  for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { const o = JSON.parse(j); (o['@graph'] || [o]).forEach(n => types.push(n['@type'])); if (/VERIFY|<!--/.test(j)) bad(u, 'VERIFY or comment in JSON-LD'); } catch (e) { bad(u, 'JSON-LD parse: ' + e.message); } }
+  for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { const o = JSON.parse(j); (o['@graph'] || [o]).forEach(n => types.push(n['@type'])); if (!isDraft(h) && /VERIFY|<!--/.test(j)) bad(u, 'VERIFY or comment in JSON-LD'); } catch (e) { bad(u, 'JSON-LD parse: ' + e.message); } }
   if (u.startsWith('/blog/')) { for (const t of ['BlogPosting', 'BreadcrumbList', 'FAQPage']) if (!types.includes(t)) bad(u, 'missing ' + t); if (types.includes('Article')) bad(u, 'Article type left'); }
   if (u === '/') for (const t of ['Organization', 'WebSite', 'SoftwareApplication']) if (!types.includes(t)) bad(u, 'missing ' + t);
   // FAQ parity
-  for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { let o; try { o = JSON.parse(j); } catch { continue; } const t = text(h); for (const n of (o['@graph'] || [o]).filter(n => n['@type'] === 'FAQPage')) for (const q of n.mainEntity) { if (!t.includes(q.name)) bad(u, 'FAQ question not visible: ' + q.name); if (!t.includes(text(q.acceptedAnswer.text))) bad(u, 'FAQ answer not visible word for word: ' + q.name); } }
-  if (/VERIFY|<!--/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) bad(u, 'VERIFY or HTML comment in page');
+  if (!isDraft(h)) for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { let o; try { o = JSON.parse(j); } catch { continue; } const t = text(h); for (const n of (o['@graph'] || [o]).filter(n => n['@type'] === 'FAQPage')) for (const q of n.mainEntity) { if (!t.includes(q.name)) bad(u, 'FAQ question not visible: ' + q.name); if (!t.includes(text(q.acceptedAnswer.text))) bad(u, 'FAQ answer not visible word for word: ' + q.name); } }
+  if (!isDraft(h) && /VERIFY|<!--/.test(h.replace(/<script[\s\S]*?<\/script>/g, ''))) bad(u, 'VERIFY or HTML comment in page');
   if (/Bold Text and Call/.test(text(h).replace(/I agree to receive SMS messages from Bold Text and Call/g, '')) || /Bold Text and Call/.test(title + desc)) bad(u, '"Bold Text and Call" outside SMS consent text');
   for (const [, im] of h.matchAll(/<meta (?:property|name)="(?:og|twitter):image" content="([^"]+)"/g)) if (im.startsWith(SITE + '/') && !fileOf(im.slice(SITE.length))) bad(u, 'missing og image ' + im);
   for (const [tag] of h.matchAll(/<img\b[^>]*>/g)) { if (!/\balt="/.test(tag)) bad(u, 'img without alt ' + tag.slice(0, 80)); if (!/\bwidth="\d+"/.test(tag) || !/\bheight="\d+"/.test(tag)) bad(u, 'img without width/height ' + tag.slice(0, 80)); const src = (tag.match(/src="([^"]+)"/) || [])[1]; if (src && src.startsWith('/') && !fileOf(src.split('?')[0])) bad(u, 'missing image ' + src); }
