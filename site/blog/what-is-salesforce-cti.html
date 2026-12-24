@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>What Is Salesforce CTI? Calling Inside Your CRM</title>
 <meta name="description" content="Salesforce CTI explained: click-to-call, call logging, routing and what to check before you pick a phone tool.">
 <link rel="canonical" href="https://boldtextcall.com/blog/what-is-salesforce-cti">
@@ -12,108 +14,106 @@
 <meta property="og:image" content="https://boldtextcall.com/blog/images/what-is-salesforce-cti-0.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Click the number, talk, call logged, beside the title What is Salesforce CTI?">
 <meta property="article:published_time" content="2026-12-18"><meta property="article:modified_time" content="2026-12-18">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="What Is Salesforce CTI? Calling Inside Your CRM"><meta name="twitter:description" content="Salesforce CTI explained: click-to-call, call logging, routing and what to check before you pick a phone tool."><meta name="twitter:image" content="https://boldtextcall.com/blog/images/what-is-salesforce-cti-0.png"><meta name="twitter:image:alt" content="Click the number, talk, call logged, beside the title What is Salesforce CTI?">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "BlogPosting",
-   "@id": "https://boldtextcall.com/blog/what-is-salesforce-cti#post",
-   "mainEntityOfPage": "https://boldtextcall.com/blog/what-is-salesforce-cti",
-   "headline": "What Is Salesforce CTI? Calling Inside Your CRM",
-   "description": "Salesforce CTI explained: click-to-call, call logging, routing and what to check before you pick a phone tool.",
-   "image": [
-    "https://boldtextcall.com/blog/images/what-is-salesforce-cti-0.png"
-   ],
-   "datePublished": "2026-12-18",
-   "dateModified": "2026-12-18",
-   "inLanguage": "en-US",
-   "author": {
-    "@id": "https://boldtextcall.com/#organization"
-   },
-   "publisher": {
-    "@id": "https://boldtextcall.com/#organization"
-   }
-  },
-  {
-   "@type": "Organization",
-   "@id": "https://boldtextcall.com/#organization",
-   "name": "Bold Text & Call",
-   "url": "https://boldtextcall.com/",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://boldtextcall.com/brand/logo.png"
-   }
-  },
-  {
-   "@type": "BreadcrumbList",
-   "itemListElement": [
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@type": "ListItem",
-     "position": 1,
-     "name": "Home",
-     "item": "https://boldtextcall.com/"
+      "@type": "BlogPosting",
+      "@id": "https://boldtextcall.com/blog/what-is-salesforce-cti#post",
+      "mainEntityOfPage": "https://boldtextcall.com/blog/what-is-salesforce-cti",
+      "headline": "What Is Salesforce CTI? Calling Inside Your CRM",
+      "description": "Salesforce CTI explained: click-to-call, call logging, routing and what to check before you pick a phone tool.",
+      "image": [
+        "https://boldtextcall.com/blog/images/what-is-salesforce-cti-0.png"
+      ],
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-US",
+      "author": {
+        "@id": "https://boldtextcall.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://boldtextcall.com/#organization"
+      }
     },
     {
-     "@type": "ListItem",
-     "position": 2,
-     "name": "Blog",
-     "item": "https://boldtextcall.com/blog"
+      "@type": "Organization",
+      "@id": "https://boldtextcall.com/#organization",
+      "name": "Bold Text & Call",
+      "url": "https://boldtextcall.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://boldtextcall.com/brand/logo.png"
+      }
     },
     {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "What is Salesforce CTI?"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://boldtextcall.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://boldtextcall.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is Salesforce CTI?"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://boldtextcall.com/blog/what-is-salesforce-cti#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does CTI stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CTI stands for computer telephony integration. It connects a phone system to Salesforce, so reps can place and take calls from a record and call details can be logged against the right contact, lead or account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you make calls from Salesforce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, once a voice product, app or phone system connector is set up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Salesforce log calls automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if your calling tool writes them. A standard org lets users log calls by hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is click-to-dial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Clicking a phone number on a record to place the call without typing it."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://boldtextcall.com/blog/what-is-salesforce-cti#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What does CTI stand for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Computer telephony integration."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Can you make calls from Salesforce?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, once a voice product, app or phone system connector is set up."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Does Salesforce log calls automatically?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Only if your calling tool writes them. A standard org lets users log calls by hand."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is click-to-dial?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Clicking a phone number on a record to place the call without typing it."
-     }
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
 
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=117c6c30">
-<script src="/assets/site.js?v=117c6c30" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=241beb24">
+<script src="/assets/site.js?v=241beb24" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -161,7 +161,7 @@
 <h2 id="a-simple-example">A simple example</h2>
 <p>A support caller dials your number and picks option 2 in the phone menu. The call reaches the right team, and the caller's contact record opens on screen. The rep talks, types a note and hangs up. The call, its length and the note are on the record for the next person. A sales rep does the reverse: opens a lead, clicks the number and the call is logged without retyping anything.</p>
 <h2 id="do-you-need-cti">Do you need CTI?</h2>
-<p>You probably do if reps make or take many calls a day, call history is incomplete, or managers cannot see activity. If your team makes a few calls a week, logging them by hand may be enough.</p>
+<p>You probably do if reps make or take many calls a day, call history is incomplete, or managers cannot see activity. If your team makes a few calls a week, logging them by hand may be enough. Response time matters too: see <a href="/blog/speed-to-lead-salesforce">how fast new leads get a call</a>.</p>
 <h2 id="cti-terms-in-plain-words">CTI terms in plain words</h2>
 <div class="table" tabindex="0" role="region" aria-label="CTI terms in plain words"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Softphone</th><td>A phone that runs in the browser or app, with no desk handset needed</td></tr>
 <tr><th scope="row">Screen pop</th><td>The caller's record opening as the phone rings</td></tr>
@@ -193,7 +193,7 @@
 <p><strong>Who pays for minutes?</strong> Read what the license includes and what is billed as usage.</p>
 <p><strong>How do we report on it?</strong> Confirm that call data is available in Salesforce reports, not only in the vendor's portal. If managers must log in somewhere else, they will look less often.</p>
 <h2 id="faq">FAQ</h2>
-<div class="faq"><details open><summary><h3>What does CTI stand for?</h3></summary><div class="a"><p>Computer telephony integration.</p></div></details>
+<div class="faq"><details open><summary><h3>What does CTI stand for?</h3></summary><div class="a"><p>CTI stands for computer telephony integration. It connects a phone system to Salesforce, so reps can place and take calls from a record and call details can be logged against the right contact, lead or account.</p></div></details>
 <details><summary><h3>Can you make calls from Salesforce?</h3></summary><div class="a"><p>Yes, once a voice product, app or phone system connector is set up.</p></div></details>
 <details><summary><h3>Does Salesforce log calls automatically?</h3></summary><div class="a"><p>Only if your calling tool writes them. A standard org lets users log calls by hand.</p></div></details>
 <details><summary><h3>What is click-to-dial?</h3></summary><div class="a"><p>Clicking a phone number on a record to place the call without typing it.</p></div></details></div>

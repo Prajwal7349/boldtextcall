@@ -1,6 +1,6 @@
 // Bold Text & Call: small progressive-enhancement script. Every page works without it.
 (() => {
-  const d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
+  const w = window, d = document, $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
   d.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -115,44 +115,46 @@
     r.addEventListener('input', upd); seg(fs, upd); fs.disabled = false; r.disabled = false;
   }
 
-  // Forms: post to the site's existing endpoints (same origin) with their one-time token.
-  const MAIL = 'sales@boldercrm.com';
-  $$('form[data-api]').forEach(f => {
-    const api = f.dataset.api, st = $('.status', f), btn = $('[type=submit]', f);
-    let token = null;
-    fetch(api + '/challenge', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(j => { token = j && j.token; }).catch(() => {});
+  // Forms: plain Salesforce Web-to-Lead posts. This script only adds friendlier validation, the
+  // SMS-consent phone rule and reCAPTCHA; without it the browser's own validation applies and the form still posts.
+  $$('form[data-w2l]').forEach(f => {
+    f.noValidate = true;
+    const st = $('.status', f), el = k => $(`[data-v=${k}]`, f);
     const msg = $('textarea', f), cnt = $('[data-count]', f);
     if (msg && cnt) msg.addEventListener('input', () => { cnt.textContent = `${msg.value.length.toLocaleString('en-US')} / 5,000`; });
-    const show = (ok, html) => { st.hidden = false; st.className = 'status ' + (ok ? 'ok' : 'bad'); st.innerHTML = html; st.focus(); };
-    f.addEventListener('submit', async e => {
-      e.preventDefault();
+    // reCAPTCHA (Web-to-Lead spam filter): load Google's script only once a real site key is set.
+    const cap = $('.g-recaptcha', f), cs = $('[data-captcha-settings]', f);
+    const capOn = !!cap && !/^TODO/.test(cap.dataset.sitekey);
+    if (capOn) {
+      cap.hidden = false;
+      if (!$('script[data-recaptcha]')) { const sc = d.createElement('script'); sc.src = 'https://www.google.com/recaptcha/api.js'; sc.async = true; sc.dataset.recaptcha = ''; d.head.appendChild(sc); }
+      // Salesforce's snippet refreshes this timestamp every half second; done here because the CSP blocks inline scripts.
+      setInterval(() => { try { const o = JSON.parse(cs.value); o.ts = JSON.stringify(Date.now()); cs.value = JSON.stringify(o); } catch (x) {} }, 500);
+    }
+    f.addEventListener('submit', e => {
       $$('.err', f).forEach(x => x.remove()); $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
-      const v = n => (f.elements[n] ? (f.elements[n].type === 'checkbox' ? f.elements[n].checked : f.elements[n].value.trim()) : undefined);
-      const errs = {}, sms = v('smsConsent'), digits = (v('phone') || '').replace(/\D/g, '');
-      if (!v('name')) errs.name = 'Please enter your name.';
-      if (f.elements.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errs.email = v('email') ? 'Please enter a valid email address.' : 'Please enter your email.';
-      if (f.elements.company && !v('company')) errs.company = 'Please enter your company.';
-      const phoneNeeded = f.elements.phone && (f.elements.phone.required || sms);
-      if (v('phone') && (digits.length < 7 || digits.length > 15)) errs.phone = 'Enter a phone number with 7 to 15 digits.';
-      else if (phoneNeeded && !v('phone')) errs.phone = sms ? 'A phone number is required if you want text messages.' : 'Enter your phone number.';
-      if (f.elements.privacyAccepted && !v('privacyAccepted')) errs.privacyAccepted = 'Please agree so we can respond.';
-      const keys = Object.keys(errs);
-      keys.forEach(k => { const el = f.elements[k]; el.setAttribute('aria-invalid', 'true'); const p = d.createElement('p'); p.className = 'err'; p.id = el.id + '-err'; p.textContent = errs[k]; (el.closest('.field') || el.parentNode).appendChild(p); el.setAttribute('aria-describedby', [el.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' ')); });
-      if (keys.length) { f.elements[keys[0]].focus(); return; }
-      if (!token) { show(false, `The form could not be prepared. Please email us at <a href="mailto:${MAIL}">${MAIL}</a>.`); return; }
-      const data = {}; [...f.elements].forEach(el => { if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
-      if (data.message !== undefined) data.message = f.elements.message.value;
-      data.token = token; btn.disabled = true; btn.textContent = 'Sending...';
-      try {
-        const r = await fetch(api, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-        const j = await r.json().catch(() => ({}));
-        if (r.ok && j.accepted === true) { f.reset(); show(true, f.dataset.ok); }
-        else if (r.status === 409 || r.status === 502) show(false, `We are not sure your inquiry went through. To avoid a duplicate, please do not resend this form. Email us at <a href="mailto:${MAIL}">${MAIL}</a> instead.`);
-        else show(false, `${j.error ? String(j.error).replace(/</g, '&lt;') : 'Something went wrong sending your inquiry.'} You can also email us at <a href="mailto:${MAIL}">${MAIL}</a>.`);
-      } catch { show(false, `We are not sure your inquiry went through. Email us at <a href="mailto:${MAIL}">${MAIL}</a> instead.`); }
-      finally { btn.disabled = false; btn.textContent = btn.dataset.label; }
+      const val = k => { const x = el(k); return x ? (x.type === 'checkbox' ? x.checked : x.value.trim()) : undefined; };
+      if (val('hp')) { e.preventDefault(); return; }
+      const errs = [], sms = val('sms'), digits = (val('phone') || '').replace(/\D/g, '');
+      const add = (k, m) => errs.push([el(k), m]);
+      if (el('first') && !val('first')) add('first', 'Please enter your first name.');
+      if (el('last') && !val('last')) add('last', 'Please enter your last name.');
+      if (el('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) add('email', val('email') ? 'Please enter a valid email address.' : 'Please enter your email.');
+      if (el('company') && !val('company')) add('company', 'Please enter your company.');
+      const phoneNeeded = el('phone') && (el('phone').required || sms);
+      if (val('phone') && (digits.length < 7 || digits.length > 15)) add('phone', 'Enter a phone number with 7 to 15 digits.');
+      else if (phoneNeeded && !val('phone')) add('phone', sms ? 'A phone number is required if you want text messages.' : 'Enter your phone number.');
+      if (el('privacy') && !val('privacy')) add('privacy', 'Please agree so we can respond.');
+      errs.forEach(([x, m]) => { x.setAttribute('aria-invalid', 'true'); const p = d.createElement('p'); p.className = 'err'; p.id = x.id + '-err'; p.textContent = m; (x.closest('.field') || x.parentNode).appendChild(p); if (!(x.getAttribute('aria-describedby') || '').includes(p.id)) x.setAttribute('aria-describedby', [x.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' ')); });
+      if (errs.length) { e.preventDefault(); errs[0][0].focus(); return; }
+      if (capOn && !(w.grecaptcha && w.grecaptcha.getResponse && w.grecaptcha.getResponse())) {
+        e.preventDefault(); st.hidden = false; st.className = 'status bad'; st.textContent = 'Please tick "I\'m not a robot" before sending.'; st.focus(); return;
+      }
+      const btn = $('[type=submit]', f); btn.disabled = true; btn.textContent = 'Sending...';
     });
   });
+  // Trailing-slash forms land on the 404 page on GitHub Pages; send them to the clean URL.
+  if (location.pathname.length > 1 && location.pathname.endsWith('/')) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 
   // Live chat widget (third party): load only after the visitor interacts, to keep the first load fast.
   const chat = d.body.dataset.chat;

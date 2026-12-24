@@ -11,8 +11,14 @@ const ids = {}; for (const f of files) ids[urlOf(f)] = new Set([...fs.readFileSy
 let fail = 0; const out = [];
 const bad = (u, m) => { fail++; out.push(`FAIL ${u}: ${m}`); };
 const extLinks = new Set();
+const redirects = [];
 for (const f of files) {
   const u = urlOf(f), h = fs.readFileSync(f, 'utf8'), is404 = u === '/404';
+  // Redirect pages (GitHub Pages has no server redirects): only check refresh, canonical and noindex.
+  const refresh = (h.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/) || [])[1];
+  if (refresh) { if ((h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] !== refresh) bad(u, 'redirect canonical != target'); if (!/<meta name="robots" content="noindex/.test(h)) bad(u, 'redirect page not noindex'); if (!/http-equiv="Content-Security-Policy"/.test(h)) bad(u, 'missing CSP meta'); redirects.push(u); continue; }
+  const noindex = /<meta name="robots" content="noindex/.test(h);
+  if (!/<meta http-equiv="Content-Security-Policy"/.test(h)) bad(u, 'missing CSP meta');
   const h1 = [...h.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)];
   if (h1.length !== 1) bad(u, `${h1.length} h1`);
   const title = dec((h.match(/<title>([^<]*)<\/title>/) || [])[1] || ''), desc = dec((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
@@ -22,7 +28,7 @@ for (const f of files) {
     if (canon !== SITE + (u === '/' ? '/' : u)) bad(u, `canonical ${canon}`);
     for (const k of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) if (!h.includes(`"${k}"`)) bad(u, `missing ${k}`);
     const m = META[u];
-    if (!m) bad(u, 'not in page-meta.csv');
+    if (!m) { if (!noindex) bad(u, 'not in page-meta.csv'); }
     else { if (m.title !== title) bad(u, `title "${title}" != CSV "${m.title}"`); if (m.desc !== desc) bad(u, `description != CSV`); if (h1[0] && text(h1[0][1]) !== m.h1) bad(u, `h1 "${text(h1[0][1])}" != CSV "${m.h1}"`); }
   }
   if (!/<a class="skip" href="#main"/.test(h) || !/<main id="main"/.test(h)) bad(u, 'skip link or main landmark');
@@ -55,12 +61,21 @@ for (const f of files) {
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'), locs = [...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].map(m => m[1]);
 for (const u of Object.keys(META)) if (!locs.includes(SITE + (u === '/' ? '/' : u))) bad('sitemap', 'missing ' + u);
 for (const l of locs) if (!fileOf(l.replace(SITE, '') || '/')) bad('sitemap', 'no file for ' + l);
+for (const l of locs) { const f = fileOf(l.replace(SITE, '') || '/'); if (f && /<meta name="robots" content="noindex|http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8'))) bad('sitemap', 'noindex page listed ' + l); }
+// GitHub Pages files
+for (const f of ['CNAME', '.nojekyll']) if (!fs.existsSync(path.join(ROOT, f))) bad('pages', 'missing ' + f);
+for (const f of ['_redirects', '_headers']) if (fs.existsSync(path.join(ROOT, f))) bad('pages', f + ' left (Pages ignores it)');
+if (fs.existsSync(path.join(ROOT, 'CNAME')) && fs.readFileSync(path.join(ROOT, 'CNAME'), 'utf8').trim() !== 'boldtextcall.com') bad('pages', 'CNAME is not boldtextcall.com');
+// Web-to-Lead forms: no fetch endpoints, posts to Salesforce, returns to /thank-you
+for (const f of files) { const h = fs.readFileSync(f, 'utf8'); for (const [form] of h.matchAll(/<form\b[\s\S]*?<\/form>/g)) { const u = urlOf(f); if (!form.includes('action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST"')) bad(u, 'form not Web-to-Lead'); for (const n of ['oid', 'retURL', 'lead_source', 'email', 'last_name', 'captcha_settings']) if (!form.includes(`name="${n}"`)) bad(u, 'form missing ' + n); if (!form.includes('value="https://boldtextcall.com/thank-you"')) bad(u, 'retURL not /thank-you'); if (/data-api=/.test(form)) bad(u, 'old fetch form'); } }
+if (!fileOf('/thank-you')) bad('pages', 'missing /thank-you');
 // required section ids from the link plan
 for (const id of ['messaging', 'messaging-capabilities', 'calling', 'calling-capabilities', 'agents', 'compare', 'why-bold', 'textolic', 'industries', 'customers', 'relationship', 'pricing', 'top', 'connect', 'voice']) if (!ids['/'].has(id)) bad('/', 'missing id ' + id);
 for (const id of ['product-mass-email', 'product-verification', 'product-timezone', 'product-file-sync', 'product-datacraft', 'product-aeo']) if (!ids['/more-products'].has(id)) bad('/more-products', 'missing id ' + id);
 // posts linked from site pages (link plan section 4)
 const siteToPost = new Set(); for (const f of files) { const u = urlOf(f); if (u.startsWith('/blog')) continue; for (const m of fs.readFileSync(f, 'utf8').matchAll(/href="\/blog\/([a-z0-9-]+)"/g)) siteToPost.add(m[1]); }
 console.log(out.join('\n'));
+console.log(`redirect pages: ${redirects.join(', ') || 'none'}`);
 console.log(`${files.length} pages, ${locs.length} sitemap URLs, ${extLinks.size} distinct external links, ${siteToPost.size} posts linked from site pages: ${[...siteToPost].sort().join(', ')}`);
 if (process.argv.includes('--ext')) fs.writeFileSync(new URL('../qa-external-links.txt', import.meta.url), [...extLinks].sort().join('\n') + '\n');
 console.log(fail ? `${fail} failures` : 'all checks pass');

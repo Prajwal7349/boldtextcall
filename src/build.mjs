@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { applyBlogEdits, LINK_EDITS, FAQ_EDITS } from './blog-edits.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = path.join(ROOT, 'site');
@@ -10,9 +11,23 @@ const SRC = path.join(ROOT, 'src');
 const BLOG_SRC = '/Users/admin/boldtextcall/publish/blog';
 const SITE = 'https://boldtextcall.com';
 const MEDIA = ''; // demo videos are referenced by path (/api/product-media/*.mp4, 184 MB); copy them to the new host (see BUILD-NOTES.md). The local preview server redirects them to the live site.
-// TODO(go-live): point these at the Pages Function that replaces the live Node endpoints.
-const CONTACT_ENDPOINT = '/api/contact';
-const AEO_ENDPOINT = '/api/aeo-audit';
+// Salesforce Web-to-Lead (GO-LIVE.md section 9). Plain HTML POST, no server, no fetch.
+// TODO(go-live): the client's Salesforce admin supplies every TODO value below. All are public by design (visible in any Web-to-Lead form).
+const W2L = {
+  action: 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8',
+  oid: 'TODO-ORG-ID',
+  retURL: 'https://boldtextcall.com/thank-you',
+  consent: 'TODO-CONSENT-FIELD-ID', // custom checkbox "SMS Consent" (00N...)
+  consentVersion: 'TODO-CONSENT-VERSION-FIELD-ID', // custom text "SMS Consent Text Version" (00N...)
+  consentVersionValue: 'sms-consent-2026-12',
+  privacy: 'TODO-PRIVACY-FIELD-ID', // custom checkbox "Privacy Accepted" (00N...), AEO form
+  honeypot: 'TODO-HONEYPOT-FIELD-ID', // custom text "Honeypot" (00N...); a Lead validation rule rejects filled values
+  recaptchaSiteKey: 'TODO-RECAPTCHA-SITE-KEY', // reCAPTCHA v2 checkbox; site.js loads Google's script only once this is set
+  recaptchaKeyName: 'TODO-RECAPTCHA-KEY-NAME',
+};
+// CSP as a meta tag: GitHub Pages cannot send headers. frame-ancestors is ignored in a meta tag, so it is left out (see BUILD-NOTES.md).
+const CSP = "default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com";
+const BTCHUB = 'https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa'; // kept as on the live site; decision open (GO-LIVE.md item 5)
 const BOOK = 'https://rgbolder-crm-sf.revenuegrid.com/book/u/5GsVitoy';
 const CHAT = 'https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&webchatkey=WebChatDev3';
 const APPX = 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpSyIEAV';
@@ -126,6 +141,8 @@ ${nodes.length ? ld(nodes) : ''}`;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 ${head}
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
@@ -306,20 +323,28 @@ ${card('WhatsApp & chat', '<p class="price">$15</p><p>per user / month for Whats
 const SOFTWARE = { '@type': 'SoftwareApplication', '@id': `${SITE}/#software`, name: 'Bold Text & Call', applicationCategory: 'BusinessApplication', operatingSystem: 'Salesforce', description: 'Salesforce-native team messaging (SMS, MMS, RCS, WhatsApp), inbound and outbound calling, calling lists, extensible message automation, and optional AI messaging and voice agents. Powered by 360SMS; installed, configured and supported by Bold Text & Call.', url: `${SITE}/`, provider: { '@id': ORG['@id'] }, offers: { '@type': 'Offer', price: '15', priceCurrency: 'USD', description: 'Texting Starter: from $15 per user per month, billed yearly. Numbers, usage and setup are extra.', url: `${SITE}/pricing` } };
 add({ url: '/', file: 'index.html', title: 'Salesforce Messaging, Calling, Automation & AI Agents | Bold Text & Call', desc: 'Make and answer calls, receive messages and reply as a team inside Salesforce. Improve speed to lead with messaging automation and optional AI agents.', body: homeBody, announce: true, nodes: [ORG, WEBSITE, SOFTWARE], headExtra: '<link rel="preload" as="image" type="image/avif" imagesrcset="/product/hero-overview-v5-poster-640.avif 640w, /product/hero-overview-v5-poster.avif 1280w" imagesizes="(max-width: 1000px) 100vw, 640px" fetchpriority="high">\n' });
 
+// ---------- Web-to-Lead forms (shared parts) ----------
+const w2lHidden = (leadSource) => `<input type="hidden" name="oid" value="${W2L.oid}"><input type="hidden" name="retURL" value="${W2L.retURL}"><input type="hidden" name="lead_source" value="${leadSource}">`;
+const captcha = p => `<input type="hidden" name="captcha_settings" value="${esc(JSON.stringify({ keyname: W2L.recaptchaKeyName, fallback: 'true', orgId: W2L.oid, ts: '' }))}" data-captcha-settings>
+<div class="g-recaptcha" id="${p}-captcha" data-sitekey="${W2L.recaptchaSiteKey}" hidden></div>`;
+const honeypot = (p, label) => `<div class="hp" aria-hidden="true"><label for="${p}-fax">${label}</label><input id="${p}-fax" type="text" name="${W2L.honeypot}" tabindex="-1" autocomplete="off" data-v="hp"></div>`;
+const nameFields = p => `<div class="two"><div class="field"><label for="${p}-first">First name<span class="req">Required</span></label><input id="${p}-first" type="text" name="first_name" autocomplete="given-name" maxlength="40" required aria-required="true" data-v="first"></div>
+<div class="field"><label for="${p}-last">Last name<span class="req">Required</span></label><input id="${p}-last" type="text" name="last_name" autocomplete="family-name" maxlength="80" required aria-required="true" data-v="last"></div></div>`;
 // ---------- contact form (shared) ----------
-const contactForm = p => `<form class="form" data-api="${CONTACT_ENDPOINT}" novalidate aria-describedby="${p}-note" data-ok="Thanks. We received your inquiry and will reply by email.">
+const contactForm = p => `<form class="form" action="${W2L.action}" method="POST" data-w2l aria-describedby="${p}-note">
+${w2lHidden('Web')}<input type="hidden" name="${W2L.consentVersion}" value="${W2L.consentVersionValue}">
 <p id="${p}-note" class="hint" style="margin:0">Fields marked Required must be filled in. Everything else is optional.</p>
-<div class="two"><div class="field"><label for="${p}-name">Name<span class="req">Required</span></label><input id="${p}-name" type="text" name="name" autocomplete="name" maxlength="100" required aria-required="true"></div>
-<div class="field"><label for="${p}-email">Work email<span class="req">Required</span></label><input id="${p}-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true"></div></div>
-<div class="two"><div class="field"><label for="${p}-company">Company<span class="req">Required</span></label><input id="${p}-company" type="text" name="company" autocomplete="organization" maxlength="150" required aria-required="true"></div>
-<div class="field"><label for="${p}-phone">Phone<span class="opt">Optional</span></label><input id="${p}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="${p}-phone-hint"><p class="hint" id="${p}-phone-hint">Required only if you opt in to text messages below.</p></div></div>
-<div class="field"><label for="${p}-message">Anything you'd like us to know?<span class="opt">Optional</span></label><textarea id="${p}-message" name="message" rows="6" maxlength="5000" placeholder="Your Salesforce setup, team size, channels you need..." aria-describedby="${p}-count"></textarea><p class="hint" id="${p}-count" data-count>0 / 5,000</p></div>
-<div class="hp" aria-hidden="true"><label for="${p}-fax">Company fax</label><input id="${p}-fax" type="text" name="companyFax" tabindex="-1" autocomplete="off"></div>
-<div class="consent field"><input id="${p}-sms" name="smsConsent" type="checkbox" aria-describedby="${p}-sms-links"><div><label for="${p}-sms"><b>Text messages <span class="opt">Optional</span></b>${SMS_CONSENT}</label><p id="${p}-sms-links" class="hint"><a href="/privacy">Privacy Policy</a> · <a href="/sms-terms">SMS Terms</a></p></div></div>
+${nameFields(p)}
+<div class="two"><div class="field"><label for="${p}-email">Work email<span class="req">Required</span></label><input id="${p}-email" name="email" type="email" autocomplete="email" maxlength="80" required aria-required="true" data-v="email"></div>
+<div class="field"><label for="${p}-company">Company<span class="req">Required</span></label><input id="${p}-company" type="text" name="company" autocomplete="organization" maxlength="40" required aria-required="true" data-v="company"></div></div>
+<div class="field"><label for="${p}-phone">Phone<span class="opt">Optional</span></label><input id="${p}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="${p}-phone-hint" data-v="phone"><p class="hint" id="${p}-phone-hint">Required only if you opt in to text messages below.</p></div>
+<div class="field"><label for="${p}-message">Anything you'd like us to know?<span class="opt">Optional</span></label><textarea id="${p}-message" name="description" rows="6" maxlength="5000" placeholder="Your Salesforce setup, team size, channels you need..." aria-describedby="${p}-count"></textarea><p class="hint" id="${p}-count" data-count>0 / 5,000</p></div>
+${honeypot(p, 'Company fax')}
+<div class="consent field"><input id="${p}-sms" name="${W2L.consent}" type="checkbox" value="1" aria-describedby="${p}-sms-links" data-v="sms"><div><label for="${p}-sms"><b>Text messages <span class="opt">Optional</span></b>${SMS_CONSENT}</label><p id="${p}-sms-links" class="hint"><a href="/privacy">Privacy Policy</a> · <a href="/sms-terms">SMS Terms</a></p></div></div>
 <p class="hint">We use the information you submit to respond to your inquiry. Submitting this form does not sign you up for marketing, and you will not receive text messages unless you check the optional box above.</p>
+${captcha(p)}
 <div class="status" role="status" tabindex="-1" hidden></div>
-<noscript><p class="status bad">This form needs JavaScript. Email us at <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p></noscript>
-<div><button class="btn solid" type="submit" data-label="Send inquiry">Send inquiry</button></div>
+<div><button class="btn solid" type="submit">Send inquiry</button></div>
 </form>`;
 
 // ---------- SALESFORCE TEXTING ----------
@@ -466,17 +491,18 @@ add({ url: '/pricing', file: 'pricing.html', title: 'Pricing: texting, calling a
 
 // ---------- MORE PRODUCTS ----------
 const prodSec = (id, kicker, h2, lead, checks, aside, mist) => `<section class="sec${mist ? ' mist' : ''}" id="${id}" aria-labelledby="${id}-h"><div class="wrap prod"><div><p class="kicker">${kicker}</p><h2 id="${id}-h">${h2}</h2><p class="lead">${lead}</p><ul class="checks2">${checks.map(c => `<li>${c}</li>`).join('')}</ul></div><div class="aside">${aside}</div></div></section>`;
-const aeoForm = `<form class="form" data-api="${AEO_ENDPOINT}" novalidate aria-label="Request your AEO score report" data-ok="Your AEO report request was accepted for sending. We’ve submitted your request to the BTC team by email. This confirms acceptance for sending, not delivery. We’ll follow up about your report. This is not an instant score, and no AI ranking is guaranteed.">
-<p class="hint" style="margin:0">Request your AEO score report. Your details will be emailed to the Bold Text and Call team so we can follow up.</p>
-<div class="field"><label for="aeo-name">Name<span class="req">Required</span></label><input id="aeo-name" type="text" name="name" autocomplete="name" maxlength="120" required aria-required="true"></div>
-<div class="field"><label for="aeo-phone">Phone number<span class="req">Required</span></label><input id="aeo-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-required="true"></div>
-<div class="field"><label for="aeo-website">Company website (optional)</label><input id="aeo-website" type="text" name="website" autocomplete="url" maxlength="255" placeholder="yourcompany.com"></div>
-<div class="field"><label for="aeo-email">Work email<span class="req">Required</span></label><input id="aeo-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required aria-required="true"></div>
-<div class="hp" aria-hidden="true"><label for="aeo-company-fax">Leave this field empty</label><input id="aeo-company-fax" type="text" name="companyFax" tabindex="-1" autocomplete="off"></div>
-<div class="consent field"><input id="aeo-privacy" name="privacyAccepted" type="checkbox" required aria-required="true"><label for="aeo-privacy">I agree that Bold Text and Call may use my details to respond to this request and follow up about my AEO score report. This does not sign me up for SMS marketing.</label></div>
+const aeoForm = `<form class="form" action="${W2L.action}" method="POST" data-w2l aria-label="Request your AEO score report">
+${w2lHidden('AEO Audit')}
+<p class="hint" style="margin:0">Request your AEO score report. Your details will be sent to the Bold Text and Call team so we can follow up. This is not an instant score, and no AI ranking is guaranteed.</p>
+${nameFields('aeo')}
+<div class="field"><label for="aeo-phone">Phone number<span class="req">Required</span></label><input id="aeo-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required aria-required="true" data-v="phone"></div>
+<div class="field"><label for="aeo-website">Company website (optional)</label><input id="aeo-website" type="text" name="URL" autocomplete="url" maxlength="80" placeholder="yourcompany.com"></div>
+<div class="field"><label for="aeo-email">Work email<span class="req">Required</span></label><input id="aeo-email" name="email" type="email" autocomplete="email" maxlength="80" placeholder="you@company.com" required aria-required="true" data-v="email"></div>
+${honeypot('aeo', 'Leave this field empty')}
+<div class="consent field"><input id="aeo-privacy" name="${W2L.privacy}" type="checkbox" value="1" required aria-required="true" data-v="privacy"><label for="aeo-privacy">I agree that Bold Text and Call may use my details to respond to this request and follow up about my AEO score report. This does not sign me up for SMS marketing.</label></div>
+${captcha('aeo')}
 <div class="status" role="status" tabindex="-1" hidden></div>
-<noscript><p class="status bad">This form needs JavaScript. Email us at <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p></noscript>
-<div><button class="btn solid" type="submit" data-label="Get your AEO score report">Get your AEO score report</button></div></form>`;
+<div><button class="btn solid" type="submit">Get your AEO score report</button></div></form>`;
 const moreBody = `
 <section class="hero page-hero" id="products" aria-labelledby="mp-h1"><div class="wrap"><p class="kicker">Beyond messaging and calling</p><h1 id="mp-h1" class="h2">Explore our products and services.</h1><p class="lead">Alongside messaging and calling, explore bulk email, contact verification, local-time outreach, file storage, Salesforce backups and AEO reporting. Find the products and services that fit your team's needs.</p>
 <nav class="subnav" aria-label="Products on this page">${MORE_PRODUCTS.map(([n, , h]) => `<a href="${h.replace('/more-products', '')}">${esc(n)}</a>`).join('')}</nav></div></section>
@@ -541,6 +567,7 @@ const slugs = fs.readdirSync(BLOG_SRC).filter(f => fs.existsSync(path.join(BLOG_
 const fixBody = h => h
   .replace(/\/blog\/assets\/(favicon|logo|logo-on-dark)\.png/g, '/brand/$1.png')
   .replace(/href="https:\/\/boldtextcall\.com\//g, 'href="/')
+  .replace(/<th scope="col"><\/th>/g, '<td></td>') // empty corner cells: axe empty-table-header
   .replace(/<aside class="/g, '<div role="note" class="').replace(/<\/aside>/g, '</div>')
   .replace('<nav class="toc small" aria-label="On this page">', '<nav class="toc small" aria-label="On this page, compact list">')
   .replace(/<img((?:(?!fetchpriority)[^>])*?)>/g, (m, a) => /loading=|fetchpriority=/.test(a) ? m : `<img${a} loading="lazy" decoding="async">`);
@@ -563,6 +590,7 @@ const CARDS = {};
 { const idx = fs.readFileSync(path.join(BLOG_SRC, 'index.html'), 'utf8'); for (const m of idx.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">(<img[^>]*>)<div><h3>([^<]*)<\/h3><p>([^<]*)<\/p><\/div><\/a><\/li>/g)) CARDS[m[1]] = { img: m[2], h: m[3], p: m[4] }; }
 const relatedHtml = s => `<section class="related" aria-labelledby="rel"><div class="wrap"><h2 id="rel">Related posts</h2><ul class="cards">${related(s).map(x => `<li><a href="/blog/${x}">${CARDS[x].img.replace(/ alt="[^"]*"/, ' alt=""')}<div><h3>${CARDS[x].h}</h3><p>${CARDS[x].p}</p></div></a></li>`).join('')}</ul></div></section>`;
 const posts = [];
+const EDIT_LOG = [];
 for (const s of slugs) {
   const { head, main, title } = splitPage(path.join(BLOG_SRC, s, 'index.html'));
   const lastmod = (head.match(/article:modified_time" content="([^"]+)"/) || [])[1] || TODAY;
@@ -570,9 +598,11 @@ for (const s of slugs) {
   const headFixed = head.replace('<meta property="og:type" content="article">', '<meta property="og:type" content="article"><meta property="og:locale" content="en_US">')
     .replace(/"@type": "Article"/g, '"@type": "BlogPosting"').replace(/<!--[\s\S]*?-->/g, '');
   let body = fixBody(main).replace(/<!--[\s\S]*?-->/g, '');
+  let headOut = headFixed;
+  ({ head: headOut, body } = applyBlogEdits(s, headFixed, body, EDIT_LOG));
   const rel = body.match(/<section class="related"[\s\S]*?<\/section>/);
   body = rel ? body.replace(rel[0], relatedHtml(s)) : body + relatedHtml(s);
-  const p = { url: `/blog/${s}`, file: `blog/${s}.html`, title, rawHead: headFixed, body, lastmod };
+  const p = { url: `/blog/${s}`, file: `blog/${s}.html`, title, rawHead: headOut, body, lastmod };
   PAGES.push(p); page(p);
 }
 {
@@ -584,6 +614,8 @@ for (const s of slugs) {
   PAGES.push(p); page(p);
 }
 
+if (EDIT_LOG.length !== LINK_EDITS.length + FAQ_EDITS.length) throw new Error(`blog edits: ${EDIT_LOG.length} applied, expected ${LINK_EDITS.length + FAQ_EDITS.length}`);
+console.log(EDIT_LOG.map(e => e.join(' | ')).join('\n'));
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>Popular pages</h2><ul class="checks2" style="margin-top:20px"><li><a href="/pricing">Pricing</a></li><li><a href="/salesforce-texting">Salesforce texting, set up for you</a></li><li><a href="/overview">Product overview video</a></li><li><a href="/more-products">More products</a></li><li><a href="/about">About us</a></li></ul></div></section>` });
@@ -591,7 +623,28 @@ write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /btchub\n\nSitemap: ${SI
 const sm = PAGES.map(p => `  <url><loc>${SITE}${p.url === '/' ? '/' : p.url}</loc><lastmod>${p.lastmod || TODAY}</lastmod></url>`).join('\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
 write('manifest.webmanifest', JSON.stringify({ name: 'Bold Text & Call', short_name: 'Bold Text & Call', description: 'Salesforce messaging, calling, automation and AI agents, set up for you.', start_url: '/', scope: '/', display: 'browser', background_color: '#f8fbfc', theme_color: '#18A0DB', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
-// Netlify / Cloudflare Pages: pretty URLs serve foo.html at /foo. These rules keep old and odd forms working.
-write('_redirects', `# www to apex (needs both hostnames on the host)\nhttps://www.boldtextcall.com/* https://boldtextcall.com/:splat 301!\n/index.html / 301\n/blog/ /blog 301\n/blog/index.html /blog 301\n# kept as on the live site; decision open (GO-LIVE.md item 5)\n/btchub https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa 302\n`);
-write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Strict-Transport-Security: max-age=63072000; includeSubDomains\n  Content-Security-Policy: default-src 'self'; script-src 'self' https://webchat.360degreeapps.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/blog/images/*\n  Cache-Control: public, max-age=2592000\n`);
-console.log(`built ${PAGES.length + 1} pages (css ${css.length} B, js ${js.length} B, v=${ver})`);
+// GitHub Pages: no _redirects or _headers (Pages ignores them). Flat foo.html files are served at /foo.
+write('CNAME', 'boldtextcall.com\n');
+write('.nojekyll', '');
+for (const f of ['_redirects', '_headers']) fs.rmSync(path.join(OUT, f), { force: true });
+// Redirect pages: meta refresh + canonical, noindex, not in the sitemap. Old URLs that moved get one each.
+const redirectPage = (file, to) => write(file, `<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Redirecting | Bold Text &amp; Call</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${to}">
+<meta http-equiv="refresh" content="0; url=${to}">
+</head>
+<body>
+<main id="main"><p>This page has moved. <a href="${to}" rel="noopener">Continue to the new address</a>.</p></main>
+</body>
+</html>
+`);
+redirectPage('btchub.html', BTCHUB);
+// Thank-you page: Web-to-Lead retURL. noindex, not in the sitemap or menus. Salesforce sends people here even if a lead is rejected, so it does not say "confirmed".
+page({ url: '/thank-you', file: 'thank-you.html', title: 'Thank you | Bold Text & Call', desc: 'Thanks for contacting Bold Text & Call.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="ty-h1"><div class="wrap"><p class="kicker">Thank you</p><h1 id="ty-h1" class="h2">Thanks for getting in touch.</h1><p class="lead">Your details have been sent to the Bold Text &amp; Call team. We will be in touch by email. If you do not hear from us, write to <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a></div></div></section>` });
+console.log(`built ${PAGES.length + 2} pages + 1 redirect page (css ${css.length} B, js ${js.length} B, v=${ver})`);

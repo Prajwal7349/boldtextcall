@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>10DLC Registration for Salesforce Teams | Bold Text &amp; Call</title>
 <meta name="description" content="What 10DLC registration is, what carriers ask for, and how to get ready before texting from Salesforce.">
 <link rel="canonical" href="https://boldtextcall.com/blog/10dlc-registration-salesforce">
@@ -112,8 +114,8 @@
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=117c6c30">
-<script src="/assets/site.js?v=117c6c30" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=241beb24">
+<script src="/assets/site.js?v=241beb24" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -190,7 +192,7 @@
 <ul><li><strong>Use case:</strong> account notifications</li><li><strong>Description:</strong> Example Clinic sends appointment confirmations and reminders to patients who ticked the text box on the booking form.</li><li><strong>Opt-in:</strong> Patient ticks an unchecked box next to the consent wording on the booking page.</li><li><strong>Sample 1:</strong> &quot;Example Clinic: your appointment is on Tuesday at 10:00. Reply C to confirm. Reply STOP to opt out.&quot;</li><li><strong>Sample 2:</strong> &quot;Example Clinic: we have an opening on Friday. Reply YES to move your visit. Reply STOP to opt out.&quot;</li><li><strong>Help reply:</strong> &quot;Example Clinic texts: appointment notices. Call the front desk for help. Reply STOP to opt out.&quot;</li></ul>
 <p>The second sample is close to promotion. If you mean to fill empty slots with offers, say so and register for it. The industry's <a href="https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf" rel="noopener">messaging principles</a> set out what consent and opt-out handling senders are expected to have.</p>
 <h2 id="keep-evidence-of-consent">Keep evidence of consent</h2>
-<p>If a carrier or a customer asks how someone opted in, you should be able to show the form wording, the date, the time and the source. Store them on the record. Keep a dated copy of each version of your form and policy pages. Do not buy or borrow lists: consent given to another business is not consent to you.</p>
+<p>If a carrier or a customer asks how someone opted in, you should be able to show the form wording, the date, the time and the source. Store them on the record. Texts from personal phones leave no such trail; see <a href="/blog/reps-texting-from-personal-phones">reps texting from personal phones</a>. Keep a dated copy of each version of your form and policy pages. Do not buy or borrow lists: consent given to another business is not consent to you.</p>
 <h2 id="after-approval">After approval</h2>
 <p>When the campaign is approved, see <a href="/blog/send-sms-from-salesforce">how to send SMS from Salesforce</a>.</p>
 <p>Send a few test messages to phones on different carriers. Confirm they arrive, replies reach Salesforce and STOP works. Then start with a modest volume and watch delivery and opt-outs for the first weeks before you scale up.</p>

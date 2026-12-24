@@ -1,0 +1,6 @@
+.claude/
+node_modules/
+.env
+.env.*
+.replit
+node_modules/

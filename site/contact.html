@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contact Bold Text &amp; Call | Book a Walkthrough</title>
 <meta name="description" content="Tell us how your team works in Salesforce and we will show you texting and calling set up for it.">
 <link rel="canonical" href="https://boldtextcall.com/contact">
@@ -15,8 +17,8 @@
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=117c6c30">
-<script src="/assets/site.js?v=117c6c30" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=241beb24">
+<script src="/assets/site.js?v=241beb24" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,19 +33,22 @@
 
 <section class="hero page-hero" aria-labelledby="ct-h1"><div class="wrap"><p class="kicker">Contact us</p><h1 id="ct-h1" class="h2">Tell us how your team works.</h1><p class="lead">We install and configure texting, calling and messaging in Salesforce around your real workflows. Share a few details and someone from our sales team will get back to you.</p></div></section>
 <section class="sec" aria-label="Contact form"><div class="wrap contact-grid">
-<div class="card"><h2 class="sr-only">Send an inquiry</h2><form class="form" data-api="/api/contact" novalidate aria-describedby="contact-note" data-ok="Thanks. We received your inquiry and will reply by email.">
+<div class="card"><h2 class="sr-only">Send an inquiry</h2><form class="form" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST" data-w2l aria-describedby="contact-note">
+<input type="hidden" name="oid" value="TODO-ORG-ID"><input type="hidden" name="retURL" value="https://boldtextcall.com/thank-you"><input type="hidden" name="lead_source" value="Web"><input type="hidden" name="TODO-CONSENT-VERSION-FIELD-ID" value="sms-consent-2026-12">
 <p id="contact-note" class="hint" style="margin:0">Fields marked Required must be filled in. Everything else is optional.</p>
-<div class="two"><div class="field"><label for="contact-name">Name<span class="req">Required</span></label><input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" required aria-required="true"></div>
-<div class="field"><label for="contact-email">Work email<span class="req">Required</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true"></div></div>
-<div class="two"><div class="field"><label for="contact-company">Company<span class="req">Required</span></label><input id="contact-company" type="text" name="company" autocomplete="organization" maxlength="150" required aria-required="true"></div>
-<div class="field"><label for="contact-phone">Phone<span class="opt">Optional</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-phone-hint"><p class="hint" id="contact-phone-hint">Required only if you opt in to text messages below.</p></div></div>
-<div class="field"><label for="contact-message">Anything you'd like us to know?<span class="opt">Optional</span></label><textarea id="contact-message" name="message" rows="6" maxlength="5000" placeholder="Your Salesforce setup, team size, channels you need..." aria-describedby="contact-count"></textarea><p class="hint" id="contact-count" data-count>0 / 5,000</p></div>
-<div class="hp" aria-hidden="true"><label for="contact-fax">Company fax</label><input id="contact-fax" type="text" name="companyFax" tabindex="-1" autocomplete="off"></div>
-<div class="consent field"><input id="contact-sms" name="smsConsent" type="checkbox" aria-describedby="contact-sms-links"><div><label for="contact-sms"><b>Text messages <span class="opt">Optional</span></b>I agree to receive SMS messages from Bold Text and Call about my inquiry, requested demos, and related follow-up at the phone number provided, including messages sent using automated technology. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</label><p id="contact-sms-links" class="hint"><a href="/privacy">Privacy Policy</a> · <a href="/sms-terms">SMS Terms</a></p></div></div>
+<div class="two"><div class="field"><label for="contact-first">First name<span class="req">Required</span></label><input id="contact-first" type="text" name="first_name" autocomplete="given-name" maxlength="40" required aria-required="true" data-v="first"></div>
+<div class="field"><label for="contact-last">Last name<span class="req">Required</span></label><input id="contact-last" type="text" name="last_name" autocomplete="family-name" maxlength="80" required aria-required="true" data-v="last"></div></div>
+<div class="two"><div class="field"><label for="contact-email">Work email<span class="req">Required</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="80" required aria-required="true" data-v="email"></div>
+<div class="field"><label for="contact-company">Company<span class="req">Required</span></label><input id="contact-company" type="text" name="company" autocomplete="organization" maxlength="40" required aria-required="true" data-v="company"></div></div>
+<div class="field"><label for="contact-phone">Phone<span class="opt">Optional</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-phone-hint" data-v="phone"><p class="hint" id="contact-phone-hint">Required only if you opt in to text messages below.</p></div>
+<div class="field"><label for="contact-message">Anything you'd like us to know?<span class="opt">Optional</span></label><textarea id="contact-message" name="description" rows="6" maxlength="5000" placeholder="Your Salesforce setup, team size, channels you need..." aria-describedby="contact-count"></textarea><p class="hint" id="contact-count" data-count>0 / 5,000</p></div>
+<div class="hp" aria-hidden="true"><label for="contact-fax">Company fax</label><input id="contact-fax" type="text" name="TODO-HONEYPOT-FIELD-ID" tabindex="-1" autocomplete="off" data-v="hp"></div>
+<div class="consent field"><input id="contact-sms" name="TODO-CONSENT-FIELD-ID" type="checkbox" value="1" aria-describedby="contact-sms-links" data-v="sms"><div><label for="contact-sms"><b>Text messages <span class="opt">Optional</span></b>I agree to receive SMS messages from Bold Text and Call about my inquiry, requested demos, and related follow-up at the phone number provided, including messages sent using automated technology. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</label><p id="contact-sms-links" class="hint"><a href="/privacy">Privacy Policy</a> · <a href="/sms-terms">SMS Terms</a></p></div></div>
 <p class="hint">We use the information you submit to respond to your inquiry. Submitting this form does not sign you up for marketing, and you will not receive text messages unless you check the optional box above.</p>
+<input type="hidden" name="captcha_settings" value="{&quot;keyname&quot;:&quot;TODO-RECAPTCHA-KEY-NAME&quot;,&quot;fallback&quot;:&quot;true&quot;,&quot;orgId&quot;:&quot;TODO-ORG-ID&quot;,&quot;ts&quot;:&quot;&quot;}" data-captcha-settings>
+<div class="g-recaptcha" id="contact-captcha" data-sitekey="TODO-RECAPTCHA-SITE-KEY" hidden></div>
 <div class="status" role="status" tabindex="-1" hidden></div>
-<noscript><p class="status bad">This form needs JavaScript. Email us at <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p></noscript>
-<div><button class="btn solid" type="submit" data-label="Send inquiry">Send inquiry</button></div>
+<div><button class="btn solid" type="submit">Send inquiry</button></div>
 </form></div>
 <aside><h2>Prefer email?</h2><p>Write to us directly and we will pick it up from there.</p><p><a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a></p>
 <h2>What happens next</h2><ol><li>We read your note and look at how your team uses Salesforce.</li><li>We reply by email to set up a short call.</li><li>We scope numbers, channels and setup for your workflows.</li></ol>

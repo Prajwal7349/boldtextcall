@@ -1,7 +1,0 @@
-# www to apex (needs both hostnames on the host)
-https://www.boldtextcall.com/* https://boldtextcall.com/:splat 301!
-/index.html / 301
-/blog/ /blog 301
-/blog/index.html /blog 301
-# kept as on the live site; decision open (GO-LIVE.md item 5)
-/btchub https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa 302

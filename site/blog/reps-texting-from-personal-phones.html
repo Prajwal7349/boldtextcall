@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Reps Texting From Personal Phones: The Risks</title>
 <meta name="description" content="What you lose when reps text customers from their own phones, and how to put those messages on the CRM record.">
 <link rel="canonical" href="https://boldtextcall.com/blog/reps-texting-from-personal-phones">
@@ -112,8 +114,8 @@
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=117c6c30">
-<script src="/assets/site.js?v=117c6c30" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=241beb24">
+<script src="/assets/site.js?v=241beb24" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -145,6 +147,7 @@
 <p>The problem is not the handset. It is the number and the record. A personal number puts the relationship and the history outside your business.</p>
 <h2 id="what-goes-missing">What goes missing</h2>
 <ul><li><strong>History.</strong> Colleagues cannot see what was promised.</li><li><strong>Cover.</strong> Nobody can pick up when a rep is out.</li><li><strong>Reporting.</strong> Response times and volumes are invisible.</li><li><strong>The customer.</strong> When a rep leaves, clients may keep texting them.</li><li><strong>Opt-outs.</strong> A &quot;stop texting me&quot; sent to one phone does not reach your systems.</li><li><strong>Privacy.</strong> Reps give out their own numbers and get messages at night.</li></ul>
+<p>The same gap applies to WhatsApp; see how to get <a href="/blog/whatsapp-salesforce-integration">WhatsApp conversations logged in Salesforce</a>.</p>
 <figure><img src="/blog/images/reps-texting-from-personal-phones-1.webp" width="1200" height="827" loading="lazy" alt="Before: three customer messages on three separate phones. After: the same messages on one Salesforce record"></figure>
 <h2 id="consent-and-records">Consent and records</h2>
 <p>Business texts can fall under consent and calling rules such as the Telephone Consumer Protection Act, and under record-keeping duties in some industries. Those duties apply whatever phone is used. If you cannot retrieve messages, you may struggle to answer a complaint, audit or legal request. This is not legal advice; check the <a href="https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf" rel="noopener">CTIA's messaging principles</a> and ask counsel.</p>
@@ -175,7 +178,7 @@
 <p><strong>Will I get messages at night?</strong> Set notification hours and an after-hours reply.</p>
 <p><strong>Do I have to use my own phone?</strong> Make your policy clear, including any phone allowance, and check local employment rules.</p>
 <h2 id="choosing-a-business-number-app">Choosing a business number app</h2>
-<p>Check that it works on the phones your team has, logs both directions to the right record, handles picture messages, lets you remove a user at once and keeps the history when you do. Test with a rep who is skeptical. They will find the friction first.</p>
+<p>Check that it works on the phones your team has, logs both directions to the right record, handles picture messages, lets you remove a user at once and keeps the history when you do. Test with a rep who is skeptical. They will find the friction first. For a wider look, see this <a href="/blog/best-salesforce-sms-apps">comparison of Salesforce SMS apps</a>.</p>
 <h2 id="faq">FAQ</h2>
 <div class="faq"><details open><summary><h3>Is it OK to text clients from a personal phone?</h3></summary><div class="a"><p>It may be lawful, depending on consent and industry, but it leaves your business without the record. Use a business number.</p></div></details>
 <details><summary><h3>Who owns the customer texts when an employee leaves?</h3></summary><div class="a"><p>It depends on your policy, contracts and state law. In practice, whoever holds the number holds the history, which is why it should be yours.</p></div></details>

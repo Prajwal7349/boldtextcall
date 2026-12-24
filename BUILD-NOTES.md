@@ -9,6 +9,24 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - Images: `src/optimize-images.mjs` made the WebP/AVIF/icon files once (needs the free `sharp` package via `NODE_PATH`). Not needed for a normal build.
 - Sources: live site crawled 2026-12-24 (server HTML plus the data in its JS bundle: demo list, industry texts, pricing tables, form fields); blog pages from `/Users/admin/boldtextcall/publish/blog` (approved build); metadata from `seo/page-meta.csv`; link plan from `seo/link-plan.md`.
 
+## GitHub Pages (BTC-6, 2026-12-24)
+- `site/` is the published folder: flat `page.html` files, `CNAME` = `boldtextcall.com`, `.nojekyll` (so Pages serves files as they are, no Jekyll build). `_redirects` and `_headers` are gone.
+- **Security headers:** Pages cannot send custom headers. The CSP is now a `<meta http-equiv="Content-Security-Policy">` on every page, plus `<meta name="referrer" content="strict-origin-when-cross-origin">`. Lost with the headers file: `frame-ancestors` and `X-Frame-Options` (not allowed in a meta tag, so other sites can frame the pages), `X-Content-Type-Options` (Pages sends `nosniff` itself [VERIFY]), HSTS (Pages sends its own once "Enforce HTTPS" is on), and the long cache rules (Pages uses its own `max-age=600`). If those matter, put Cloudflare in front later.
+- CSP changes for the forms: `script-src` and `frame-src` add `https://www.google.com https://www.gstatic.com` (reCAPTCHA); `form-action` adds `https://webto.salesforce.com`.
+- **Redirects:** no server redirects on Pages, so moved URLs get a redirect page (meta refresh + canonical + `noindex`). Only `/btchub` needs one; every other old URL keeps its address.
+- **GitHub settings, not files (client or with their access):** Settings → Pages → Custom domain `boldtextcall.com`; tick **Enforce HTTPS** once the certificate is issued (this gives http→https). **www→apex:** add a `www` CNAME record to `<user>.github.io`; with the apex as the custom domain, Pages redirects `www` to the apex. DNS records are in GO-LIVE.md section 4. Publish from a clean repo or an Actions build of `site/` only (GO-LIVE 9.5).
+- QA scripts must glob `**/*.html`, not `**/index.html`, and skip `btchub.html` (redirect page) and `thank-you.html` (`noindex`). `src/check.mjs` now checks both, plus CNAME, `.nojekyll`, no `_redirects`/`_headers`, CSP meta on every page, and that every form is a Web-to-Lead form returning to `/thank-you`.
+
+## Web-to-Lead forms (BTC-6)
+- Both forms (`/contact` and `/salesforce-texting` use the contact form; `/more-products#product-aeo` has the AEO form) `POST` to `https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8`. No fetch, no server, no token.
+- Hidden: `oid` = `TODO-ORG-ID`, `retURL` = `https://boldtextcall.com/thank-you`, `lead_source` = `Web` (contact; a value in Salesforce's default picklist) or `AEO Audit` (AEO form, as god asked). GO-LIVE 9.2 suggested `Website - Contact` / `Website - AEO Audit`; the admin must make the values match the picklist. All placeholders are in the `W2L` object at the top of `src/build.mjs`.
+- Standard fields: `first_name`, `last_name` (the one Name box is now two; Last Name is required on a Lead), `email`, `company`, `phone`, `description` (message), `URL` (AEO website).
+- Custom fields (IDs from the admin): SMS consent checkbox `TODO-CONSENT-FIELD-ID` (value `1`, unticked by default, live consent text word for word beside it), consent text version `TODO-CONSENT-VERSION-FIELD-ID` = `sms-consent-2026-12`, AEO privacy checkbox `TODO-PRIVACY-FIELD-ID`, honeypot `TODO-HONEYPOT-FIELD-ID` (hidden field kept; a Lead validation rule should reject filled values).
+- reCAPTCHA placeholder: a hidden `captcha_settings` field (key name `TODO-RECAPTCHA-KEY-NAME`, org ID, timestamp) and a `g-recaptcha` box with `TODO-RECAPTCHA-SITE-KEY`. `site.js` loads Google's script and refreshes the timestamp every 0.5 s only once a real site key is set; until then the box stays hidden.
+- `site.js` adds friendlier error messages, makes Phone required when SMS consent is ticked, drops honeypot-filled posts, and asks for the reCAPTCHA tick. Without JavaScript the browser's own required-field checks apply and the form still posts; the phone-with-consent rule then does not run.
+- Not added: `debug=1` / `debugEmail` test fields for the github.io preview (GO-LIVE 9.2). Add them only for the test and remove before go-live.
+- Tested locally with the Salesforce request intercepted (nothing sent): empty submit and consent-without-phone are blocked with messages; a valid submit posts `oid, retURL, lead_source, first_name, last_name, email, company, phone, description`, the custom fields and `captcha_settings`.
+
 ## File layout (important for hosting and QA scripts)
 Pages are flat `.html` files: `site/pricing.html` is served at `/pricing`, `site/blog/<slug>.html` at `/blog/<slug>`, `site/blog.html` at `/blog`. Cloudflare Pages and Netlify serve these without a trailing slash by default. A folder `index.html` layout would make those hosts redirect to `/pricing/`, which breaks the no-trailing-slash rule. **QA scripts that glob `**/index.html` (for example the one in `qa/AEO-CHECKS.md` section 5) must glob `**/*.html` instead.** nginx equivalent: `try_files $uri $uri.html =404;`.
 
@@ -28,11 +46,11 @@ All old URLs keep the same address and every section id.
 | (new) | `blog.html` | `/blog` | Index of 13 posts |
 | (new) | `blog/<slug>.html` x 13 | `/blog/<slug>` | 10dlc-registration-salesforce, 360sms-implementation-partner, ai-voice-agent-salesforce, best-salesforce-sms-apps, reps-texting-from-personal-phones, salesforce-dialer, salesforce-sms-integration, salesforce-sms-pricing, send-bulk-sms-from-salesforce, send-sms-from-salesforce, speed-to-lead-salesforce, what-is-salesforce-cti, whatsapp-salesforce-integration |
 | (new) | `404.html` | any unknown path | `noindex` |
-| `/btchub` | `_redirects` | 302 to `https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa` | Same as live today; keep or drop is open (GO-LIVE.md item 5). Still `Disallow` in robots.txt |
-| `https://www.boldtextcall.com/*` | `_redirects` | 301 to `https://boldtextcall.com/:splat` | Needs both hostnames on the host |
-| `/index.html`, `/blog/`, `/blog/index.html` | `_redirects` | 301 to clean URL | Other trailing-slash forms: the hosts strip them |
+| `/btchub` | `btchub.html` (redirect page) | meta refresh (0 s) + canonical to `https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa`, `noindex`, not in sitemap | Same target as live; keep or drop is open (GO-LIVE.md item 5). The artifact URL is readable in a public repo (GO-LIVE 9.5). Still `Disallow` in robots.txt |
+| `https://www.boldtextcall.com/*` | GitHub setting | 301 to apex | Done by GitHub Pages once the custom domain is `boldtextcall.com` and a `www` CNAME record points at `<user>.github.io` (see GitHub Pages section) |
+| `/index.html`, `/blog/`, other trailing-slash forms | none / `site.js` | `/index.html` is a real file (serves the home page; canonical says `/`). Trailing-slash forms get the 404 page, and `site.js` sends them on to the clean URL | No `blog/index.html` on purpose: a folder index could make Pages redirect `/blog` to `/blog/` [VERIFY on the github.io preview] |
 
-Also in `site/`: `robots.txt` (Allow all, `Disallow: /btchub`, sitemap; no AI crawler is blocked), `sitemap.xml` (24 URLs, each with `lastmod`; posts use their `dateModified`), `manifest.webmanifest`, `favicon.ico` (PNG data), `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `_headers` (the live site's security headers and CSP, plus cache rules), `_redirects`.
+Also in `site/`: `robots.txt` (Allow all, `Disallow: /btchub`, sitemap; no AI crawler is blocked), `sitemap.xml` (24 URLs, each with `lastmod`; posts use their `dateModified`), `manifest.webmanifest`, `favicon.ico` (PNG data), `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `CNAME` (`boldtextcall.com`), `.nojekyll`, `thank-you.html` (Web-to-Lead return page, `noindex`, not in sitemap or menus), `btchub.html` (redirect page). No `_headers` or `_redirects`: GitHub Pages ignores them.
 
 ## Assets to copy to the new host (not in `site/`)
 The demo videos stay on the live server and are referenced by path, `/api/product-media/<file>` (184 MB in total). Copy them to the new host at the same path, or change `MEDIA` in `src/build.mjs` and rebuild:
@@ -40,7 +58,7 @@ The demo videos stay on the live server and are referenced by path, `/api/produc
 All posters (`/product/*-poster.webp`), team photos, customer logos, logos and the 2.4 MB hero animation (`/product/hero-overview-v5.mp4`) are in `site/`.
 
 ## What could not be copied, or changed on purpose
-- **Contact form and AEO report form**: markup, labels, validation messages, SMS consent text and honeypot copied. They post JSON with a one-time token to `/api/contact` and `/api/aeo-audit` (the live Node endpoints), set as `CONTACT_ENDPOINT` / `AEO_ENDPOINT` in `src/build.mjs`, marked **TODO(go-live)** for the Pages Function. On a static host without them the form shows the live site's fallback ("email us at sales@boldercrm.com"). Without JavaScript the forms show that email address.
+- **Contact form and AEO report form**: now plain Salesforce Web-to-Lead forms (BTC-6, GO-LIVE.md section 9). See the Web-to-Lead section below.
 - **Booking calendar** ("Book a Demo"): the live React dialog is replaced by a native `<dialog>` with the same Revenue Grid iframe. Without JavaScript the button opens the booking page in a new tab.
 - **Live chat widget** (360 webchat): kept, but loaded only after the first scroll, tap or key press, to keep it out of the first load. The widget key is a public key already in the live page source, not a secret.
 - **Hero animation**: the live page autoplays a 2.4 MB video (the main cause of its 4.1-4.5 s mobile LCP). Now a preloaded AVIF/WebP poster (fetchpriority high) is shown, and the video loads only when the visitor clicks "Play the animation". The video has no sound track (checked in the file), so a visible text description replaces captions.
@@ -56,7 +74,7 @@ All posters (`/product/*-poster.webp`), team photos, customer logos, logos and t
 - **Home hero** gets one added sentence built from site copy, so the first prose block says what Bold Text & Call is (AEO A1): "Texting and calling inside Salesforce, set up for you. Bold Text & Call is powered by 360SMS: our small US-based team installs it, configures it around your workflows, and supports you after launch."
 - **Videos without captions**: the 26 demo videos and the overview video have no caption files on the live site. The record messaging demo has burned-in captions; the others are unknown. [VERIFY] client to supply WebVTT captions or transcripts (WCAG 1.2.2).
 - **VideoObject on /overview** has no `uploadDate`; the live site does not publish one. [VERIFY]
-- **Blog body links (18) and FAQ edits** being added to the markdown sources by Angela are **not** in this build; it uses the approved `publish/blog` HTML. Ryan mirrors them after hand-off. The related-posts block (link plan section 3) and site-to-post links (section 4) are applied.
+- **Blog body links (18) and FAQ edits (7)** from Angela's markdown are mirrored into the posts at build time by `src/blog-edits.mjs` (log: `seo/links-applied.md`); FAQPage JSON-LD is updated from the same text. The related-posts block (link plan section 3) and site-to-post links (section 4) are applied.
 
 ## Open client items (from publish/UPLOAD-GUIDE.md, still open, still in the post text)
 - [VERIFY] salesforce-dialer: Open CTI position ("Native to Salesforce.").
@@ -70,6 +88,8 @@ None of these notes appear in the HTML or JSON-LD (checked: no `VERIFY` and no H
 
 ## Standards checklist (final build)
 Measured locally: Chrome headless via Playwright; mobile = 390x844, 1.6 Mbps, 150 ms latency, 4x CPU slowdown; axe-core 4.x with WCAG 2.0/2.1/2.2 A and AA plus best-practice rules; html-validate (recommended rules). Not a field (real-user) measurement and not Lighthouse; Darryl's Lighthouse run on a deployed preview is still needed.
+
+**Re-run 2026-12-24 for BTC-6 (after the Pages, form and blog-edit changes):** `node src/check.mjs`: all checks pass (27 HTML files). axe-core (WCAG 2.0/2.1/2.2 A and AA plus best-practice): **0 violations on all 26 pages** (the 13 posts included; one older `empty-table-header` hit on the WhatsApp post, which the earlier 15-page run did not cover, was fixed by making empty corner cells `<td>`). html-validate 11.30 with `html-validate:recommended`: **0 errors outside the same 4 style rules as before** (`doctype-style`, `no-inline-style`, `prefer-native-element`, `valid-id`). The rule counts match the committed build exactly, except that the 2 new pages use the same shared template.
 
 | Item | Result | Evidence |
 |---|---|---|
@@ -100,7 +120,7 @@ Measured locally: Chrome headless via Playwright; mobile = 390x844, 1.6 Mbps, 15
 | Internal links between posts and to product sections | PASS | Related posts by the 4 clusters on all 13 posts; 12 posts linked from site sections per link plan section 4 (+10DLC from /salesforce-texting per the CSV); all `#anchors` resolve; 0 broken internal links |
 | sitemap.xml with /blog and 13 posts, lastmod | PASS | 24 URLs |
 | robots.txt | PASS | `Disallow: /btchub` kept; no AI crawler blocked |
-| No inline secrets | PASS | No keys or tokens in the build; no inline scripts (JSON-LD data blocks only), so the live CSP works unchanged |
+| No inline secrets | PASS | No keys or tokens in the build; no inline scripts (JSON-LD data blocks only), so the CSP meta tag needs no `unsafe-inline` for scripts. Web-to-Lead values are `TODO-` placeholders and public by design |
 | External links rel=noopener | PASS | All 31 external links; 25 return 200; 6 refuse automated checks (403/429: admin.salesforce.com, hhs.gov, sinch.com, help.dialpad.com, bandwidth.com, apps.apple.com), check by hand |
 | 404 page | PASS | `404.html`, noindex |
 | Favicon and web manifest | PASS | |

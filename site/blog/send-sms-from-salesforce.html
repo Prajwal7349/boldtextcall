@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>How to Send SMS From Salesforce (Including Flow)</title>
 <meta name="description" content="Send texts from a Salesforce record or a Flow: the options, steps, trade-offs and consent checks to add first.">
 <link rel="canonical" href="https://boldtextcall.com/blog/send-sms-from-salesforce">
@@ -112,8 +114,8 @@
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=117c6c30">
-<script src="/assets/site.js?v=117c6c30" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=241beb24">
+<script src="/assets/site.js?v=241beb24" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -154,7 +156,7 @@
 <h2 id="route-1-an-sms-app-with-a-flow-action">Route 1: an SMS app with a Flow action</h2>
 <p>With Bold Text &amp; Call, Flow automation is part of the Texting Team plan ($20 per user per month billed yearly, minimum five users, plus a $2,000 per year automation pack), not Starter.</p>
 <ol><li>Install the app and assign permissions to the users and the automation user.</li><li>Add and register your sending number.</li><li>Create a consent field on Contact and Lead if you do not have one.</li><li>Write the message as a template with merge fields.</li><li>In Flow Builder, create a record-triggered flow, for example on Lead created.</li><li>Add entry conditions: mobile number is filled, consent is true, opt-out is false.</li><li>Add the app's send action. Pass the record ID, number, sender and template.</li><li>Add a fault path that creates a task if the send fails.</li><li>Test in a sandbox, then activate.</li></ol>
-<p>Action names and inputs differ by app. Follow your vendor's documentation.</p>
+<p>Action names and inputs differ by app. Follow your vendor's documentation, or consider <a href="/blog/360sms-implementation-partner">having a team set up the app</a>.</p>
 <figure><img src="/blog/images/send-sms-from-salesforce-1.webp" width="1200" height="986" loading="lazy" alt="Drawn Flow diagram: record trigger, consent check, time check, send SMS, log a task"></figure>
 <div role="note" class="cta soft"><p class="lead-in">See texting on a Salesforce record in the <a href="/overview">product overview</a>.</p></div>
 <h2 id="route-2-http-callout-or-external-services">Route 2: HTTP callout or External Services</h2>
