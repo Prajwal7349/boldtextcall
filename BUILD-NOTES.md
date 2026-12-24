@@ -27,6 +27,19 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - Not added: `debug=1` / `debugEmail` test fields for the github.io preview (GO-LIVE 9.2). Add them only for the test and remove before go-live.
 - Tested locally with the Salesforce request intercepted (nothing sent): empty submit and consent-without-phone are blocked with messages; a valid submit posts `oid, retURL, lead_source, first_name, last_name, email, company, phone, description`, the custom fields and `captcha_settings`.
 
+## QA batch 2 (Darryl's report, BTC-2, 2026-12-24)
+- **html-validate: 0 problems** with `html-validate:recommended` on all 27 HTML files. Inline `style=` attributes became named utility classes (`STYLE_CLASS` map in `src/build.mjs`; `!important` keeps the old inline precedence). The build stops if a new inline style has no class. `<!DOCTYPE html>` is uppercase. `role="region"` table wrappers and the announcement bar are now `<section>`s with the same labels.
+- **Section ids starting with a digit** get an `s-` prefix in the posts (14 ids, e.g. `#s-10dlc-registration-checklist`, `#s-7-do-it-yourself-or-get-help`), and the on-page contents links follow. No other page links to these ids. The 10 protected home/product section ids are unchanged.
+- **/terms description:** "Website terms for Bold Text & Call: pricing and written quotes, free trials and Test Drive, third-party providers, responsible use of AI, and how to contact us." (160 characters, from the page's own headings; updated in `seo/page-meta.csv`).
+- **Videos without sound (WCAG 1.2.2):** the demo videos have no audio track (per Darryl's QA and god; the hero animation was checked earlier), so captions are replaced by text descriptions:
+  - Demo dialog: the `<video>` has `aria-describedby="vd-desc"`; a visible line under the player repeats the card's description plus "This demo has no sound." All 28 demo links carry a `data-desc`.
+  - `/overview`: visible line under the player ("Video without sound: a 2 minute 42 second walkthrough ...") linked by `aria-describedby`.
+  - Hero animation: unchanged visible text description.
+  - [VERIFY] if any re-encoded video turns out to have speech, it needs WebVTT captions instead.
+- **Social cards:** Phyllis's 1200x630 cards in `og/` are copied to `site/og/` and used as `og:image`/`twitter:image` (with width, height and alt) on `/`, `/pricing`, `/salesforce-texting`, `/more-products`, `/overview`, `/about`, `/contact`, `/privacy`, `/terms` and `/blog`. `/sms-terms` keeps the logo (no card). `check.mjs` now checks that local og images exist.
+- **Not yet wired:** Andy's re-encoded videos. `media-out/` was empty at commit time. When `media-out/MANIFEST.md` lands, copy the files to `site/media/` and point `MEDIA`/`media()` at `/media/`.
+- Re-run results: `node src/check.mjs` all pass; axe 0 violations on all 26 pages; html-validate 0.
+
 ## File layout (important for hosting and QA scripts)
 Pages are flat `.html` files: `site/pricing.html` is served at `/pricing`, `site/blog/<slug>.html` at `/blog/<slug>`, `site/blog.html` at `/blog`. Cloudflare Pages and Netlify serve these without a trailing slash by default. A folder `index.html` layout would make those hosts redirect to `/pricing/`, which breaks the no-trailing-slash rule. **QA scripts that glob `**/index.html` (for example the one in `qa/AEO-CHECKS.md` section 5) must glob `**/*.html` instead.** nginx equivalent: `try_files $uri $uri.html =404;`.
 

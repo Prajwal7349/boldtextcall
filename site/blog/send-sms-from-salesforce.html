@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
@@ -113,8 +113,8 @@
 <meta name="theme-color" content="#18A0DB">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/brand/favicon.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=8ac0ea4a">
-<script src="/assets/site.js?v=8ac0ea4a" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=7e66df95">
+<script src="/assets/site.js?v=7e66df95" defer></script>
 </head>
 <body data-chat="https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&amp;webchatkey=WebChatDev3">
 <a class="skip" href="#main">Skip to content</a>
@@ -148,9 +148,9 @@
 <p>Check which objects your app supports, including custom ones, and who else can read the history. For sending to many people at once, see <a href="/blog/send-bulk-sms-from-salesforce">bulk SMS in Salesforce</a>.</p>
 <h2 id="flow-does-not-text-on-its-own">Flow does not text on its own</h2>
 <p>Flow decides when something should happen and to which record. Delivery needs a messaging provider, a registered sending number and permission to text the person. Set up those three before you build anything. For US local numbers that includes <a href="/blog/10dlc-registration-salesforce">10DLC registration</a>.</p>
-<div class="table" tabindex="0" role="region" aria-label="Flow does not text on its own"><table><thead><tr><th scope="col">Route</th><th scope="col">Skills needed</th><th scope="col">Replies on the record</th><th scope="col">Best for</th></tr></thead><tbody><tr><th scope="row">SMS app Flow action</th><td>Admin</td><td>Handled by the app</td><td>Most sales and service teams</td></tr>
+<section class="table" tabindex="0" aria-label="Flow does not text on its own"><table><thead><tr><th scope="col">Route</th><th scope="col">Skills needed</th><th scope="col">Replies on the record</th><th scope="col">Best for</th></tr></thead><tbody><tr><th scope="row">SMS app Flow action</th><td>Admin</td><td>Handled by the app</td><td>Most sales and service teams</td></tr>
 <tr><th scope="row">HTTP callout</th><td>Admin comfortable with APIs</td><td>You build it</td><td>One-way alerts</td></tr>
-<tr><th scope="row">Apex action</th><td>Developer</td><td>You build it</td><td>Unusual logic or high control</td></tr></tbody></table></div>
+<tr><th scope="row">Apex action</th><td>Developer</td><td>You build it</td><td>Unusual logic or high control</td></tr></tbody></table></section>
 <figure><img src="/blog/images/send-sms-from-salesforce-2.webp" width="1200" height="742" loading="lazy" alt="Table comparing an SMS app action, an HTTP callout and an Apex action on skills, replies and best use"></figure>
 <h2 id="route-1-an-sms-app-with-a-flow-action">Route 1: an SMS app with a Flow action</h2>
 <p>With Bold Text &amp; Call, Flow automation is part of the Texting Team plan ($20 per user per month billed yearly, minimum five users, plus a $2,000 per year automation pack), not Starter.</p>
@@ -173,11 +173,11 @@
 <p>Bold Text &amp; Call plans include opt-out compliance and quiet hours, and <a href="/more-products#product-timezone">TimeZone Finder</a> is available for local calling times.</p>
 <h2 id="test-plan-and-common-errors">Test plan and common errors</h2>
 <p>Test these before activating: a record with consent, one without, one opted out, a bad number, an empty merge field, an after-hours trigger and a bulk update of 200 records.</p>
-<div class="table" tabindex="0" role="region" aria-label="Test plan and common errors"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><th scope="row">Nothing sends</th><td>Entry conditions too strict or flow inactive</td><td>Use Flow debug on a test record</td></tr>
+<section class="table" tabindex="0" aria-label="Test plan and common errors"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><th scope="row">Nothing sends</th><td>Entry conditions too strict or flow inactive</td><td>Use Flow debug on a test record</td></tr>
 <tr><th scope="row">&quot;You have uncommitted work pending&quot;</th><td>Callout in the same transaction</td><td>Move the send to an asynchronous path</td></tr>
 <tr><th scope="row">Sends twice</th><td>Flow runs on every update</td><td>Trigger only when the record changes to meet conditions</td></tr>
 <tr><th scope="row">Permission error</th><td>Automation user lacks app access</td><td>Assign the permission set</td></tr>
-<tr><th scope="row">Sent but not received</th><td>Number unregistered or carrier filtering</td><td>Check registration and delivery status</td></tr></tbody></table></div>
+<tr><th scope="row">Sent but not received</th><td>Number unregistered or carrier filtering</td><td>Check registration and delivery status</td></tr></tbody></table></section>
 <h2 id="which-way-to-send-sms-from-salesforce-fits">Which way to send SMS from Salesforce fits</h2>
 <p>Choose the app action if reps need two-way conversations on records. Choose a callout for a few one-way alerts where replies do not matter. Choose Apex if you already have developers and a reason the other two will not do.</p>
 <h2 id="worked-example-confirm-an-appointment">Worked example: confirm an appointment</h2>
@@ -220,14 +220,14 @@
 <div><a class="brand" href="/"><img src="/brand/logo-on-dark-124.webp" width="62" height="44" alt="Bold Text &amp; Call home" loading="lazy"><span>Powered by 360SMS</span></a>
 <p class="tag">Salesforce messaging, SMS, calling, AI messaging agents and AI voice agents.</p>
 <address>Bold Text &amp; Call is a BolderCRM company.<br>750 St. Andrews, Louisville, CO<br><a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a><a href="tel:+13038003258">+1&nbsp;(303)&nbsp;800&#8209;3258</a></address></div>
-<nav aria-label="Footer products"><h2>Products</h2><ul><li><a href="/#messaging">Messaging + AI</a></li><li><a href="/#textolic">360 Textolic</a></li><li><a href="/#calling">Calling + AI</a></li></ul><h2 style="margin-top:18px">More Products</h2><ul><li><a href="/more-products#product-mass-email">Mass Email</a></li><li><a href="/more-products#product-verification">Phone &amp; Email Verification</a></li><li><a href="/more-products#product-timezone">TimeZone Finder</a></li><li><a href="/more-products#product-file-sync">File Sync</a></li><li><a href="/more-products#product-datacraft">360DataCraft</a></li><li><a href="/more-products#product-aeo">AEO Score Report</a></li></ul></nav>
+<nav aria-label="Footer products"><h2>Products</h2><ul><li><a href="/#messaging">Messaging + AI</a></li><li><a href="/#textolic">360 Textolic</a></li><li><a href="/#calling">Calling + AI</a></li></ul><h2 class="mt-18">More Products</h2><ul><li><a href="/more-products#product-mass-email">Mass Email</a></li><li><a href="/more-products#product-verification">Phone &amp; Email Verification</a></li><li><a href="/more-products#product-timezone">TimeZone Finder</a></li><li><a href="/more-products#product-file-sync">File Sync</a></li><li><a href="/more-products#product-datacraft">360DataCraft</a></li><li><a href="/more-products#product-aeo">AEO Score Report</a></li></ul></nav>
 <nav aria-label="Footer"><h2>Company</h2><ul><li><a href="/#why-bold">Why Choose Us</a></li><li><a href="/#messaging">Messaging + AI</a></li><li><a href="/#calling">Calling + AI</a></li><li><a href="/#industries">Industries</a></li><li><a href="/#customers">Customers</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact Us</a></li><li><a href="/about">About Us</a></li><li><a href="/blog">Blog</a></li><li><a href="/salesforce-texting">Salesforce texting — set up for you</a></li></ul></nav>
 <nav aria-label="Try and compare"><h2>Try and compare</h2><ul><li><a href="/overview">Product overview video</a></li><li><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpSyIEAV" target="_blank" rel="noopener noreferrer">Free trial &amp; Test Drive<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="/#compare">Compare your options</a></li><li><a href="/#relationship">Bold Text &amp; Call and 360SMS</a></li></ul></nav>
 </div>
 <nav class="connect" id="connect" aria-label="Connect with Bold Text &amp; Call"><h2>Connect with Bold Text &amp; Call</h2><a href="https://www.facebook.com/profile.php?id=61581738519421" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/company/bold-text-call/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a><a href="https://api.whatsapp.com/send?phone=19707174710&amp;text=Can%20I%20get%20more%20info%20on%20Bold%20Text%20and%20Call%3F" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.instagram.com/boldtextandcall/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></nav>
-<div class="legal"><nav aria-label="Legal policies" style="display:flex;flex-wrap:wrap;gap:4px 24px"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-terms">SMS Messaging Terms</a></nav><p>Salesforce is a trademark of Salesforce, Inc. Other platform names and logos belong to their owners.</p></div>
+<div class="legal"><nav class="links-row" aria-label="Legal policies"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-terms">SMS Messaging Terms</a></nav><p>Salesforce is a trademark of Salesforce, Inc. Other platform names and logos belong to their owners.</p></div>
 </div></footer>
-<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none"></video><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
+<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none" aria-describedby="vd-desc"></video><p class="vd-desc" id="vd-desc">This demo has no sound.</p><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
 <dialog id="book-dialog" class="book" aria-labelledby="bd-title"><div class="dh"><h2 id="bd-title">Book a demo with Bold Text &amp; Call</h2><button class="x" type="button" aria-label="Close booking calendar">×</button></div><iframe data-src="https://rgbolder-crm-sf.revenuegrid.com/book/u/5GsVitoy" title="Booking calendar" loading="lazy"></iframe><p class="dlink">Calendar not loading? <a href="https://rgbolder-crm-sf.revenuegrid.com/book/u/5GsVitoy" target="_blank" rel="noopener noreferrer">Open the booking page<span class="sr-only"> (opens in a new tab)</span></a>.</p></dialog>
 </body>
 </html>

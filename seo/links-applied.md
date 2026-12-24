@@ -57,3 +57,7 @@ Angela's markdown in `/Users/admin/boldtextcall/blogs/` is the source. `src/blog
 - A diff against the committed build shows only these paragraphs and answers changed in the 12 affected posts. JSON-LD otherwise has the same content; only the whitespace changed in the 7 posts whose FAQ was updated.
 - No `<!-- VERIFY -->` comment reaches the HTML (row 7's comment is stripped; check.mjs confirms no comments in pages).
 - Every post now has at least 3 links in from other posts in the body, plus the related-posts block.
+
+## QA sync (BTC-2, matches Ryan's commit b6e1a49)
+- salesforce-dialer: removed the DialSheet feature-list sentence and the DialSheet entry in Sources. The sentence "Sales Dialer is Salesforce's add-on for calling from Lightning Experience." stays.
+- 360sms-implementation-partner: heading "What BTC does" is now "What Bold Text & Call does". The section id becomes `what-bold-text-call-does`; no post links to the old id.

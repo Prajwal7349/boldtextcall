@@ -1,0 +1,15 @@
+# IA v2 notes (BTC-7)
+## Menu
+Home | Solutions: Messaging + AI, Calling + AI | Industries: Sales teams, Healthcare and wellness, Real estate, Education, Legal, Finance and mortgage, Insurance | Resources: Blogs, Whitepapers, Guides, E-books | About Us: Customers, Our Team, Contact Us | Pricing | Book a Demo.
+`/salesforce-texting`, `/overview`, `/more-products` stay live and move to the footer (Products); `/salesforce-texting` keeps the term "salesforce texting".
+## URLs
+- 24 existing URLs keep their address; **no redirect pages needed**. Dropdown parents (Solutions, Industries, Resources, About Us) are menu labels only, not pages, so no `/solutions`, `/industries` or `/about-us` URL exists. Option: give `/industries` an index page later.
+- 29 new URLs: /customers, /our-team, /solutions/{messaging-ai,calling-ai}, /industries/{7}, /whitepapers, /guides, /ebooks, and 15 resource pages. Flat files as built: `site/industries/<slug>.html` etc., no folder index files, no trailing slash.
+- Home anchors kept as-is: #top, #why-bold, #compare, #relationship, #messaging, #agents, #messaging-capabilities, #calling, #calling-capabilities, #textolic, #industries, #customers, #pricing, #connect, plus ids used by posts (#why-bold, #compare, #messaging, #calling...). Do not delete home sections when new pages are added; copy, do not move.
+- /about#team-heading and #about-cta: keep a short team teaser on /about so the old ids still resolve.
+## SEO rules
+- One keyword per page; no two rows share a title, H1 or primary keyword. `salesforce texting` stays with /salesforce-texting; `salesforce sms pricing` with the blog post; `/pricing` with its current keyword.
+- /customers: logos are 360 Degree Cloud customers, never BTC customers (site-audit proof rules). Only the attributed RPOA Advisors quote is safe; two quotes need [VERIFY].
+- Industry pages reuse industries.json text; avoid copying it word for word onto both home and page: home keeps the summary, page expands.
+- Titles <=60, meta <=160 (checked by script). Sitemap, breadcrumbs, JSON-LD (Article per resource) and per-page social image to be added at build. Re-run my page-meta check against ia-v2.csv after build.
+- Volumes for all new keywords [VERIFY] (Semrush not live).

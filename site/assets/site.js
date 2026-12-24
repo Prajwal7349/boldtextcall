@@ -15,6 +15,7 @@
       t.textContent = a.dataset.title || 'Product demo';
       v.poster = a.dataset.poster || ''; v.src = a.href; dl.href = a.href;
       v.setAttribute('aria-label', a.dataset.title || 'Product demo');
+      $('#vd-desc', vd).textContent = (a.dataset.desc ? a.dataset.desc + ' ' : '') + 'This demo has no sound.';
       vd.showModal(); v.play().catch(() => {});
     });
     vd.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });

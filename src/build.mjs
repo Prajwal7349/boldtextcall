@@ -47,9 +47,12 @@ const json = f => JSON.parse(fs.readFileSync(path.join(SRC, 'data', f), 'utf8'))
 const fontsCss = `@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(/assets/fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Spline Sans Mono";src:url(/assets/fonts/spline-sans-mono.woff2) format("woff2");font-weight:300 700;font-display:swap}`;
-const css = (fontsCss + '\n' + fs.readFileSync(path.join(SRC, 'base.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'pages.css'), 'utf8'))
+let css = (fontsCss + '\n' + fs.readFileSync(path.join(SRC, 'base.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'pages.css'), 'utf8'))
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
 const js = fs.readFileSync(path.join(SRC, 'site.js'), 'utf8');
+// Utility classes that replace inline style attributes (html-validate no-inline-style). Map style -> class.
+const STYLE_CLASS = {"margin-top:18px": "mt-18", "display:flex;flex-wrap:wrap;gap:4px 24px": "links-row", "margin-top:8px": "mt-8", "margin-top:14px": "mt-14", "margin-top:24px": "mt-24", "color:var(--sky)": "c-sky", "margin:0": "m-0", "margin-top:16px": "mt-16", "max-width:860px": "mw-860", "max-width:1000px": "mw-1000", "margin-top:56px": "mt-56", "margin-top:28px": "mt-28", "margin-top:20px": "mt-20", "margin-top:10px": "mt-10", "margin-top:0": "mt-0", "font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)": "fs-quote", "color:#fff": "c-white", "padding-top:0": "pt-0", "margin-top:6px": "mt-6", "margin-top:64px": "mt-64", "margin-top:56px;font:700 1.5rem/1.3 var(--display)": "h-logos", "margin-top:12px": "mt-12", "font:700 1.5rem/1.25 var(--display);color:var(--heading);margin:0 0 12px": "h-card", "font:500 12px/1.4 var(--mono);color:var(--sky)": "kick-sky", "font:500 12px/1.4 var(--mono)": "kick-mono", "font-style:normal;margin-top:12px;color:var(--on-dark-2)": "addr-dark", "font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem)": "fs-quote-lg", "font-size:1.5rem": "fs-15", "font-size:1.0625rem": "fs-1063", "color:var(--heading)": "c-heading", "color:#ffffffdb;margin-top:20px;font-size:1.1875rem;line-height:1.6;max-width:34em": "hero-lead", "border-radius:50%;width:120px;height:120px": "avatar-120"};
+css += ".mt-18{margin-top:18px!important}.links-row{display:flex!important;flex-wrap:wrap!important;gap:4px 24px!important}.mt-8{margin-top:8px!important}.mt-14{margin-top:14px!important}.mt-24{margin-top:24px!important}.c-sky{color:var(--sky)!important}.m-0{margin:0!important}.mt-16{margin-top:16px!important}.mw-860{max-width:860px!important}.mw-1000{max-width:1000px!important}.mt-56{margin-top:56px!important}.mt-28{margin-top:28px!important}.mt-20{margin-top:20px!important}.mt-10{margin-top:10px!important}.mt-0{margin-top:0!important}.fs-quote{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)!important}.c-white{color:#fff!important}.pt-0{padding-top:0!important}.mt-6{margin-top:6px!important}.mt-64{margin-top:64px!important}.h-logos{margin-top:56px!important;font:700 1.5rem/1.3 var(--display)!important}.mt-12{margin-top:12px!important}.h-card{font:700 1.5rem/1.25 var(--display)!important;color:var(--heading)!important;margin:0 0 12px!important}.kick-sky{font:500 12px/1.4 var(--mono)!important;color:var(--sky)!important}.kick-mono{font:500 12px/1.4 var(--mono)!important}.addr-dark{font-style:normal!important;margin-top:12px!important;color:var(--on-dark-2)!important}.fs-quote-lg{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem)!important}.fs-15{font-size:1.5rem!important}.fs-1063{font-size:1.0625rem!important}.c-heading{color:var(--heading)!important}.hero-lead{color:#ffffffdb!important;margin-top:20px!important;font-size:1.1875rem!important;line-height:1.6!important;max-width:34em!important}.avatar-120{border-radius:50%!important;width:120px!important;height:120px!important}";
 // Carrier-facing consent wording is served by the live API; kept word for word (it says "Bold Text and Call").
 const SMS_CONSENT = 'I agree to receive SMS messages from Bold Text and Call about my inquiry, requested demos, and related follow-up at the phone number provided, including messages sent using automated technology. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.';
 const ver = crypto.createHash('sha1').update(css + js).digest('hex').slice(0, 8);
@@ -64,8 +67,8 @@ const ext = (href, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="$
 const book = (label = 'Book a Demo', cls = 'btn') => `<a class="${cls}" href="${BOOK}" target="_blank" rel="noopener noreferrer" data-book>${label} ${arrow}<span class="sr-only"> (opens the booking calendar)</span></a>`;
 const media = f => `${MEDIA}/api/product-media/${f}`;
 const poster = f => `/product/${f.replace(/\.mp4$/, '')}-poster.webp`;
-const watch = (title, file, posterFile) => `<a class="watch" href="${media(file)}" data-video data-title="${esc(title)}" data-poster="${posterFile || poster(file)}" aria-label="Watch demo: ${esc(title)}">${play}Watch demo</a>`;
-const demoCard = (title, desc, file, opts = {}) => `<article class="card"${opts.id ? ` id="${opts.id}"` : ''}><h3>${esc(title)}</h3><p>${esc(desc)}</p>${opts.extra || ''}${watch(title, file, opts.poster)}</article>`;
+const watch = (title, file, posterFile, desc = '') => `<a class="watch" href="${media(file)}" data-video data-title="${esc(title)}" data-desc="${esc(desc)}" data-poster="${posterFile || poster(file)}" aria-label="Watch demo: ${esc(title)}">${play}Watch demo</a>`;
+const demoCard = (title, desc, file, opts = {}) => `<article class="card"${opts.id ? ` id="${opts.id}"` : ''}><h3>${esc(title)}</h3><p>${esc(desc)}</p>${opts.extra || ''}${watch(title, file, opts.poster, desc)}</article>`;
 const card = (title, body) => `<article class="card"><h3>${esc(title)}</h3>${body.startsWith('<') ? body : `<p>${esc(body)}</p>`}</article>`;
 
 const MAIN_PRODUCTS = [
@@ -106,7 +109,7 @@ const footer = () => `<footer class="site-footer"><div class="wrap">
 <div class="legal"><nav aria-label="Legal policies" style="display:flex;flex-wrap:wrap;gap:4px 24px"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-terms">SMS Messaging Terms</a></nav><p>Salesforce is a trademark of Salesforce, Inc. Other platform names and logos belong to their owners.</p></div>
 </div></footer>`;
 
-const dialogs = `<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none"></video><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
+const dialogs = `<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none" aria-describedby="vd-desc"></video><p class="vd-desc" id="vd-desc">This demo has no sound.</p><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
 <dialog id="book-dialog" class="book" aria-labelledby="bd-title"><div class="dh"><h2 id="bd-title">Book a demo with Bold Text &amp; Call</h2><button class="x" type="button" aria-label="Close booking calendar">×</button></div><iframe data-src="${BOOK}" title="Booking calendar" loading="lazy"></iframe><p class="dlink">Calendar not loading? ${ext(BOOK, 'Open the booking page')}.</p></dialog>`;
 
 // ---------- JSON-LD ----------
@@ -124,8 +127,14 @@ const faqLd = qa => ({ '@type': 'FAQPage', mainEntity: qa.map(([q, a]) => ({ '@t
 const ld = nodes => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c')}</script>`;
 
 // ---------- layout ----------
+// Social cards from Phyllis (og/<page>.png, 1200x630) for the core pages; copied to site/og/.
+const OG_DIR = path.join(ROOT, 'og');
+const ogCard = url => { const n = url === '/' ? 'index' : url.slice(1); return fs.existsSync(path.join(OG_DIR, n + '.png')) ? n : null; };
+if (fs.existsSync(OG_DIR)) for (const f of fs.readdirSync(OG_DIR).filter(f => f.endsWith('.png'))) { fs.mkdirSync(path.join(OUT, 'og'), { recursive: true }); fs.copyFileSync(path.join(OG_DIR, f), path.join(OUT, 'og', f)); }
 function page({ url, file, title: t0, desc: d0, body, nodes = [], headExtra = '', rawHead = null, announce = false, ogImage = `${SITE}/brand/logo.png`, ogAlt = 'Bold Text & Call logo', ogType = 'website', noindex = false }) {
   const title = META[url]?.title || t0, desc = META[url]?.desc || d0;
+  const card = rawHead ? null : ogCard(url);
+  if (card) { ogImage = `${SITE}/og/${card}.png`; ogAlt = `${(META[url]?.h1 || title).replace(/\s*\|.*$/, '')}: Bold Text & Call`; }
   const canonical = SITE + (url === '/' ? '/' : url);
   const head = rawHead ?? `<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -133,10 +142,10 @@ function page({ url, file, title: t0, desc: d0, body, nodes = [], headExtra = ''
 <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">
 <meta property="og:type" content="${ogType}"><meta property="og:site_name" content="Bold Text &amp; Call"><meta property="og:locale" content="en_US"><meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${ogImage}"><meta property="og:image:alt" content="${esc(ogAlt)}">
+<meta property="og:image" content="${ogImage}">${card ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : ''}<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ogImage}">
 ${nodes.length ? ld(nodes) : ''}`;
-  const html = `<!doctype html>
+  const html = `<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
@@ -153,7 +162,7 @@ ${headExtra}<link rel="stylesheet" href="/assets/site.css?v=${ver}">
 <body data-chat="${esc(CHAT)}">
 <a class="skip" href="#main">Skip to content</a>
 ${header(url)}
-${announce ? `<div class="announce" id="announce" role="region" aria-label="Announcement"><div class="wrap"><p>Plug and Play AI SMS and Voice bots in your Salesforce now <a href="/#agents">Learn more <span aria-hidden="true">›</span><span class="sr-only"> about AI agents</span></a></p><button type="button" aria-label="Close announcement" hidden>×</button></div></div>` : ''}
+${announce ? `<section class="announce" id="announce" aria-label="Announcement"><div class="wrap"><p>Plug and Play AI SMS and Voice bots in your Salesforce now <a href="/#agents">Learn more <span aria-hidden="true">›</span><span class="sr-only"> about AI agents</span></a></p><button type="button" aria-label="Close announcement" hidden>×</button></div></section>` : ''}
 <main id="main">
 ${body}
 </main>
@@ -166,6 +175,15 @@ ${dialogs}
 }
 // Every off-site link gets rel=noopener; on-site absolute links become root-relative so the build works on any host.
 function postProcess(html) {
+  html = html.replace(/<([a-z0-9]+)\b([^>]*?)\sstyle="([^"]*)"([^>]*)>/g, (m, tag, a, st, b) => {
+    const c = STYLE_CLASS[st]; if (!c) throw new Error('inline style without a class: ' + st);
+    let attrs = a + b; attrs = /\sclass="/.test(attrs) ? attrs.replace(/\sclass="([^"]*)"/, (x, v) => ` class="${v} ${c}"`) : ` class="${c}"` + attrs;
+    return `<${tag}${attrs}>`;
+  });
+  // Ids may not start with a digit (html-validate valid-id): blog section ids get an "s-" prefix; same-page links follow.
+  html = html.replace(/\sid="(\d[^"]*)"/g, ' id="s-$1"').replace(/href="#(\d[^"]*)"/g, 'href="#s-$1"');
+  // role="region" divs become <section> (prefer-native-element); a labelled section is the same landmark.
+  html = html.replace(/<div class="(table[^"]*)"([^>]*?) role="region"([^>]*)>(<table[\s\S]*?<\/table>)<\/div>/g, '<section class="$1"$2$3>$4</section>');
   html = html.split(SMS_CONSENT).map(x => x.replace(/Bold Text and Call/g, 'Bold Text &amp; Call')).join(SMS_CONSENT);
   return html.replace(/<a\b([^>]*?)href="([^"]+)"([^>]*)>/g, (m, a, href, b) => {
     let attrs = a + b;
@@ -199,7 +217,7 @@ const homeBody = `
 <div><p class="kicker">All Conversations. Fully Connected. Inside Salesforce.</p>
 <h1 id="home-h1">Text<i>.</i> Call<i>.</i> Close<i>.</i></h1>
 <p class="lead" style="color:#ffffffdb;margin-top:20px;font-size:1.1875rem;line-height:1.6;max-width:34em">Texting and calling inside Salesforce, set up for you. Bold Text &amp; Call is powered by 360SMS: our small US-based team installs it, configures it around your workflows, and supports you after launch.</p>
-<div class="row"><a class="btn line" href="${media('product-overview-v2.mp4')}" data-video data-title="Bold Text &amp; Call product overview (2:42)" data-poster="/product/product-overview-v2-poster.webp">How it works ${play}</a>${book()}</div></div>
+<div class="row"><a class="btn line" href="${media('product-overview-v2.mp4')}" data-video data-title="Bold Text &amp; Call product overview (2:42)" data-desc="A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds." data-poster="/product/product-overview-v2-poster.webp">How it works ${play}</a>${book()}</div></div>
 <figure><div class="player"><picture><source type="image/avif" srcset="/product/hero-overview-v5-poster-640.avif 640w, /product/hero-overview-v5-poster.avif 1280w" sizes="(max-width: 1000px) 100vw, 640px"><img src="/product/hero-overview-v5-poster.webp" srcset="/product/hero-overview-v5-poster-640.webp 640w, /product/hero-overview-v5-poster.webp 1280w" sizes="(max-width: 1000px) 100vw, 640px" width="1280" height="720" fetchpriority="high" alt="Opening frame of the product animation: the words Every channel. Every silo. above separate channel labels such as SMS, WhatsApp, RCS, calling and email."></picture><a class="play" href="/product/hero-overview-v5.mp4" data-hero data-poster="/product/hero-overview-v5-poster.webp" data-label="Bold Text &amp; Call product overview animation, no sound"><span>${play} Play the animation<span class="sr-only"> (silent, about the product)</span></span></a></div>
 <figcaption class="alt">Silent animation, no sound. The opening frame reads "Every channel. Every silo." and shows SMS, MMS, RCS, WhatsApp, WeChat, Viber, Kakao Talk, LinkedIn, Instagram, Facebook, web chat, email, calling and an AI voice bot as separate channels. For a narrated walkthrough, see the <a href="/overview" style="color:var(--sky)">product overview video</a>.</figcaption></figure>
 </div></section>
@@ -374,7 +392,7 @@ const sftBody = `
 <ul class="checks2" style="margin-top:24px"><li>Texting from $15/user/month, annual</li><li>Free trial, no obligation</li><li>Runs inside Salesforce</li></ul>
 <p class="byline"><img src="/team/josh-rodgers.webp" alt="" width="48" height="48"><span>Walkthroughs are often run by <b>Josh Rodgers</b>, our CEO.</span></p></div>
 <figure>${pic('/product/record-messaging-v6-poster', 1280, 720, 'Opening frame of the record messaging demo: Every channel. Right inside Salesforce., with SMS, WhatsApp, RCS and AI replies', 'fetchpriority="high"', '(max-width: 1000px) 100vw, 600px')}
-<p style="margin-top:14px"><a class="btn line" href="${media('record-messaging-v6.mp4')}" data-video data-title="Record messaging demo" data-poster="/product/record-messaging-v6-poster.webp">${play} Watch it in Salesforce</a></p>
+<p style="margin-top:14px"><a class="btn line" href="${media('record-messaging-v6.mp4')}" data-video data-title="Record messaging demo" data-desc="Send and receive SMS from a Salesforce record. Every message is logged on the record, with on-screen captions." data-poster="/product/record-messaging-v6-poster.webp">${play} Watch it in Salesforce</a></p>
 <figcaption>Real product capture: texting from a Salesforce record. The demo has on-screen captions; use the player controls.</figcaption></figure>
 </div></section>
 <section class="sec mist" aria-labelledby="sft-proof"><div class="wrap">
@@ -522,8 +540,8 @@ const ovBody = `
 <a class="back" href="/" style="color:var(--sky)">← Back to home</a>
 <h1 id="ov-h1" class="h2">See it working in Salesforce.</h1>
 <p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds. Bold Text &amp; Call is powered by 360SMS: our team installs, configures and supports it in your Salesforce org.</p>
-<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text and Call product overview video, 2 minutes 42 seconds"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"></video></div>
-<p class="note">Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
+<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"></video></div>
+<p class="note" id="ov-desc">Video without sound: a 2 minute 42 second walkthrough of messaging, calling and automation inside Salesforce, shown on screen with on-screen text. Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
 </div></section>
 <section class="sec" aria-labelledby="ov-cta"><div class="wrap" style="max-width:1000px"><div class="band"><div><h2 id="ov-cta">Want this in your org?</h2><p>We will walk through it with your own Salesforce use case.</p></div>${book()}</div>
 <p class="note">Next: <a href="/salesforce-texting">Salesforce texting setup</a> · <a href="/pricing">Salesforce texting and calling pricing</a> · <a href="/contact">talk to the team</a></p></div></section>`;
@@ -614,7 +632,10 @@ for (const s of slugs) {
   const m = META['/blog'];
   const body = fixBody(main).replace(/(<img[^>]*?) loading="lazy"/, '$1 loading="eager"').replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${esc(m.h1).replace(': ', ': <em>')}</em></h1>`);
   const rawHead = head.replace(/"@type": "Article"/g, '"@type": "BlogPosting"').replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`).replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, `$1${esc(m.desc)}"`).replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${esc(m.title)}"`);
-  const p = { url: '/blog', file: 'blog.html', title: m.title, rawHead: fixCrumbs(rawHead, `${SITE}/blog`), body, lastmod: posts.map(x => x.lastmod).sort().pop() };
+  const blogCard = ogCard('/blog') ? `${SITE}/og/blog.png` : null;
+  // Only the og:/twitter: meta tags change; JSON-LD keeps the post images.
+  const rawHead2 = blogCard ? rawHead.replace(/(<meta (?:property|name)="(?:og|twitter):image" content=")[^"]*"/g, `$1${blogCard}"`).replace(/(<meta (?:property|name)="(?:og|twitter):image:alt" content=")[^"]*"/g, '$1Bold Text &amp; Call blog: Salesforce texting and calling guides"') : rawHead;
+  const p = { url: '/blog', file: 'blog.html', title: m.title, rawHead: fixCrumbs(rawHead2, `${SITE}/blog`), body, lastmod: posts.map(x => x.lastmod).sort().pop() };
   PAGES.push(p); page(p);
 }
 
@@ -633,7 +654,7 @@ write('CNAME', 'boldtextcall.com\n');
 write('.nojekyll', '');
 for (const f of ['_redirects', '_headers']) fs.rmSync(path.join(OUT, f), { force: true });
 // Redirect pages: meta refresh + canonical, noindex, not in the sitemap. Old URLs that moved get one each.
-const redirectPage = (file, to) => write(file, `<!doctype html>
+const redirectPage = (file, to) => write(file, `<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
