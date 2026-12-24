@@ -136,7 +136,7 @@ const ld = nodes => `<script type="application/ld+json">${JSON.stringify({ '@con
 // Social cards from Phyllis (og/<page>.png, 1200x630) for the core pages; copied to site/og/.
 const OG_DIR = path.join(ROOT, 'og');
 const ogCard = url => { const n = url === '/' ? 'index' : url.slice(1); if (fs.existsSync(path.join(OG_DIR, n + '.png'))) return n; const v = 'v2/' + url.split('/').pop(); return fs.existsSync(path.join(OG_DIR, v + '.png')) ? v : null; };
-for (const sub of ['', 'v2']) { const d = path.join(OG_DIR, sub); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.png'))) { fs.mkdirSync(path.join(OUT, 'og', sub), { recursive: true }); fs.copyFileSync(path.join(d, f), path.join(OUT, 'og', sub, f)); } }
+for (const sub of ['', 'v2', 'v2/hero']) { const d = path.join(OG_DIR, sub); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(f => /\.(png|jpg)$/.test(f))) { fs.mkdirSync(path.join(OUT, 'og', sub), { recursive: true }); fs.copyFileSync(path.join(d, f), path.join(OUT, 'og', sub, f)); } }
 function page({ url, file, title: t0, desc: d0, body, nodes = [], headExtra = '', rawHead = null, announce = false, ogImage = `${SITE}/brand/logo.png`, ogAlt = 'Bold Text & Call logo', ogType = 'website', noindex = false }) {
   const title = META[url]?.title || t0, desc = META[url]?.desc || d0;
   const card = rawHead ? null : ogCard(url);
@@ -747,8 +747,11 @@ const EYEBROW = { industry: 'Industry playbook', solution: 'Solution', hub: '100
 const pageLd = (url, type = 'WebPage') => ({ '@type': type, '@id': `${SITE}${url}#webpage`, url: `${SITE}${url}`, name: META[url].title, description: META[url].desc, isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en-US' });
 const faqLdNode = faq => faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plainText(mdInline(q)), acceptedAnswer: { '@type': 'Answer', text: plainText(a) } })) }] : [];
 // Split hero (dark): breadcrumb, eyebrow, H1, lead, actions, cover art on the right (Phyllis's og/v2 cards).
+// F3: hero covers as JPEG at 640/1200 px (og/v2/hero, made with sips) with srcset; PNG stays for social cards.
+const heroImg = img => { const n = img.split('/').pop().replace(/\.png$/, ''); const h = f => fs.existsSync(path.join(OG_DIR, 'v2', 'hero', f));
+  return h(n + '-640.jpg') && h(n + '-1200.jpg') ? `<img src="/og/v2/hero/${n}-1200.jpg" srcset="/og/v2/hero/${n}-640.jpg 640w, /og/v2/hero/${n}-1200.jpg 1200w" sizes="(max-width: 1023px) 100vw, 560px" width="1200" height="630" alt="" fetchpriority="high">` : `<img src="${img}" width="1200" height="630" alt="" fetchpriority="high">`; };
 const splitHero = (url, dek, { eyebrow, actions = '', meta = '' } = {}) => { const img = cover(url);
-  return `<section class="hero split" aria-labelledby="v2-h1"><div class="wrap"><div>${crumbHtml(crumbList(url))}${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h1 id="v2-h1">${esc(META[url].h1)}</h1>${dek ? `<p class="dek">${dek}</p>` : ''}${meta}${actions}</div>${img ? `<figure class="cover"><img src="${img}" width="1200" height="630" alt="" fetchpriority="high"></figure>` : ''}</div></section>`; };
+  return `<section class="hero split" aria-labelledby="v2-h1"><div class="wrap"><div>${crumbHtml(crumbList(url))}${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h1 id="v2-h1">${esc(META[url].h1)}</h1>${dek ? `<p class="dek">${dek}</p>` : ''}${meta}${actions}</div>${img ? `<figure class="cover">${heroImg(img)}</figure>` : ''}</div></section>`; };
 const heroActions = `<div class="row">${book('Book a Demo', 'btn')}<a class="btn line" href="/pricing">See pricing</a></div>`;
 const endCta = (h, p) => `<section class="sec deep end-cta" aria-labelledby="end-h"><div class="wrap"><div><h2 id="end-h">${h}</h2>${p ? `<p>${p}</p>` : ''}</div><div class="row">${book('Book a Demo', 'btn')}<a class="btn line" href="/contact">Contact Us</a></div></div></section>`;
 // Body bands: every H2 section becomes its own band, alternating light / mist. A closing "see it / ready" section

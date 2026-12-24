@@ -45,6 +45,13 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - **Not done:** the wireframe's compliance callout and example-conversation mockups on industry pages would need new copy. They appear only where the writers' markdown has them.
 - **Checks:** check.mjs passes; html-validate 0; axe 0 on all 56 pages and on preview builds of long-form drafts. Tested in a browser: keyboard dropdowns, drawer, tabs and hash links, industry pills, resource filter, and print-to-PDF.
 
+## QA v2 fixes (Darryl, qa/QA-REPORT-v2.md)
+- F1/F2: opening the mobile drawer moves focus to its first item; Tab cycles between the drawer and the Close button; Escape closes it from anywhere, the Menu button included, and returns focus to the button (src/site.js).
+- F3: split-hero covers use JPEG copies at 640 and 1200 px from og/v2/hero (legal 22 KB / 51 KB instead of the 169 KB PNG) with srcset and fetchpriority="high". The PNGs stay for social cards. The copies were made with macOS sips, which cannot write WebP or AVIF. To remake them: `for f in og/v2/*.png; do n=$(basename $f .png); sips -s format jpeg -s formatOptions 78 $f --out og/v2/hero/$n-1200.jpg; sips -s format jpeg -s formatOptions 75 -Z 640 $f --out og/v2/hero/$n-640.jpg; done`. Lighthouse not re-run here.
+- F4: the chat widget script is loaded without crossOrigin, since the widget host sends no CORS header. Go-live item: confirm on the real host that the widget loads.
+- F5: the dark .count badge style is now limited to the mobile drawer; "Soon" badges on light backgrounds use #3d5560 (above 4.5:1 on white).
+- F6: the only inline video (/overview) already has its caption track. The other 37 counted videos are the shared pop-up player, which adds the track when it opens. None are default.
+
 ## QA pass 2 fixes (BTC-9, Oscar SEO-SIGNOFF-v2 + Holly AEO-REPORT-v2)
 - /sms-terms: og:image is now `og/v2/sms-terms.png`. Any page without `og/<page>.png` falls back to `og/v2/<last segment>.png` if it exists.
 - Breadcrumbs: /solutions/calling-ai's "Solutions" item now points to `/#calling`. Solutions and Industries have no index page, so they stay home anchors (Oscar's option B). Resources uses the `/resources` hub. No visible breadcrumbs added to the top pages (optional, skipped).

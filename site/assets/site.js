@@ -79,7 +79,15 @@
       else if (tog && nav.classList.contains('open')) { drawer(false); tog.focus(); }
     });
     d.addEventListener('click', e => { if (wide.matches && !nav.contains(e.target)) closeAll(); });
-    const drawer = o => { nav.classList.toggle('open', o); if (tog) { set(tog, o); tog.textContent = o ? 'Close' : 'Menu'; } d.body.classList.toggle('drawer-open', o); };
+    // F1: opening moves focus to the first menu item and Tab cycles between the drawer and the Close button.
+    const drawer = o => { nav.classList.toggle('open', o); if (tog) { set(tog, o); tog.textContent = o ? 'Close' : 'Menu'; } d.body.classList.toggle('drawer-open', o); if (o) { const f = $('.nav-btn, .nav-list a', nav); if (f) f.focus(); } };
+    const focusables = () => [...$$('.nav-list > li > a, .nav-btn, .drop a', nav).filter(el => el.offsetParent !== null), tog];
+    d.addEventListener('keydown', e => {
+      if (!tog || !nav.classList.contains('open')) return;
+      // F2: Escape closes the drawer from anywhere (the Menu button included) unless a sub-menu handled it.
+      if (e.key === 'Escape' && !e.defaultPrevented && !nav.contains(e.target)) { drawer(false); tog.focus(); }
+      else if (e.key === 'Tab') { const f = focusables(), i = f.indexOf(d.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } else if (i < 0) { e.preventDefault(); f[0].focus(); } }
+    });
     if (tog) tog.addEventListener('click', () => drawer(!nav.classList.contains('open')));
     wide.addEventListener('change', () => { closeAll(); drawer(false); });
   }
@@ -245,7 +253,7 @@
   // Live chat widget (third party): load only after the visitor interacts, to keep the first load fast.
   const chat = d.body.dataset.chat;
   if (chat) {
-    const go = () => { ['pointerdown', 'keydown', 'scroll'].forEach(ev => removeEventListener(ev, go)); const s = d.createElement('script'); s.src = chat; s.defer = true; s.crossOrigin = 'anonymous'; d.body.appendChild(s); };
+    const go = () => { ['pointerdown', 'keydown', 'scroll'].forEach(ev => removeEventListener(ev, go)); const s = d.createElement('script'); s.src = chat; s.defer = true; d.body.appendChild(s); };
     ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, go, { once: true, passive: true }));
   }
 })();
