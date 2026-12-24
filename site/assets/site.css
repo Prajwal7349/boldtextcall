@@ -293,7 +293,9 @@ dialog .dlink{padding:8px 22px 16px;font-size:.9375rem}dialog .dlink a{color:var
 .nav-btn:hover,.nav-btn[aria-expanded=true],.has-drop.current>.nav-btn{color:var(--sky)}
 .has-drop{position:relative}
 .hdr-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
-.drop{display:none;position:absolute;left:-20px;top:calc(100% + 14px);list-style:none;padding:18px;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 54px #0000005e;z-index:30;width:380px}
+.drop{display:none;position:absolute;left:-20px;top:calc(100% + 19px);list-style:none;padding:18px;background:#fff;color:var(--body);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 22px 54px #0000005e;z-index:30;width:380px}
+.drop,.drop a{white-space:normal}.drop::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:20px}
+.nav-scrim{position:fixed;inset:81px 0 0;background:var(--navy);opacity:.35;z-index:9}.nav-scrim[hidden]{display:none}
 .drop-industries{width:620px}.drop-resources{width:720px;left:-160px}.drop-about{width:280px}
 .nav-btn[aria-expanded=true]+.drop{display:block}
 html:not(.js) .has-drop:hover>.drop,html:not(.js) .has-drop:focus-within>.drop{display:block}
@@ -309,8 +311,8 @@ html:not(.js) .has-drop:hover>.drop,html:not(.js) .has-drop:focus-within>.drop{d
 .dd-foot a{color:var(--link);font-weight:600;text-underline-offset:3px;min-height:24px}
 .dd-foot a[aria-current]{text-decoration-thickness:2px}
 .dd-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.dd-feature{min-width:0;display:grid;align-content:start;gap:8px;padding:14px;border-radius:12px;background:var(--mist);text-decoration:none;color:var(--body);font-size:.875rem}
-.dd-feature img{border-radius:10px;aspect-ratio:1200/630;width:100%;height:auto}
+.dd-feature{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding:14px;border-radius:12px;background:var(--mist);text-decoration:none;color:var(--body);font-size:.875rem}
+.dd-feature img{border-radius:10px;aspect-ratio:1200/630;width:100%;max-width:100%;height:auto}
 .dd-feature .tag{justify-self:start;font:500 .6875rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--link);box-shadow:inset 0 0 0 1px var(--link);border-radius:6px;padding:5px 7px}
 .dd-feature b{font:700 1.05rem/1.3 var(--display);color:var(--heading)}
 .dd-feature:hover b{text-decoration:underline}

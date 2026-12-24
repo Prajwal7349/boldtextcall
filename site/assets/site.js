@@ -59,7 +59,9 @@
   const nav = $('#primary-nav'), tog = $('.nav-toggle');
   if (nav) {
     const btns = $$('.nav-btn', nav), wide = matchMedia('(min-width: 1280px)');
-    const set = (b, o) => b.setAttribute('aria-expanded', String(o));
+    // Desktop: a navy scrim below the header while a dropdown is open; clicking it closes the menu (the outside-click handler).
+    const scrim = d.createElement('div'); scrim.className = 'nav-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true'); d.body.appendChild(scrim);
+    const set = (b, o) => { b.setAttribute('aria-expanded', String(o)); scrim.hidden = !(wide.matches && btns.some(x => x.getAttribute('aria-expanded') === 'true')); };
     const closeAll = keep => btns.forEach(b => { if (b !== keep) set(b, false); });
     const links = b => $$('a', b.nextElementSibling);
     btns.forEach(b => {
