@@ -4,7 +4,7 @@ const ROOT = new URL('../site/', import.meta.url).pathname, SITE = 'https://bold
 const files = []; (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(ROOT);
 const urlOf = f => { const r = '/' + path.relative(ROOT, f).replace(/\.html$/, ''); return r === '/index' ? '/' : r; };
 const fileOf = u => { if (u === '/') return path.join(ROOT, 'index.html'); const a = path.join(ROOT, u); if (fs.existsSync(a) && fs.statSync(a).isFile()) return a; return fs.existsSync(a + '.html') ? a + '.html' : null; };
-const META = {}; for (const l of fs.readFileSync(new URL('../seo/page-meta.csv', import.meta.url), 'utf8').trim().split('\n').slice(1)) { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); META[o[0].replace(SITE, '') || '/'] = { title: o[1], desc: o[2], h1: o[3] }; }
+const META = {}; for (const l of fs.readFileSync(new URL('../seo/ia-v2.csv', import.meta.url), 'utf8').trim().split('\n').slice(1)) { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); META[o[0].replace(SITE, '') || '/'] = { title: o[3], desc: o[4], h1: o[5], status: o[2] }; }
 const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const text = h => dec(h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<\/?(a|b|strong|em|i|span|code|small|abbr|time)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const ids = {}; for (const f of files) ids[urlOf(f)] = new Set([...fs.readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
@@ -28,7 +28,7 @@ for (const f of files) {
     if (canon !== SITE + (u === '/' ? '/' : u)) bad(u, `canonical ${canon}`);
     for (const k of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) if (!h.includes(`"${k}"`)) bad(u, `missing ${k}`);
     const m = META[u];
-    if (!m) { if (!noindex) bad(u, 'not in page-meta.csv'); }
+    if (!m) { if (!noindex) bad(u, 'not in ia-v2.csv'); }
     else { if (m.title !== title) bad(u, `title "${title}" != CSV "${m.title}"`); if (m.desc !== desc) bad(u, `description != CSV`); if (h1[0] && text(h1[0][1]) !== m.h1) bad(u, `h1 "${text(h1[0][1])}" != CSV "${m.h1}"`); }
   }
   if (!/<a class="skip" href="#main"/.test(h) || !/<main id="main"/.test(h)) bad(u, 'skip link or main landmark');
@@ -60,7 +60,9 @@ for (const f of files) {
 }
 // sitemap
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'), locs = [...sm.matchAll(/<loc>([^<]+)<\/loc><lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)].map(m => m[1]);
-for (const u of Object.keys(META)) if (!locs.includes(SITE + (u === '/' ? '/' : u))) bad('sitemap', 'missing ' + u);
+for (const u of Object.keys(META)) { const f = fileOf(u); if (!f) { bad(u, 'no page for ia-v2.csv URL'); continue; } const ni = /<meta name="robots" content="noindex/.test(fs.readFileSync(f, 'utf8')); if (!ni && !locs.includes(SITE + (u === '/' ? '/' : u))) bad('sitemap', 'missing ' + u); }
+// v2 navigation: every page has the primary nav with working disclosure buttons
+for (const f of files) { const u = urlOf(f), h = fs.readFileSync(f, 'utf8'); if (/http-equiv="refresh"/.test(h)) continue; const nav = (h.match(/<nav class="nav" id="primary-nav"[\s\S]*?<\/nav>/) || [])[0]; if (!nav) { bad(u, 'no primary nav'); continue; } const btns = [...nav.matchAll(/<button class="nav-btn" type="button" aria-expanded="false" aria-controls="([^"]+)">/g)].map(m => m[1]); if (btns.length !== 4) bad(u, `nav has ${btns.length} dropdown buttons`); for (const id of btns) if (!nav.includes(`<ul class="drop" id="${id}">`)) bad(u, 'nav button controls missing list ' + id); if (!/<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">/.test(h)) bad(u, 'no mobile menu button'); }
 for (const l of locs) if (!fileOf(l.replace(SITE, '') || '/')) bad('sitemap', 'no file for ' + l);
 for (const l of locs) { const f = fileOf(l.replace(SITE, '') || '/'); if (f && /<meta name="robots" content="noindex|http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8'))) bad('sitemap', 'noindex page listed ' + l); }
 // GitHub Pages files

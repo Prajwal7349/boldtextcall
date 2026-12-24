@@ -50,6 +50,42 @@
     b.addEventListener('click', () => { an.hidden = true; sessionStorage.setItem('btc-announce', 'x'); });
   }
 
+  // Primary navigation: disclosure buttons (aria-expanded). Click or Enter/Space toggles, ArrowDown opens and
+  // moves into the list, Escape closes and returns focus, a click or focus outside closes. Below 1280px the
+  // "Menu" button shows the list and the same buttons work as an accordion.
+  const nav = $('#primary-nav'), tog = $('.nav-toggle');
+  if (nav) {
+    const btns = $$('.nav-btn', nav), wide = matchMedia('(min-width: 1280px)');
+    const set = (b, o) => b.setAttribute('aria-expanded', String(o));
+    const closeAll = keep => btns.forEach(b => { if (b !== keep) set(b, false); });
+    const links = b => $$('a', b.nextElementSibling);
+    btns.forEach(b => {
+      b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; if (wide.matches) closeAll(b); set(b, o); });
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); if (wide.matches) closeAll(b); set(b, true); const l = links(b); if (l[0]) l[0].focus(); } });
+      b.parentNode.addEventListener('focusout', e => { if (wide.matches && !b.parentNode.contains(e.relatedTarget)) set(b, false); });
+      b.nextElementSibling.addEventListener('keydown', e => {
+        const l = links(b), i = l.indexOf(d.activeElement);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); l[e.key === 'Home' ? 0 : l.length - 1].focus(); }
+      });
+    });
+    nav.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const li = e.target.closest('.has-drop'), b = li && $('.nav-btn', li);
+      if (b && b.getAttribute('aria-expanded') === 'true') { set(b, false); b.focus(); }
+      else if (tog && nav.classList.contains('open')) { nav.classList.remove('open'); set(tog, false); tog.focus(); }
+    });
+    d.addEventListener('click', e => { if (wide.matches && !nav.contains(e.target)) closeAll(); });
+    if (tog) tog.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); set(tog, o); });
+    wide.addEventListener('change', () => { closeAll(); if (tog) { nav.classList.remove('open'); set(tog, false); } });
+  }
+
+  // Print / Save as PDF: show the button, and open every <details> (FAQ, chapters) while printing.
+  $$('.print-btn').forEach(b => { b.hidden = false; b.addEventListener('click', () => w.print()); });
+  let shut = [];
+  addEventListener('beforeprint', () => { shut = $$('details:not([open])'); shut.forEach(x => { x.open = true; }); });
+  addEventListener('afterprint', () => { shut.forEach(x => { x.open = false; }); shut = []; });
+
   // Products menu: close on outside click or Escape.
   $$('details.products, details.menu').forEach(m => {
     d.addEventListener('click', e => { if (m.open && !m.contains(e.target)) m.open = false; });

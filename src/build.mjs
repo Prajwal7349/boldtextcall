@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { frontMatter, markdown as mdRender, inline as mdInline, plain as plainText } from './md.mjs';
 import { applyBlogEdits, applyTextFixes, fixCrumbs, LINK_EDITS, FAQ_EDITS, TEXT_FIXES } from './blog-edits.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -37,9 +38,9 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
 const META = {};
 {
-  const rows = fs.readFileSync(path.join(ROOT, 'seo', 'page-meta.csv'), 'utf8').trim().split('\n').slice(1);
+  const rows = fs.readFileSync(path.join(ROOT, 'seo', 'ia-v2.csv'), 'utf8').trim().split('\n').slice(1);
   const parse = l => { const o = []; let c = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
-  for (const l of rows) { const [u, title, desc, h1] = parse(l); META[u.replace(SITE, '') || '/'] = { title, desc, h1 }; }
+  for (const l of rows) { const [u, parent, status, title, desc, h1] = parse(l); META[u.replace(SITE, '') || '/'] = { title, desc, h1, parent, status }; }
 }
 const json = f => JSON.parse(fs.readFileSync(path.join(SRC, 'data', f), 'utf8'));
 
@@ -88,10 +89,21 @@ const NAV = [['Why Choose Us', '/#why-bold'], ['Messaging + AI', '/#messaging'],
 const cur = (href, here) => (href === here || (href === '/blog' && here.startsWith('/blog'))) ? ' aria-current="page"' : '';
 const prodLinks = l => l.map(([n, b, h]) => `<a href="${h}"><b>${esc(n)}</b><span>${esc(b)}</span></a>`).join('');
 
+const INDUSTRIES = [['sales-teams', 'Sales teams'], ['healthcare-wellness', 'Healthcare and wellness'], ['real-estate', 'Real estate'], ['education', 'Education'], ['legal', 'Legal'], ['finance-mortgage', 'Finance and mortgage'], ['insurance', 'Insurance']];
+const MENU = [
+  ['About Us', 'about', [['About Bold Text & Call', '/about'], ['Customers', '/customers'], ['Contact Us', '/contact'], ['Our Team', '/our-team']]],
+  ['Solutions', 'solutions', [['Messaging + AI', '/solutions/messaging-ai'], ['Calling + AI', '/solutions/calling-ai']]],
+  ['Industries', 'industries', INDUSTRIES.map(([sl, n]) => [n, `/industries/${sl}`])],
+  ['Resources', 'resources', [['All resources', '/resources'], ['Blogs', '/blog'], ['Whitepapers', '/resources/whitepapers'], ['Guides', '/resources/guides'], ['E-books', '/resources/ebooks']]],
+  ['Pricing', '/pricing'],
+];
+const inSection = (h, here) => h === here || (h !== '/resources' && here.startsWith(h + '/'));
 const header = here => `<header class="site-header"><div class="in">
 <a class="brand" href="/"><img src="/brand/logo-on-dark-124.webp" width="62" height="44" alt="Bold Text &amp; Call home"><span>Powered by 360SMS</span></a>
-<nav class="nav" aria-label="Primary"><details class="products"><summary>Products</summary><div class="panel"><p>Main products</p>${prodLinks(MAIN_PRODUCTS)}<p>More Products</p>${prodLinks(MORE_PRODUCTS)}</div></details>${NAV.map(([n, h]) => `<a href="${h}"${cur(h, here)}>${esc(n)}</a>`).join('')}</nav>
-<details class="menu"><summary>Menu</summary><ul>${NAV.map(([n, h]) => `<li><a href="${h}"${cur(h, here)}>${esc(n)}</a></li>`).join('')}<li class="sub" aria-hidden="true">Products</li>${[...MAIN_PRODUCTS, ...MORE_PRODUCTS].map(([n, , h]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></details>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+<nav class="nav" id="primary-nav" aria-label="Primary"><ul class="nav-list">${MENU.map(([n, k, l]) => Array.isArray(l)
+  ? `<li class="has-drop${l.some(([, h]) => inSection(h, here)) ? ' current' : ''}"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="drop-${k}">${esc(n)}</button><ul class="drop" id="drop-${k}">${l.map(([t, h]) => `<li><a href="${h}"${inSection(h, here) ? ' aria-current="page"' : ''}>${esc(t)}</a></li>`).join('')}</ul></li>`
+  : `<li><a href="${k}"${k === here ? ' aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></nav>
 ${book()}
 </div></header>`;
 
@@ -552,19 +564,19 @@ add({ url: '/overview', file: 'overview.html', title: 'Product overview video | 
 // ---------- ABOUT ----------
 const aboutBody = `
 <section class="hero page-hero" aria-labelledby="about-heading"><div class="wrap"><p class="kicker">About Us</p>
-<h1 id="about-heading" class="h2">Salesforce experts who make texting and calling simple</h1>
+<h1 id="about-heading" class="h2">${esc(META['/about'].h1)}</h1>
 <p class="lead">We're a small, US-based team that lives inside Salesforce. We help businesses text, call, and message customers without ever leaving their CRM, and we pick up the phone when you need us.</p>
 <p class="lead" style="margin-top:12px">Bold Text &amp; Call is a BolderCRM company. Our team uses @boldercrm.com email addresses for sales and support.</p>
 <address style="font-style:normal;margin-top:12px;color:var(--on-dark-2)">750 St. Andrews, Louisville, CO</address>
 <ul class="pills" style="margin-top:20px"><li>Powered by 360SMS</li><li>100% Salesforce-native</li><li>US-based support</li><li>SMS · WhatsApp · RCS · Calling</li></ul></div></section>
 <section class="sec" aria-labelledby="team-heading"><div class="wrap"><h2 id="team-heading">Meet the team</h2><p class="lead">The people behind your setup, your support, and your success.</p>
-<ul class="team">${team.map(([s, n, r, b, x]) => `<li><article><img src="/team/${s}.webp" alt="Portrait of ${n}" width="200" height="200" loading="lazy" decoding="async"><h3>${n}</h3><p class="role">${r}</p><p>${esc(b)}</p>${x ? `<p>${esc(x)}</p>` : ''}</article></li>`).join('')}</ul></div></section>
+<ul class="team-mini">${team.map(([s, n, r]) => `<li><img src="/team/${s}.webp" alt="" width="200" height="200" loading="lazy" decoding="async"><b>${n}</b><span>${r}</span></li>`).join('')}</ul><p class="mt-24"><a class="btn outline" href="/our-team">Meet the team</a></p></div></section>
 <section class="sec mist" aria-labelledby="about-cta"><div class="wrap"><div class="band"><div><h2 id="about-cta">Let's talk about your Salesforce</h2><p>See how texting and calling work inside your org. Book a quick demo with our team.</p></div>${book()}</div></div></section>`;
 add({ url: '/about', file: 'about.html', title: 'About Bold Text & Call | US-based Salesforce messaging and calling team', desc: 'Meet Bold Text & Call: a small, US-based team of Salesforce experts helping businesses text, call, and message customers inside their CRM, with real people who pick up the phone.', body: aboutBody, nodes: [ORG, crumbs([['Home', '/'], ['About', '/about']]), { '@type': 'AboutPage', url: `${SITE}/about`, about: { '@id': ORG['@id'] } }] });
 
 // ---------- CONTACT ----------
 const contactBody = `
-<section class="hero page-hero" aria-labelledby="ct-h1"><div class="wrap"><p class="kicker">Contact us</p><h1 id="ct-h1" class="h2">Tell us how your team works.</h1><p class="lead">We install and configure texting, calling and messaging in Salesforce around your real workflows. Share a few details and someone from our sales team will get back to you.</p></div></section>
+<section class="hero page-hero" aria-labelledby="ct-h1"><div class="wrap"><h1 id="ct-h1" class="h2">${esc(META['/contact'].h1)}</h1><p class="lead">Tell us how your team works. We install and configure texting, calling and messaging in Salesforce around your real workflows. Share a few details and someone from our sales team will get back to you.</p></div></section>
 <section class="sec" aria-label="Contact form"><div class="wrap contact-grid">
 <div class="card"><h2 class="sr-only">Send an inquiry</h2>${contactForm('contact')}</div>
 <aside><h2>Prefer email?</h2><p>Write to us directly and we will pick it up from there.</p><p><a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a></p>
@@ -642,6 +654,96 @@ for (const s of slugs) {
 if (EDIT_LOG.length !== LINK_EDITS.length + FAQ_EDITS.length) throw new Error(`blog edits: ${EDIT_LOG.length} applied, expected ${LINK_EDITS.length + FAQ_EDITS.length}`);
 console.log(EDIT_LOG.map(e => e.join(' | ')).join('\n'));
 if (FIX_LOG.length !== TEXT_FIXES.length) throw new Error(`text fixes: ${FIX_LOG.length} of ${TEXT_FIXES.length}`);
+// ---------- V2 PAGES (BTC-9): content-v2/*.md -> pages at the seo/ia-v2.csv URLs ----------
+// A file is published only when it has no `status:` line and no visible [VERIFY] (HTML comments are dropped).
+// Anything else gets a placeholder page: noindex, left out of the sitemap, built from the CSV only.
+const V2_DIR = path.join(ROOT, 'content-v2');
+const V2 = {}; // url -> { data, body, file, ready, why }
+for (const dir of ['pages', 'whitepapers', 'guides', 'ebooks']) {
+  const dp = path.join(V2_DIR, dir); if (!fs.existsSync(dp)) continue;
+  for (const f of fs.readdirSync(dp).filter(f => f.endsWith('.md'))) {
+    const src = fs.readFileSync(path.join(dp, f), 'utf8'), { data, body } = frontMatter(src);
+    const url = String(data.url || '').replace(SITE, '') || null; if (!url || !META[url]) { console.warn(`content-v2/${dir}/${f}: url "${data.url}" not in ia-v2.csv, skipped`); continue; }
+    const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[VERIFY/g) || []).length;
+    const why = data.status ? `status: ${data.status}` : verify ? `${verify} [VERIFY] note(s)` : '';
+    // V2_PREVIEW=1 renders drafts too (local review only; never commit that build: drafts carry [VERIFY]).
+    V2[url] = { data, body, file: `content-v2/${dir}/${f}`, ready: !why || process.env.V2_PREVIEW === '1', why };
+  }
+}
+const V2_LOG = [];
+const TYPE = { whitepapers: ['Whitepaper', 'Whitepapers'], guides: ['Guide', 'Guides'], ebooks: ['E-book', 'E-books'] };
+const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const crumbList = url => { const m = META[url]; const parts = [['Home', '/']];
+  if (url.startsWith('/resources')) { parts.push(['Resources', '/resources']); const t = url.split('/')[2]; if (t && TYPE[t]) parts.push([TYPE[t][1], `/resources/${t}`]); }
+  else if (url.startsWith('/industries/')) parts.push(['Industries', '/#industries']);
+  else if (url.startsWith('/solutions/')) parts.push(['Solutions', '/#messaging']);
+  else parts.push(['About Us', '/about']);
+  const label = MENU.flatMap(([, , l]) => Array.isArray(l) ? l : []).find(([, h]) => h === url);
+  if (parts[parts.length - 1][1] !== url) parts.push([label ? label[0] : m.h1.replace(/:.*$/, ''), url]);
+  return parts; };
+const crumbHtml = parts => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${parts.map(([n, h], i) => i === parts.length - 1 ? `<li aria-current="page">${esc(n)}</li>` : `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ol></nav>`;
+const v2Faq = faq => faq.length ? `<div class="faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary><h3>${mdInline(q)}</h3></summary><div class="a">${a}</div></details>`).join('\n')}</div>` : '';
+const placeholderBody = (url, note) => { const m = META[url];
+  return `<article><div class="hero dark"><div class="wrap">${crumbHtml(crumbList(url))}<h1>${esc(m.h1)}</h1><p class="dek">${esc(m.desc)}</p></div></div>
+<section class="sec"><div class="wrap narrow"><p class="lead">This page is being written and will be published here.</p><div class="row mt-24"><a class="btn outline" href="/resources">Browse resources</a><a class="btn outline" href="/blog">Read the blog</a>${note || ''}</div></div></section></article>`; };
+
+// Renders one ready markdown file. Long-form types get a table of contents, chapter anchors and print support.
+function v2Page(url, { extraBefore = '', extraAfter = '' } = {}) {
+  const e = V2[url], m = META[url], t = url.split('/')[2], long = url.startsWith('/resources/') && TYPE[t] && url.split('/').length === 4;
+  let { html, headings, faq } = mdRender(e.body);
+  const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
+  // The FAQ heading stays; its questions render as the site's FAQ disclosure list.
+  html = html.replace("<!--FAQ-->", v2Faq(faq));
+  if (extraBefore) { const i = html.search(/<h2 id="faq"/); html = i < 0 ? html + extraBefore : html.slice(0, i) + extraBefore + html.slice(i); }
+  const date = String(e.data.date || TODAY).slice(0, 10), updated = String(e.data.updated || date).slice(0, 10);
+  const words = plainText(html).split(' ').length, mins = Math.max(1, Math.round(words / 220));
+  const h2s = headings.filter(h => h.level === 2);
+  const toc = long && h2s.length > 2 ? `<nav class="toc big" aria-label="Chapters"><details open><summary>Chapters</summary><ol>${h2s.map(h => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></details></nav>
+<nav class="toc small" aria-label="Chapters, compact list"><details><summary>Chapters</summary><ol>${h2s.map(h => `<li><a href="#${h.id}">${esc(h.text)}</a></li>`).join('')}</ol></details></nav>` : '';
+  const meta = long ? `<div class="meta"><img src="/brand/favicon.png" width="48" height="48" alt="" loading="lazy" decoding="async"><div>${TYPE[t][0]} by <b>${esc(e.data.author || 'Bold Text & Call team')}</b><br>Updated <time datetime="${updated}">${longDate(updated)}</time>, ${mins} min read</div></div><p class="print-row"><button class="btn line print-btn" type="button" hidden>Print or save as PDF</button></p>` : '';
+  const body = `<article${long ? ' class="longform"' : ''}><div class="hero dark"><div class="wrap">${crumbHtml(crumbList(url))}<h1>${esc(m.h1)}</h1>${dek ? `<p class="dek">${dek}</p>` : ''}${meta}</div></div>
+<div class="wrap ${toc ? 'layout' : 'layout single'}">${toc}<div class="post">
+${html}
+${extraAfter}
+</div></div></article>`;
+  const faqLdNode = faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plainText(mdInline(q)), acceptedAnswer: { '@type': 'Answer', text: plainText(a) } })) }] : [];
+  const main = long ? { '@type': 'Article', '@id': `${SITE}${url}#article`, headline: m.h1, description: m.desc, datePublished: date, dateModified: updated, inLanguage: 'en-US', author: { '@type': 'Organization', name: e.data.author || 'Bold Text & Call team', url: `${SITE}/our-team` }, publisher: { '@id': ORG['@id'] }, mainEntityOfPage: `${SITE}${url}`, articleSection: TYPE[t][0], wordCount: words }
+    : { '@type': url.startsWith('/resources') ? 'CollectionPage' : 'WebPage', '@id': `${SITE}${url}#webpage`, url: `${SITE}${url}`, name: m.title, description: m.desc, isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en-US' };
+  add({ url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, main, crumbs(crumbList(url)), ...faqLdNode] });
+  V2_LOG.push([url, 'published', e.file]);
+}
+function v2Placeholder(url, why, note) {
+  const m = META[url];
+  page({ url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, noindex: true, body: placeholderBody(url, note), nodes: [ORG, crumbs(crumbList(url))] });
+  V2_LOG.push([url, 'placeholder (noindex, not in sitemap)', why]);
+}
+// Industry pages: the writer's page when ready, else the existing industry text from the live site (industries.json).
+function industryFallback(url, name) {
+  const v = ind[name], m = META[url];
+  const body = `<article><div class="hero dark"><div class="wrap">${crumbHtml(crumbList(url))}<h1>${esc(m.h1)}</h1><p class="dek">${esc(v.summary)}</p></div></div>
+<div class="wrap layout single"><div class="post"><ul class="pills" aria-label="${esc(name)} use cases">${v.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${v.paragraphs.map(x => `<p>${esc(x)}</p>`).join('')}
+<div class="row mt-24">${book('Book a Demo', 'btn solid')}<a class="btn outline" href="/#industries">All industries</a></div></div></div></article>`;
+  add({ url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, nodes: [ORG, { '@type': 'WebPage', '@id': `${SITE}${url}#webpage`, url: `${SITE}${url}`, name: m.title, description: m.desc, isPartOf: { '@id': WEBSITE['@id'] }, publisher: { '@id': ORG['@id'] }, inLanguage: 'en-US' }, crumbs(crumbList(url))] });
+  V2_LOG.push([url, 'published from industries.json (live site text)', V2[url] ? V2[url].file + ' not ready: ' + V2[url].why : 'no markdown yet']);
+}
+const ready = url => V2[url] && V2[url].ready;
+const teamPhotos = html => team.reduce((h, [s, n]) => h.replace(new RegExp(`(<h3 id="[^"]*">)(${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`), `<img class="avatar-120 team-photo" src="/team/${s}.webp" alt="Portrait of ${n}" width="200" height="200" loading="lazy" decoding="async">$1$2`), html);
+const logoGrid = `<h2 id="logo-grid">Trusted by companies worldwide</h2><p class="note">A selection of 360 Degree Cloud customers.</p><ul class="logos">${logos.map(([n, w, h], i) => `<li><img src="/brand/customers/customer-${String(i + 1).padStart(2, '0')}.webp" width="${w}" height="${h}" alt="${n} logo" loading="lazy" decoding="async"></li>`).join('')}</ul>`;
+const docList = type => { const urls = Object.keys(META).filter(u => u.startsWith(`/resources/${type}/`)); const live = urls.filter(ready);
+  return live.length ? `<h2 id="read-now">Read now</h2><ul class="cards">${live.map(u => `<li><a href="${u}"><div><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a></li>`).join('')}</ul>` : ''; };
+
+for (const url of Object.keys(META).filter(u => META[u].status && /^new/.test(META[u].status))) {
+  const ind1 = INDUSTRIES.find(([sl]) => url === `/industries/${sl}`);
+  if (ind1) { if (ready(url)) v2Page(url); else industryFallback(url, ind1[1]); continue; }
+  if (!ready(url)) { v2Placeholder(url, V2[url] ? `${V2[url].file}: ${V2[url].why}` : 'no markdown yet'); continue; }
+  const type = url.split('/')[2];
+  if (url === '/our-team') { const e = V2[url]; const keep = e.body; e.body = keep; v2Page(url); const f = path.join(OUT, 'our-team.html'); fs.writeFileSync(f, teamPhotos(fs.readFileSync(f, 'utf8'))); continue; }
+  if (url === '/customers') { v2Page(url, { extraBefore: logoGrid }); continue; }
+  if (url.startsWith('/resources/') && TYPE[type] && url.split('/').length === 3) { v2Page(url, { extraBefore: docList(type) }); continue; }
+  v2Page(url);
+}
+console.log(V2_LOG.map(x => x.join(' | ')).join('\n'));
+
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>Popular pages</h2><ul class="checks2" style="margin-top:20px"><li><a href="/pricing">Pricing</a></li><li><a href="/salesforce-texting">Salesforce texting, set up for you</a></li><li><a href="/overview">Product overview video</a></li><li><a href="/more-products">More products</a></li><li><a href="/about">About us</a></li></ul></div></section>` });
