@@ -73,11 +73,57 @@
       if (e.key !== 'Escape') return;
       const li = e.target.closest('.has-drop'), b = li && $('.nav-btn', li);
       if (b && b.getAttribute('aria-expanded') === 'true') { set(b, false); b.focus(); }
-      else if (tog && nav.classList.contains('open')) { nav.classList.remove('open'); set(tog, false); tog.focus(); }
+      else if (tog && nav.classList.contains('open')) { drawer(false); tog.focus(); }
     });
     d.addEventListener('click', e => { if (wide.matches && !nav.contains(e.target)) closeAll(); });
-    if (tog) tog.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); set(tog, o); });
-    wide.addEventListener('change', () => { closeAll(); if (tog) { nav.classList.remove('open'); set(tog, false); } });
+    const drawer = o => { nav.classList.toggle('open', o); if (tog) { set(tog, o); tog.textContent = o ? 'Close' : 'Menu'; } d.body.classList.toggle('drawer-open', o); };
+    if (tog) tog.addEventListener('click', () => drawer(!nav.classList.contains('open')));
+    wide.addEventListener('change', () => { closeAll(); drawer(false); });
+  }
+
+  // Home platform showcase: tabs (role=tablist). Without JS the three panels stack with their own headings.
+  const tl = $('.showcase .tabs');
+  if (tl) {
+    const tabs = $$('[role=tab]', tl), panels = tabs.map(t => d.getElementById(t.getAttribute('aria-controls')));
+    const pick = (i, focus) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; }); if (focus) tabs[i].focus(); };
+    panels.forEach((p, k) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[k].id); });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { e.preventDefault(); pick((i + n + tabs.length) % tabs.length, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : tabs.length - 1, true); } });
+    });
+    tl.hidden = false; pick(0);
+    // A link to /#calling-capabilities (or any id inside a panel) opens that tab first, then scrolls to it.
+    const toHash = () => { const el = location.hash && d.getElementById(decodeURIComponent(location.hash.slice(1))); const k = el ? panels.findIndex(p => p.contains(el)) : -1; if (k >= 0) { pick(k); el.scrollIntoView(); } };
+    toHash(); addEventListener('hashchange', toHash);
+  }
+  // Home industries: pill buttons switch the one open panel (the <details> stay the no-JS fallback and keep their ids).
+  const indBox = $('.ind');
+  if (indBox) {
+    const det = $$(':scope > details', indBox), bar = d.createElement('div');
+    bar.className = 'ind-pills'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Choose an industry');
+    const btns = det.map(x => { const b = d.createElement('button'); b.type = 'button'; b.textContent = $('summary b', x).textContent; b.setAttribute('aria-controls', x.id); b.addEventListener('click', () => { det.forEach(y => { y.open = y === x; }); }); bar.appendChild(b); return b; });
+    const sync = () => { if (!det.some(x => x.open)) det[0].open = true; det.forEach((x, k) => btns[k].setAttribute('aria-expanded', String(x.open))); };
+    det.forEach(x => x.addEventListener('toggle', sync));
+    indBox.before(bar); indBox.classList.add('pilled'); sync();
+  }
+  // Resources hub: format filter. Without JS every card shows.
+  const fl = $('.filters');
+  if (fl) {
+    const items = $$('#lib > li'), st = $('.filter-status'), fb = $$('button', fl);
+    fb.forEach(b => b.addEventListener('click', () => { const k = b.dataset.filter; fb.forEach(x => x.setAttribute('aria-pressed', String(x === b))); let n = 0; items.forEach(li => { li.hidden = k !== 'all' && li.dataset.format !== k; if (!li.hidden) n++; }); if (st) st.textContent = `${n} resources shown`; }));
+    fl.hidden = false;
+  }
+  // Long-form: highlight the current chapter in the table of contents, and a reading-progress bar.
+  const lf = $('.longform');
+  if (lf) {
+    const links = $$('.toc a[href^="#"]'), bar = $('.progress span');
+    const heads = links.map(a => d.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const onScroll = () => {
+      let cur = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) cur = i; });
+      links.forEach(a => a.removeAttribute('aria-current')); links.filter(a => a.getAttribute('href') === '#' + heads[cur].id).forEach(a => a.setAttribute('aria-current', 'true'));
+      const r = lf.getBoundingClientRect(), total = r.height - innerHeight; if (bar) bar.style.width = Math.min(100, Math.max(0, -r.top / (total || 1) * 100)) + '%';
+    };
+    if (heads.length) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
   }
 
   // Print / Save as PDF: show the button, and open every <details> (FAQ, chapters) while printing.
