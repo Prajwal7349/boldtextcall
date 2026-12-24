@@ -83,3 +83,29 @@ export function applyBlogEdits(slug, head, body, log) {
   }
   return { head, body };
 }
+
+// QA fixes on the approved post HTML (BTC-2, Holly's AEO report section 1). [slug, from, to, expected count]
+export const TEXT_FIXES = [
+  // #1: spell out the brand before the first "BTC" (id kept so links still work)
+  ['360sms-implementation-partner', '>What BTC does</a>', '>What Bold Text &amp; Call does</a>', 2],
+  ['360sms-implementation-partner', '>What BTC does</h2>', '>What Bold Text &amp; Call does</h2>', 1],
+  // #6: DialSheet was a secondary source; Salesforce Help confirms only the retirement, so the feature list is dropped
+  ['salesforce-dialer', ' <a href="https://www.dialsheet.io/resources/salesforce-dialer-options">DialSheet</a> lists click-to-dial, automatic logging, call lists, voicemail drop and local presence.', '', 1],
+  ['salesforce-dialer', '<li><a href="https://www.dialsheet.io/resources/salesforce-dialer-options">DialSheet: Salesforce dialer options</a></li>', '', 1],
+];
+export function applyTextFixes(slug, body, log) {
+  for (const [s, from, to, n] of TEXT_FIXES.filter(f => f[0] === slug)) {
+    const c = body.split(from).length - 1;
+    if (c !== n) throw new Error(`${slug}: text fix expected ${n}, found ${c}: ${from.slice(0, 60)}`);
+    body = body.split(from).join(to); log.push([slug, from.slice(0, 50), '->', to.slice(0, 50) || '(removed)']);
+  }
+  return body;
+}
+// #7: final BreadcrumbList item gets its canonical URL, as on the core pages.
+export function fixCrumbs(head, canonical) {
+  return head.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, c) => {
+    const o = JSON.parse(j); let hit = false;
+    for (const n of o['@graph'] || [o]) if (n['@type'] === 'BreadcrumbList') { const last = n.itemListElement[n.itemListElement.length - 1]; if (!last.item) { last.item = canonical; hit = true; } }
+    return hit ? a + JSON.stringify(o, null, 2).replace(/</g, '\\u003c') + c : m;
+  });
+}

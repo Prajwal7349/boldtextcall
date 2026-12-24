@@ -3,7 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
-import { applyBlogEdits, LINK_EDITS, FAQ_EDITS } from './blog-edits.mjs';
+import { applyBlogEdits, applyTextFixes, fixCrumbs, LINK_EDITS, FAQ_EDITS, TEXT_FIXES } from './blog-edits.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = path.join(ROOT, 'site');
@@ -100,7 +100,7 @@ const footer = () => `<footer class="site-footer"><div class="wrap">
 <address>Bold Text &amp; Call is a BolderCRM company.<br>750 St. Andrews, Louisville, CO<br><a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a><a href="tel:+13038003258">+1&nbsp;(303)&nbsp;800&#8209;3258</a></address></div>
 <nav aria-label="Footer products"><h2>Products</h2><ul>${[['Messaging + AI', '/#messaging'], ['360 Textolic', '/#textolic'], ['Calling + AI', '/#calling']].map(([n, h]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul><h2 style="margin-top:18px">More Products</h2><ul>${MORE_PRODUCTS.map(([n, , h]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></nav>
 <nav aria-label="Footer"><h2>Company</h2><ul>${[['Why Choose Us', '/#why-bold'], ['Messaging + AI', '/#messaging'], ['Calling + AI', '/#calling'], ['Industries', '/#industries'], ['Customers', '/#customers'], ['Pricing', '/pricing'], ['Contact Us', '/contact'], ['About Us', '/about'], ['Blog', '/blog'], ['Salesforce texting — set up for you', '/salesforce-texting']].map(([n, h]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></nav>
-<nav aria-label="Try and compare"><h2>Try and compare</h2><ul><li><a href="/overview">Product overview video</a></li><li>${ext(APPX, 'Free trial &amp; Test Drive')}</li><li><a href="/#compare">Compare your options</a></li><li><a href="/#relationship">BTC and 360SMS</a></li></ul></nav>
+<nav aria-label="Try and compare"><h2>Try and compare</h2><ul><li><a href="/overview">Product overview video</a></li><li>${ext(APPX, 'Free trial &amp; Test Drive')}</li><li><a href="/#compare">Compare your options</a></li><li><a href="/#relationship">Bold Text &amp; Call and 360SMS</a></li></ul></nav>
 </div>
 <nav class="connect" id="connect" aria-label="Connect with Bold Text and Call"><h2>Connect with Bold Text &amp; Call</h2>${social.map(([n, h]) => ext(h, n)).join('')}</nav>
 <div class="legal"><nav aria-label="Legal policies" style="display:flex;flex-wrap:wrap;gap:4px 24px"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-terms">SMS Messaging Terms</a></nav><p>Salesforce is a trademark of Salesforce, Inc. Other platform names and logos belong to their owners.</p></div>
@@ -304,7 +304,7 @@ ${demoCard('Business Calls. Any Device.', 'Make and receive calls on your busine
 
 <section class="sec dark" id="customers" aria-labelledby="customers-title"><div class="wrap">
 <p class="kicker">Customers</p><h2 id="customers-title">What customers say</h2>
-<ul class="quotes">${[['Calling Lists alone increased our outbound call volume by 5X', 'Aaron McDaniel', 'Marketing Manager, RPOA Advisors'], ['We went from hours of manual follow-up to a fully automated 5-step outreach plan. Bold Text and Call gave us back our time.', 'Gio', 'Director of Salesforce IT, Page Group'], ['Textolic gave us the flexibility to manage customer communication without being chained to our desks.', 'Felipe G', 'Operations Lead, Home Inc.']].map(([q, n, r]) => `<li><figure><blockquote><p>“${esc(q)}”</p></blockquote><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure></li>`).join('')}</ul>
+<ul class="quotes">${[['Calling Lists alone increased our outbound call volume by 5X', 'Aaron McDaniel', 'Marketing Manager, RPOA Advisors'], ['We went from hours of manual follow-up to a fully automated 5-step outreach plan. Bold Text and Call gave us back our time.', 'Gio', 'Director of Salesforce IT, Page Group'], ['Textolic gave us the flexibility to manage customer communication without being chained to our desks.', 'Felipe G', 'Operations Lead, Home Inc.']].map(([q, n, r]) => `<li><figure><blockquote><p>“${esc(q)}”</p></blockquote><figcaption><b>${esc(n)}</b>${esc(r)}${/5X/.test(q) ? '<span class="vary">One customer’s experience; results vary by team.</span>' : ''}</figcaption></figure></li>`).join('')}</ul>
 <h3 style="margin-top:56px;font:700 1.5rem/1.3 var(--display)">Trusted by companies worldwide</h3>
 <p class="note" style="margin-top:6px">A selection of 360 Degree Cloud customers.</p>
 <ul class="logos">${logos.map(([n, w, h], i) => `<li><img src="/brand/customers/customer-${String(i + 1).padStart(2, '0')}.webp" width="${w}" height="${h}" alt="${n} logo" loading="lazy" decoding="async"></li>`).join('')}</ul>
@@ -418,10 +418,12 @@ add({ url: '/salesforce-texting', file: 'salesforce-texting.html', title: 'Sales
 const pricingFaq = [
   ['Why is my quote split into different parts?', 'Every quote has up to four parts: licenses (who can use it, yearly), phone numbers (yearly), texting credits (pay as you go), and setup (one time). Splitting them out means you only pay for what you use.'],
   ["What's a texting credit?", 'One credit sends one standard text up to 160 characters. Longer texts use 2 or more credits. Picture messages (MMS) cost $0.04 to send and $0.02 to receive.'],
-  ['Do replies cost anything?', 'No. Incoming text replies are free.'],
+  ['Do replies cost anything?', 'No. Incoming text replies are free. Outgoing texts use credits at $0.02 each, and picture messages (MMS) cost $0.04 to send and $0.02 to receive.'],
   ['What happens if I run out of credits?', 'Credits top up automatically, so your texts never stop in the middle of a campaign.'],
   ['What is 10DLC FastTrack?', 'US carriers require businesses to register before texting from a local number. FastTrack is our one-time service where we handle that registration for you, so your texts get delivered.'],
   ['Is this really inside Salesforce?', 'Yes. Bold Text & Call is Salesforce-native. Texts, calls, and chats live on your Salesforce records and work with Flow, reports, and dashboards.'],
+  ['Which channels need a setup fee?', 'WhatsApp, WhatsSync, RCS, Messenger and Instagram each have a $2,500 one-time setup. WebChat setup is free. 10DLC FastTrack registration for texting is a one-time $299.'],
+  ['Is there a free trial?', 'Yes, a free trial with no obligation. The trial length and what it includes are confirmed with our team when we set it up.'],
   ['Do you offer volume or custom pricing?', 'Yes. If you send a lot of texts or have a large team, talk to us about volume pricing on credits and licenses.'],
 ];
 const plan = (p) => `<article class="plan${p.pop ? ' pop' : ''}">${p.pop ? '<p class="badge">Most popular</p>' : ''}<h3>${esc(p.name)}</h3><p class="who">${esc(p.who)}</p>
@@ -482,7 +484,7 @@ const pricingBody = `
 </div></section>
 <section class="sec" id="add-ons" aria-labelledby="addons-h"><div class="wrap">
 <h2 id="addons-h">Numbers, setup, and add-ons</h2>
-<div class="dl">${tables.map(([t, n, rows]) => { const id = 't-' + t.toLowerCase().replace(/[^a-z]+/g, '-'); return `<section aria-labelledby="${id}"><h3 id="${id}">${t}</h3><p class="n">${n}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`; }).join('')}</div>
+<div class="dl">${tables.map(([t, n, rows]) => { const id = 't-' + t.toLowerCase().replace(/[^a-z]+/g, '-'); return `<section aria-labelledby="${id}"><h3 id="${id}">${t}</h3><p class="n">${n}</p><table aria-labelledby="${id}"><thead><tr><th scope="col">Item</th><th scope="col">Price (USD)</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table></section>`; }).join('')}</div>
 <p class="fine"><strong>Included free with every texting plan:</strong> opt-out compliance, quiet hours, group chat, email-to-SMS, SMS inbox, and speed boosting.</p>
 </div></section>
 <section class="sec mist" id="pricing-faq" aria-labelledby="pfaq-h"><div class="wrap" style="max-width:860px"><h2 id="pfaq-h">Pricing questions</h2><div style="margin-top:24px">${faqHtml(pricingFaq)}</div></div></section>
@@ -519,7 +521,7 @@ const ovBody = `
 <section class="hero page-hero" id="top" aria-labelledby="ov-h1"><div class="wrap" style="max-width:1000px">
 <a class="back" href="/" style="color:var(--sky)">← Back to home</a>
 <h1 id="ov-h1" class="h2">See it working in Salesforce.</h1>
-<p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds.</p>
+<p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds. Bold Text &amp; Call is powered by 360SMS: our team installs, configures and supports it in your Salesforce org.</p>
 <div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text and Call product overview video, 2 minutes 42 seconds"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"></video></div>
 <p class="note">Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
 </div></section>
@@ -590,7 +592,7 @@ const CARDS = {};
 { const idx = fs.readFileSync(path.join(BLOG_SRC, 'index.html'), 'utf8'); for (const m of idx.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">(<img[^>]*>)<div><h3>([^<]*)<\/h3><p>([^<]*)<\/p><\/div><\/a><\/li>/g)) CARDS[m[1]] = { img: m[2], h: m[3], p: m[4] }; }
 const relatedHtml = s => `<section class="related" aria-labelledby="rel"><div class="wrap"><h2 id="rel">Related posts</h2><ul class="cards">${related(s).map(x => `<li><a href="/blog/${x}">${CARDS[x].img.replace(/ alt="[^"]*"/, ' alt=""')}<div><h3>${CARDS[x].h}</h3><p>${CARDS[x].p}</p></div></a></li>`).join('')}</ul></div></section>`;
 const posts = [];
-const EDIT_LOG = [];
+const EDIT_LOG = [], FIX_LOG = [];
 for (const s of slugs) {
   const { head, main, title } = splitPage(path.join(BLOG_SRC, s, 'index.html'));
   const lastmod = (head.match(/article:modified_time" content="([^"]+)"/) || [])[1] || TODAY;
@@ -600,6 +602,8 @@ for (const s of slugs) {
   let body = fixBody(main).replace(/<!--[\s\S]*?-->/g, '');
   let headOut = headFixed;
   ({ head: headOut, body } = applyBlogEdits(s, headFixed, body, EDIT_LOG));
+  body = applyTextFixes(s, body, FIX_LOG);
+  headOut = fixCrumbs(headOut, `${SITE}/blog/${s}`);
   const rel = body.match(/<section class="related"[\s\S]*?<\/section>/);
   body = rel ? body.replace(rel[0], relatedHtml(s)) : body + relatedHtml(s);
   const p = { url: `/blog/${s}`, file: `blog/${s}.html`, title, rawHead: headOut, body, lastmod };
@@ -610,12 +614,13 @@ for (const s of slugs) {
   const m = META['/blog'];
   const body = fixBody(main).replace(/(<img[^>]*?) loading="lazy"/, '$1 loading="eager"').replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${esc(m.h1).replace(': ', ': <em>')}</em></h1>`);
   const rawHead = head.replace(/"@type": "Article"/g, '"@type": "BlogPosting"').replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`).replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, `$1${esc(m.desc)}"`).replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*"/g, `$1${esc(m.title)}"`);
-  const p = { url: '/blog', file: 'blog.html', title: m.title, rawHead, body, lastmod: posts.map(x => x.lastmod).sort().pop() };
+  const p = { url: '/blog', file: 'blog.html', title: m.title, rawHead: fixCrumbs(rawHead, `${SITE}/blog`), body, lastmod: posts.map(x => x.lastmod).sort().pop() };
   PAGES.push(p); page(p);
 }
 
 if (EDIT_LOG.length !== LINK_EDITS.length + FAQ_EDITS.length) throw new Error(`blog edits: ${EDIT_LOG.length} applied, expected ${LINK_EDITS.length + FAQ_EDITS.length}`);
 console.log(EDIT_LOG.map(e => e.join(' | ')).join('\n'));
+if (FIX_LOG.length !== TEXT_FIXES.length) throw new Error(`text fixes: ${FIX_LOG.length} of ${TEXT_FIXES.length}`);
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>Popular pages</h2><ul class="checks2" style="margin-top:20px"><li><a href="/pricing">Pricing</a></li><li><a href="/salesforce-texting">Salesforce texting, set up for you</a></li><li><a href="/overview">Product overview video</a></li><li><a href="/more-products">More products</a></li><li><a href="/about">About us</a></li></ul></div></section>` });
