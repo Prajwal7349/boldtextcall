@@ -235,7 +235,7 @@ const MENU_LINKS = MENU.flatMap(([, , l]) => Array.isArray(l) ? l.map(([t, h]) =
 const inSection = (h, here) => h === here || (h !== '/' && here.startsWith(h + '/'));
 const resFeature = () => { const f = Object.keys(META).find(u => /^\/resources\/[a-z]+\/./.test(u) && V2[u] && V2[u].ready);
   const [href, img, tag, title] = f ? [f, `/og/v2/${f.split('/').pop()}.png`, TYPE_TAG[f.split('/')[2]], META[f].h1] : ['/resources', '/og/v2/resources.png', 'Open library', 'Resources for Salesforce texting and calling'];
-  return `<a class="dd-feature" href="${href}"><img src="${img}" width="1200" height="630" alt="" loading="lazy" decoding="async"><span class="tag">${esc(tag)}</span><b>${esc(title)}</b><span>Free to read online. No form or email gate.</span></a>`; };
+  return `<a class="dd-feature" href="${href}"><img ${thumb(img, '300px')} width="1200" height="630" alt="" loading="lazy" decoding="async"><span class="tag">${esc(tag)}</span><b>${esc(title)}</b><span>Free to read online. No form or email gate.</span></a>`; };
 const ddItem = (here, [t, h, d, c]) => `<li><a href="${h}"${inSection(h, here) ? ' aria-current="page"' : ''}><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}${c !== undefined ? countPill(c) : ''}</a></li>`;
 const header = here => `<header class="site-header"><div class="in">
 <a class="brand" href="/"><img src="/brand/logo-on-dark-124.webp" width="62" height="44" alt="Bold Text &amp; Call home"><span>Powered by 360SMS</span></a>
@@ -247,10 +247,13 @@ const header = here => `<header class="site-header"><div class="in">
 <div class="hdr-cta">${book()}<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button></div>
 </div></header>`;
 const TYPE = { whitepapers: ['Whitepaper', 'Whitepapers'], guides: ['Guide', 'Guides'], ebooks: ['E-book', 'E-books'] };
+// R1: card and menu thumbnails, JPEG 480/640 px from og/v2/hero (made with sips); falls back to the PNG.
+const thumb = (png, sizes = '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px') => { const n = png.split('/').pop().replace(/\.png$/, ''), h = f => fs.existsSync(path.join(OG_DIR, 'v2', 'hero', f));
+  return h(n + '-480.jpg') && h(n + '-640.jpg') ? `src="/og/v2/hero/${n}-480.jpg" srcset="/og/v2/hero/${n}-480.jpg 480w, /og/v2/hero/${n}-640.jpg 640w" sizes="${sizes}"` : `src="${png}"`; };
 const cover = url => { const n = url.split('/').pop(); return fs.existsSync(path.join(OG_DIR, 'v2', n + '.png')) ? `/og/v2/${n}.png` : null; };
 const BLOG_TOPIC = s => /10dlc|personal-phones|pricing|implementation/.test(s) ? 'Setup and compliance' : /cti|dialer|voice/.test(s) ? 'Calling' : 'Messaging';
 const blogCard = s => CARDS[s] ? `<li data-format="blog"><a href="/blog/${s}"><img src="/blog/images/${s}-0-card.webp" width="800" height="420" alt="" loading="lazy" decoding="async"><div><p class="fmt">Blog · ${BLOG_TOPIC(s)}</p><h3>${CARDS[s].h}</h3><p>${CARDS[s].p}</p></div></a></li>` : '';
-const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}">${V2[u] && V2[u].draft ? '<span class="draft-tag">Draft</span>' : ''}<img src="${cover(u) || '/og/v2/resources.png'}" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a>${PDF && V2[u] && V2[u].ready && !V2[u].draft ? `<a class="card-pdf" href="${u}.pdf" download>Download PDF<span class="sr-only">: ${esc(META[u].h1)}</span></a>` : ''}</li>`; };
+const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}">${V2[u] && V2[u].draft ? '<span class="draft-tag">Draft</span>' : ''}<img ${thumb(cover(u) || '/og/v2/resources.png')} width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a>${PDF && V2[u] && V2[u].ready && !V2[u].draft ? `<a class="card-pdf" href="${u}.pdf" download>Download PDF<span class="sr-only">: ${esc(META[u].h1)}</span></a>` : ''}</li>`; };
 
 const footer = () => `<footer class="site-footer"><div class="wrap">
 <div class="cols">

@@ -6,31 +6,33 @@ _Oscar, 2026-12-24. Plan only; nothing published._
 - Semrush is not live on the broker (no integrations), and the paid-tool rule applies, so **no volumes or difficulty scores are included. All are [VERIFY]**. Run the keyword set through Semrush once god approves (one US pull).
 - Competitor view from public search on 2026-12-24 (SMS templates, TCPA compliance, RCS for Salesforce, build vs buy, appointment reminders). Results are mostly vendor blogs (Twilio, Sinch, Infobip, Telnyx, Vonage, Curogram, Zocdoc); their statistics are not reused.
 - Distinct from the 13 blogs: each topic goes deeper, or covers a gap the first research listed (SMS templates, SMS vs email, RCS, industries) or an unserved feature (Calling Lists, AI messaging, measurement, governance).
-- Rules: claims only from boldtextcall.com or a cited source; BTC installs and supports 360SMS, it did not build it; no legal advice; no invented figures.
+- Rules: no form or gate on any page; claims only from boldtextcall.com or a cited source; BTC installs and supports 360SMS, it did not build it; no legal advice; no invented figures.
 
-## Open decisions for god
-1. **Gating.** Recommend: guides ungated; whitepapers and e-books get an indexable HTML summary page with a Web-to-Lead download form (the site's form system exists; the PDF is hosted on boldtextcall.com). Gated PDFs alone cannot rank.
-2. **Production format.** Briefs plan HTML pages first; PDFs need a design template from Ryan.
-3. **Counsel review** for W1, W4, E4, E5 before any publication.
+## Decision (BTC-8, from the human)
+All 15 resources are full, open web pages: no form, no email gate. An optional print/PDF copy is allowed; the HTML page stays the indexable canonical. URLs: `/resources/whitepapers/<slug>`, `/resources/guides/<slug>`, `/resources/ebooks/<slug>`; indexes at those three paths, hub at `/resources`. Blogs stay at `/blog` (existing URLs unchanged).
+
+## Open items for god
+1. Production format: HTML first; a PDF needs a print template from Ryan.
+2. Counsel review for W1, W4, E4, E5 before publication. Open pages make this more important: the full text is public.
 
 ## Summary table
 | ID | Format | Title | URL | Primary keyword | Stage | Words |
 |---|---|---|---|---|---|---|
-| W1 | Whitepaper | Texting Compliance in Salesforce: A Whitepaper | /whitepapers/texting-compliance-salesforce | tcpa compliance text messages | MOFU (evaluation: "can we text safely?") | 3,000-3,800 |
-| W2 | Whitepaper | Build vs Buy Salesforce Messaging: A Whitepaper | /whitepapers/build-vs-buy-salesforce-messaging | build vs buy salesforce sms | MOFU to BOFU | 3,000-3,800 |
-| W3 | Whitepaper | Measuring Texting and Calling in Salesforce | /whitepapers/measuring-messaging-and-calling-in-salesforce | salesforce sms reporting | MOFU | 2,800-3,600 |
-| W4 | Whitepaper | Customer Conversation Data in Salesforce | /whitepapers/conversation-data-governance-salesforce | sms data retention crm | TOFU to MOFU | 2,800-3,600 |
-| W5 | Whitepaper | AI Messaging Agents for Salesforce: Whitepaper | /whitepapers/ai-messaging-agents-salesforce | ai messaging agent salesforce | MOFU | 2,800-3,600 |
-| G1 | Guide | SMS Templates for Salesforce Teams | /guides/sms-templates-for-salesforce-teams | sms templates for business | TOFU | 1,800-2,500 |
-| G2 | Guide | Calling Lists in Salesforce: A Practical Guide | /guides/calling-lists-salesforce | salesforce call list | MOFU | 1,600-2,300 |
-| G3 | Guide | RCS Business Messaging for Salesforce Teams | /guides/rcs-business-messaging-salesforce | rcs business messaging | TOFU | 1,500-2,200 |
-| G4 | Guide | SMS vs Email vs WhatsApp: Which to Use | /guides/sms-vs-email-vs-whatsapp | sms vs email | TOFU to MOFU | 1,600-2,300 |
-| G5 | Guide | Appointment Reminder Texts From Salesforce | /guides/appointment-reminder-texts-salesforce | appointment reminder text message | MOFU | 1,600-2,300 |
-| E1 | E-book | The Salesforce Admin's Texting Rollout Guide | /ebooks/salesforce-admin-texting-rollout | salesforce sms implementation | BOFU (pre-purchase and post-purchase) | 4,500-5,500 |
-| E2 | E-book | Sales Team Texting and Calling Playbook | /ebooks/sales-team-texting-and-calling-playbook | sales texting cadence | MOFU | 4,500-5,800 |
-| E3 | E-book | Real Estate Texting Playbook for Salesforce | /ebooks/real-estate-texting-playbook | real estate texting | MOFU | 4,200-5,500 |
-| E4 | E-book | Student Recruiting by Text and WhatsApp | /ebooks/student-recruiting-by-text-and-whatsapp | student recruitment text messaging | MOFU | 4,200-5,500 |
-| E5 | E-book | Messaging Handbook for Regulated Industries | /ebooks/regulated-industries-messaging-handbook | texting for regulated industries | MOFU | 4,500-6,000 |
+| W1 | Whitepaper | Texting Compliance in Salesforce: A Whitepaper | /resources/whitepapers/texting-compliance-salesforce | tcpa compliance text messages | MOFU (evaluation: "can we text safely?") | 3,000-3,800 |
+| W2 | Whitepaper | Build vs Buy Salesforce Messaging: A Whitepaper | /resources/whitepapers/build-vs-buy-salesforce-messaging | build vs buy salesforce sms | MOFU to BOFU | 3,000-3,800 |
+| W3 | Whitepaper | Measuring Texting and Calling in Salesforce | /resources/whitepapers/measuring-messaging-and-calling-in-salesforce | salesforce sms reporting | MOFU | 2,800-3,600 |
+| W4 | Whitepaper | Customer Conversation Data in Salesforce | /resources/whitepapers/conversation-data-governance-salesforce | sms data retention crm | TOFU to MOFU | 2,800-3,600 |
+| W5 | Whitepaper | AI Messaging Agents for Salesforce: Whitepaper | /resources/whitepapers/ai-messaging-agents-salesforce | ai messaging agent salesforce | MOFU | 2,800-3,600 |
+| G1 | Guide | SMS Templates for Salesforce Teams | /resources/guides/sms-templates-for-salesforce-teams | sms templates for business | TOFU | 1,800-2,500 |
+| G2 | Guide | Calling Lists in Salesforce: A Practical Guide | /resources/guides/calling-lists-salesforce | salesforce call list | MOFU | 1,600-2,300 |
+| G3 | Guide | RCS Business Messaging for Salesforce Teams | /resources/guides/rcs-business-messaging-salesforce | rcs business messaging | TOFU | 1,500-2,200 |
+| G4 | Guide | SMS vs Email vs WhatsApp: Which to Use | /resources/guides/sms-vs-email-vs-whatsapp | sms vs email | TOFU to MOFU | 1,600-2,300 |
+| G5 | Guide | Appointment Reminder Texts From Salesforce | /resources/guides/appointment-reminder-texts-salesforce | appointment reminder text message | MOFU | 1,600-2,300 |
+| E1 | E-book | The Salesforce Admin's Texting Rollout Guide | /resources/ebooks/salesforce-admin-texting-rollout | salesforce sms implementation | BOFU (pre-purchase and post-purchase) | 4,500-5,500 |
+| E2 | E-book | Sales Team Texting and Calling Playbook | /resources/ebooks/sales-team-texting-and-calling-playbook | sales texting cadence | MOFU | 4,500-5,800 |
+| E3 | E-book | Real Estate Texting Playbook for Salesforce | /resources/ebooks/real-estate-texting-playbook | real estate texting | MOFU | 4,200-5,500 |
+| E4 | E-book | Student Recruiting by Text and WhatsApp | /resources/ebooks/student-recruiting-by-text-and-whatsapp | student recruitment text messaging | MOFU | 4,200-5,500 |
+| E5 | E-book | Messaging Handbook for Regulated Industries | /resources/ebooks/regulated-industries-messaging-handbook | texting for regulated industries | MOFU | 4,500-6,000 |
 
 ## Topics
 
