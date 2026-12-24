@@ -31,9 +31,13 @@ const W2L = {
   recaptchaKeyName: 'TODO-RECAPTCHA-KEY-NAME',
 };
 // CSP as a meta tag: GitHub Pages cannot send headers. frame-ancestors is ignored in a meta tag, so it is left out (see BUILD-NOTES.md).
-const CSP = "default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com";
+// 360 web chat: off until the vendor confirms a production key (BTC-compromised-audit). WEBCHAT_KEY=<key> node src/build.mjs turns it back on:
+// the loader in site.js, data-chat on <body> and the webchat host in the CSP all depend on it.
+const WEBCHAT_KEY = process.env.WEBCHAT_KEY || '';
+const WC = WEBCHAT_KEY ? ' https://webchat.360degreeapps.com' : '';
+const CSP = `default-src 'self'; script-src 'self'${WC} https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'${WC}; font-src 'self'; img-src 'self' data: blob:${WC}; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com${WC} https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com`;
 const BOOK = 'https://rgbolder-crm-sf.revenuegrid.com/book/u/5GsVitoy';
-const CHAT = 'https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&webchatkey=WebChatDev3';
+const CHAT = WEBCHAT_KEY ? `https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&webchatkey=${encodeURIComponent(WEBCHAT_KEY)}` : '';
 const APPX = 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpSyIEAV';
 const TODAY = '2026-12-24';
 
@@ -70,7 +74,7 @@ const fontsCss = `@font-face{font-family:"Bricolage Grotesque";src:url(/assets/f
 @font-face{font-family:"Spline Sans Mono";src:url(/assets/fonts/spline-sans-mono.woff2) format("woff2");font-weight:300 700;font-display:swap}`;
 let css = (fontsCss + '\n' + fs.readFileSync(path.join(SRC, 'base.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'pages.css'), 'utf8') + '\n' + fs.readFileSync(path.join(SRC, 'theme-v2.css'), 'utf8'))
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
-const js = fs.readFileSync(path.join(SRC, 'site.js'), 'utf8');
+const js = fs.readFileSync(path.join(SRC, 'site.js'), 'utf8').replace(WEBCHAT_KEY ? /^$/ : /\n *\/\/ WEBCHAT-START[\s\S]*?\/\/ WEBCHAT-END\n/, '\n');
 // Utility classes that replace inline style attributes (html-validate no-inline-style). Map style -> class.
 const STYLE_CLASS = {"margin-top:18px": "mt-18", "display:flex;flex-wrap:wrap;gap:4px 24px": "links-row", "margin-top:8px": "mt-8", "margin-top:14px": "mt-14", "margin-top:24px": "mt-24", "color:var(--sky)": "c-sky", "margin:0": "m-0", "margin-top:16px": "mt-16", "max-width:860px": "mw-860", "max-width:1000px": "mw-1000", "margin-top:56px": "mt-56", "margin-top:28px": "mt-28", "margin-top:20px": "mt-20", "margin-top:10px": "mt-10", "margin-top:0": "mt-0", "font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)": "fs-quote", "color:#fff": "c-white", "padding-top:0": "pt-0", "margin-top:6px": "mt-6", "margin-top:64px": "mt-64", "margin-top:56px;font:700 1.5rem/1.3 var(--display)": "h-logos", "margin-top:12px": "mt-12", "font:700 1.5rem/1.25 var(--display);color:var(--heading);margin:0 0 12px": "h-card", "font:500 12px/1.4 var(--mono);color:var(--sky)": "kick-sky", "font:500 12px/1.4 var(--mono)": "kick-mono", "font-style:normal;margin-top:12px;color:var(--on-dark-2)": "addr-dark", "font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem)": "fs-quote-lg", "font-size:1.5rem": "fs-15", "font-size:1.0625rem": "fs-1063", "color:var(--heading)": "c-heading", "color:#ffffffdb;margin-top:20px;font-size:1.1875rem;line-height:1.6;max-width:34em": "hero-lead", "border-radius:50%;width:120px;height:120px": "avatar-120"};
 css += ".mt-18{margin-top:18px!important}.links-row{display:flex!important;flex-wrap:wrap!important;gap:4px 24px!important}.mt-8{margin-top:8px!important}.mt-14{margin-top:14px!important}.mt-24{margin-top:24px!important}.c-sky{color:var(--sky)!important}.m-0{margin:0!important}.mt-16{margin-top:16px!important}.mw-860{max-width:860px!important}.mw-1000{max-width:1000px!important}.mt-56{margin-top:56px!important}.mt-28{margin-top:28px!important}.mt-20{margin-top:20px!important}.mt-10{margin-top:10px!important}.mt-0{margin-top:0!important}.fs-quote{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)!important}.c-white{color:#fff!important}.pt-0{padding-top:0!important}.mt-6{margin-top:6px!important}.mt-64{margin-top:64px!important}.h-logos{margin-top:56px!important;font:700 1.5rem/1.3 var(--display)!important}.mt-12{margin-top:12px!important}.h-card{font:700 1.5rem/1.25 var(--display)!important;color:var(--heading)!important;margin:0 0 12px!important}.kick-sky{font:500 12px/1.4 var(--mono)!important;color:var(--sky)!important}.kick-mono{font:500 12px/1.4 var(--mono)!important}.addr-dark{font-style:normal!important;margin-top:12px!important;color:var(--on-dark-2)!important}.fs-quote-lg{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.6rem)!important}.fs-15{font-size:1.5rem!important}.fs-1063{font-size:1.0625rem!important}.c-heading{color:var(--heading)!important}.hero-lead{color:#ffffffdb!important;margin-top:20px!important;font-size:1.1875rem!important;line-height:1.6!important;max-width:34em!important}.avatar-120{border-radius:50%!important;width:120px!important;height:120px!important}";
@@ -165,7 +169,7 @@ ${head}
 ${headExtra}<link rel="stylesheet" href="/assets/site.css?v=${ver}">
 <script src="/assets/site.js?v=${ver}" defer></script>
 </head>
-<body data-chat="${esc(CHAT)}">
+<body${CHAT ? ` data-chat="${esc(CHAT)}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 ${header(url)}
 ${announce ? `<section class="announce" id="announce" aria-label="Announcement"><div class="wrap"><p>Plug and Play AI SMS and Voice bots in your Salesforce now <a href="/#agents">Learn more <span aria-hidden="true">›</span><span class="sr-only"> about AI agents</span></a></p><button type="button" aria-label="Close announcement" hidden>×</button></div></section>` : ''}

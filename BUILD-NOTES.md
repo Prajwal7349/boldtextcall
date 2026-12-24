@@ -54,7 +54,7 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 ## QA v2 fixes (Darryl, qa/QA-REPORT-v2.md)
 - F1/F2: opening the mobile drawer moves focus to its first item; Tab cycles between the drawer and the Close button; Escape closes it from anywhere, the Menu button included, and returns focus to the button (src/site.js).
 - F3: split-hero covers use JPEG copies at 640 and 1200 px from og/v2/hero (legal 22 KB / 51 KB instead of the 169 KB PNG) with srcset and fetchpriority="high". The PNGs stay for social cards. The copies were made with macOS sips, which cannot write WebP or AVIF. To remake them: `for f in og/v2/*.png; do n=$(basename $f .png); sips -s format jpeg -s formatOptions 78 $f --out og/v2/hero/$n-1200.jpg; sips -s format jpeg -s formatOptions 75 -Z 640 $f --out og/v2/hero/$n-640.jpg; done`. Lighthouse not re-run here.
-- F4: the chat widget script is loaded without crossOrigin, since the widget host sends no CORS header. Go-live item: confirm on the real host that the widget loads.
+- F4: the chat widget script is loaded without crossOrigin, since the widget host sends no CORS header. (No longer a go-live item: the widget is off until a production key, see below.)
 - F5: the dark .count badge style is now limited to the mobile drawer; "Soon" badges on light backgrounds use #3d5560 (above 4.5:1 on white).
 - F6: the only inline video (/overview) already has its caption track. The other 37 counted videos are the shared pop-up player, which adds the track when it opens. None are default.
 
@@ -130,7 +130,7 @@ All posters (`/product/*-poster.webp`), team photos, customer logos, logos and t
 ## What could not be copied, or changed on purpose
 - **Contact form and AEO report form**: now plain Salesforce Web-to-Lead forms (BTC-6, GO-LIVE.md section 9). See the Web-to-Lead section below.
 - **Booking calendar** ("Book a Demo"): the live React dialog is replaced by a native `<dialog>` with the same Revenue Grid iframe. Without JavaScript the button opens the booking page in a new tab.
-- **Live chat widget** (360 webchat): kept, but loaded only after the first scroll, tap or key press, to keep it out of the first load. The widget key is a public key already in the live page source, not a secret.
+- **Live chat widget** (360 webchat): **widget off until production key.** The current key (WebChatDev3) is a dev key, so the build leaves out the loader in site.js, the `data-chat` attribute and webchat.360degreeapps.com in the CSP (BTC-compromised-audit). To turn it back on once the vendor confirms a production key: `WEBCHAT_KEY=<key> node src/build.mjs`. The widget then loads only after the first scroll, tap or key press.
 - **Hero animation**: the live page autoplays a 2.4 MB video (the main cause of its 4.1-4.5 s mobile LCP). Now a preloaded AVIF/WebP poster (fetchpriority high) is shown, and the video loads only when the visitor clicks "Play the animation". The video has no sound track (checked in the file), so a visible text description replaces captions.
 - **`/salesforce-texting` image**: the live `salesforce-texting-preview.webp` shows a personal email address and phone number (brand profile, AEO check A6). Replaced with the record messaging demo poster, which is on the live site.
 - **Demo cards** open a video dialog; without JavaScript they link to the MP4.

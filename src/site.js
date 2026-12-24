@@ -252,10 +252,12 @@
   // Trailing-slash forms land on the 404 page on GitHub Pages; send them to the clean URL.
   if (location.pathname.length > 1 && location.pathname.endsWith('/')) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 
+  // WEBCHAT-START (build.mjs removes this block unless WEBCHAT_KEY is set)
   // Live chat widget (third party): load only after the visitor interacts, to keep the first load fast.
   const chat = d.body.dataset.chat;
   if (chat) {
     const go = () => { ['pointerdown', 'keydown', 'scroll'].forEach(ev => removeEventListener(ev, go)); const s = d.createElement('script'); s.src = chat; s.defer = true; d.body.appendChild(s); };
     ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, go, { once: true, passive: true }));
   }
+  // WEBCHAT-END
 })();
