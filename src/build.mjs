@@ -32,7 +32,6 @@ const W2L = {
 };
 // CSP as a meta tag: GitHub Pages cannot send headers. frame-ancestors is ignored in a meta tag, so it is left out (see BUILD-NOTES.md).
 const CSP = "default-src 'self'; script-src 'self' https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://webchat.360degreeapps.com; font-src 'self'; img-src 'self' data: blob: https://webchat.360degreeapps.com; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://rgbolder-crm-sf.revenuegrid.com https://webchat.360degreeapps.com https://www.google.com https://www.gstatic.com; base-uri 'self'; object-src 'none'; form-action 'self' https://webto.salesforce.com";
-const BTCHUB = 'https://claude.ai/artifact/J8QE8zEcgyX4vpzQL5hmHa'; // kept as on the live site; decision open (GO-LIVE.md item 5)
 const BOOK = 'https://rgbolder-crm-sf.revenuegrid.com/book/u/5GsVitoy';
 const CHAT = 'https://webchat.360degreeapps.com/webchat/widget?key=h8X8BF5JJXwOhZ3YtyUXYvEpRcDH3dm1FqLQi1bwYk1PHszgYt4hGCsBhIbbP2xX&webchatkey=WebChatDev3';
 const APPX = 'https://appexchange.salesforce.com/appxListingDetail?listingId=a0N3000000DpSyIEAV';
@@ -933,7 +932,7 @@ if (fs.existsSync(MEDIA_SRC)) { fs.mkdirSync(path.join(OUT, 'media'), { recursiv
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>Popular pages</h2><ul class="checks2" style="margin-top:20px"><li><a href="/pricing">Pricing</a></li><li><a href="/salesforce-texting">Salesforce texting, set up for you</a></li><li><a href="/overview">Product overview video</a></li><li><a href="/more-products">More products</a></li><li><a href="/about">About us</a></li></ul></div></section>` });
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /btchub\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const sm = PAGES.map(p => `  <url><loc>${SITE}${p.url === '/' ? '/' : p.url}</loc><lastmod>${p.lastmod || TODAY}</lastmod></url>`).join('\n');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
 write('manifest.webmanifest', JSON.stringify({ name: 'Bold Text & Call', short_name: 'Bold Text & Call', description: 'Salesforce messaging, calling, automation and AI agents, set up for you.', start_url: '/', scope: '/', display: 'browser', background_color: '#f8fbfc', theme_color: '#18A0DB', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 1));
@@ -958,10 +957,9 @@ const redirectPage = (file, to) => write(file, `<!DOCTYPE html>
 </body>
 </html>
 `);
-redirectPage('btchub.html', BTCHUB);
 // Thank-you page: Web-to-Lead retURL. noindex, not in the sitemap or menus. Salesforce sends people here even if a lead is rejected, so it does not say "confirmed".
 page({ url: '/thank-you', file: 'thank-you.html', title: 'Thank you | Bold Text & Call', desc: 'Thanks for contacting Bold Text & Call.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="ty-h1"><div class="wrap"><p class="kicker">Thank you</p><h1 id="ty-h1" class="h2">Thanks for getting in touch.</h1><p class="lead">Your details have been sent to the Bold Text &amp; Call team. We will be in touch by email. If you do not hear from us, write to <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a></div></div></section>` });
-console.log(`built ${PAGES.length + 2} pages + 1 redirect page (css ${css.length} B, js ${js.length} B, v=${ver})`);
+console.log(`built ${PAGES.length + 2} pages (css ${css.length} B, js ${js.length} B, v=${ver})`);
 // PDFs from the print stylesheet with headless Chrome (puppeteer in qa/tools). Needs Chrome to launch, so run the build outside the sandbox.
 if (PDF) { const list = Object.keys(V2).filter(u => u.startsWith('/resources/') && u.split('/').length === 4 && V2[u].ready && !V2[u].draft);
   const r = (await import('node:child_process')).spawnSync(process.execPath, [path.join(ROOT, 'src', 'pdf.mjs'), OUT, ...list], { stdio: 'inherit' });

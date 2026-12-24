@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /btchub
 
 Sitemap: https://boldtextcall.com/sitemap.xml
