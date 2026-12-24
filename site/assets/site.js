@@ -14,8 +14,11 @@
       e.preventDefault();
       t.textContent = a.dataset.title || 'Product demo';
       v.poster = a.dataset.poster || ''; v.src = a.href; dl.href = a.href;
+      // English captions (WebVTT) sit next to each video; not on by default because the picture already shows captions.
+      $$('track', v).forEach(x => x.remove());
+      if (/^\/media\/.+\.mp4$/.test(a.getAttribute('href'))) { const tr = d.createElement('track'); tr.kind = 'captions'; tr.srclang = 'en'; tr.label = 'English'; tr.src = a.getAttribute('href').replace(/\.mp4$/, '.vtt'); v.appendChild(tr); }
       v.setAttribute('aria-label', a.dataset.title || 'Product demo');
-      $('#vd-desc', vd).textContent = (a.dataset.desc ? a.dataset.desc + ' ' : '') + 'This demo has no sound.';
+      $('#vd-desc', vd).textContent = (a.dataset.desc ? a.dataset.desc + ' ' : '') + 'Narrated demo. English captions are available from the player.';
       vd.showModal(); v.play().catch(() => {});
     });
     vd.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });

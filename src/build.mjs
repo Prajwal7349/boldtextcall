@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'site');
 const SRC = path.join(ROOT, 'src');
 const BLOG_SRC = '/Users/admin/boldtextcall/publish/blog';
 const SITE = 'https://boldtextcall.com';
-const MEDIA = ''; // demo videos are referenced by path (/api/product-media/*.mp4, 184 MB); copy them to the new host (see BUILD-NOTES.md). The local preview server redirects them to the live site.
+const MEDIA_SRC = path.join(ROOT, 'media-out'); // Andy's re-encoded demos (media-out/MANIFEST.md): H.264 + AAC, narrated, with English WebVTT captions
 // Salesforce Web-to-Lead (GO-LIVE.md section 9). Plain HTML POST, no server, no fetch.
 // TODO(go-live): the client's Salesforce admin supplies every TODO value below. All are public by design (visible in any Web-to-Lead form).
 const W2L = {
@@ -82,7 +82,8 @@ const play = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 const ext = (href, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}<span class="sr-only"> (opens in a new tab)</span></a>`;
 const book = (label = 'Book a Demo', cls = 'btn') => `<a class="${cls}" href="${BOOK}" target="_blank" rel="noopener noreferrer" data-book>${label} ${arrow}<span class="sr-only"> (opens the booking calendar)</span></a>`;
-const media = f => `${MEDIA}/api/product-media/${f}`;
+const media = f => `/media/${f}`;
+const vtt = f => `/media/${f.replace(/\.mp4$/, '.vtt')}`;
 const poster = f => `/product/${f.replace(/\.mp4$/, '')}-poster.webp`;
 const watch = (title, file, posterFile, desc = '') => `<a class="watch" href="${media(file)}" data-video data-title="${esc(title)}" data-desc="${esc(desc)}" data-poster="${posterFile || poster(file)}" aria-label="Watch demo: ${esc(title)}">${play}Watch demo</a>`;
 const demoCard = (title, desc, file, opts = {}) => `<article class="card"${opts.id ? ` id="${opts.id}"` : ''}><h3>${esc(title)}</h3><p>${esc(desc)}</p>${opts.extra || ''}${watch(title, file, opts.poster, desc)}</article>`;
@@ -110,7 +111,7 @@ const prodLinks = l => l.map(([n, b, h]) => `<a href="${h}"><b>${esc(n)}</b><spa
 const social = [['Facebook', 'https://www.facebook.com/profile.php?id=61581738519421'], ['LinkedIn', 'https://www.linkedin.com/company/bold-text-call/'], ['WhatsApp', 'https://api.whatsapp.com/send?phone=19707174710&text=Can%20I%20get%20more%20info%20on%20Bold%20Text%20and%20Call%3F'], ['Instagram', 'https://www.instagram.com/boldtextandcall/']];
 
 
-const dialogs = `<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none" aria-describedby="vd-desc"></video><p class="vd-desc" id="vd-desc">This demo has no sound.</p><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
+const dialogs = `<dialog id="video-dialog" aria-labelledby="vd-title"><div class="dh"><h2 id="vd-title">Product demo</h2><button class="x" type="button" aria-label="Close video">×</button></div><video controls playsinline preload="none" aria-describedby="vd-desc"></video><p class="vd-desc" id="vd-desc"></p><p class="dlink">Trouble loading? <a href="#" target="_blank" rel="noopener noreferrer">Open the video directly</a>.</p></dialog>
 <dialog id="book-dialog" class="book" aria-labelledby="bd-title"><div class="dh"><h2 id="bd-title">Book a demo with Bold Text &amp; Call</h2><button class="x" type="button" aria-label="Close booking calendar">×</button></div><iframe data-src="${BOOK}" title="Booking calendar" loading="lazy"></iframe><p class="dlink">Calendar not loading? ${ext(BOOK, 'Open the booking page')}.</p></dialog>`;
 
 // ---------- JSON-LD ----------
@@ -612,8 +613,8 @@ const ovBody = `
 <a class="back" href="/" style="color:var(--sky)">← Back to home</a>
 <h1 id="ov-h1" class="h2">See it working in Salesforce.</h1>
 <p class="lead">A walkthrough of messaging, calling and automation inside the CRM, 2 minutes 42 seconds. Bold Text &amp; Call is powered by 360SMS: our team installs, configures and supports it in your Salesforce org.</p>
-<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"></video></div>
-<p class="note" id="ov-desc">Video without sound: a 2 minute 42 second walkthrough of messaging, calling and automation inside Salesforce, shown on screen with on-screen text. Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
+<div class="player" style="margin-top:28px"><video controls playsinline preload="none" width="1280" height="720" poster="/product/product-overview-v2-poster.webp" aria-label="Bold Text &amp; Call product overview video, 2 minutes 42 seconds" aria-describedby="ov-desc"><source src="${media('product-overview-v2.mp4')}" type="video/mp4"><track kind="captions" src="${vtt('product-overview-v2.mp4')}" srclang="en" label="English"></video></div>
+<p class="note" id="ov-desc">A 2 minute 42 second narrated walkthrough of messaging, calling and automation inside Salesforce. English captions are available from the player. Trouble loading? ${ext(media('product-overview-v2.mp4'), 'Open the video directly')}.</p>
 </div></section>
 <section class="sec" aria-labelledby="ov-cta"><div class="wrap" style="max-width:1000px"><div class="band"><div><h2 id="ov-cta">Want this in your org?</h2><p>We will walk through it with your own Salesforce use case.</p></div>${book()}</div>
 <p class="note">Next: <a href="/salesforce-texting">Salesforce texting setup</a> · <a href="/pricing">Salesforce texting and calling pricing</a> · <a href="/contact">talk to the team</a></p></div></section>`;
@@ -843,6 +844,10 @@ for (const url of Object.keys(META).filter(u => META[u].status && /^new/.test(ME
   v2Page(url);
 }
 console.log(V2_LOG.map(x => x.join(' | ')).join('\n'));
+
+// ---------- demo videos (BTC-2/BTC-9): media-out/*.mp4 + *.vtt -> site/media/ ----------
+if (fs.existsSync(MEDIA_SRC)) { fs.mkdirSync(path.join(OUT, 'media'), { recursive: true });
+  for (const f of fs.readdirSync(MEDIA_SRC).filter(f => /\.(mp4|vtt)$/.test(f))) { const a = path.join(MEDIA_SRC, f), b = path.join(OUT, 'media', f); if (!fs.existsSync(b) || fs.statSync(b).size !== fs.statSync(a).size) fs.copyFileSync(a, b); } }
 
 // ---------- 404, robots, sitemap, manifest, server configs ----------
 page({ url: '/404', file: '404.html', title: 'Page not found | Bold Text & Call', desc: 'The page you asked for is not here.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="nf-h1"><div class="wrap"><p class="kicker">Error 404</p><h1 id="nf-h1" class="h2">We can't find that page.</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a><a class="btn line" href="/contact">Contact us</a></div></div></section>
