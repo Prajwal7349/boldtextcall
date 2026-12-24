@@ -785,6 +785,7 @@ function v2Page(url, { extraBefore = '', extraAfter = '' } = {}) {
   const e = V2[url], m = META[url], kind = kindOf(url), slug = url.split('/').pop();
   if (kind === 'doc') return v2Doc(url);
   let { html, faq } = mdRender(linkRoutes(e.body));
+  if (url.startsWith('/resources')) html = liveStatus(html);
   const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
   html = html.replace('<!--FAQ-->', v2Faq(faq));
   if (extraBefore) { const i = html.search(/<h2 id="faq"/); html = i < 0 ? html + extraBefore : html.slice(0, i) + extraBefore + html.slice(i); }
@@ -829,6 +830,13 @@ function inlineSvg(src, alt, pre) {
   s = s.replace(/\sid="([^"]+)"/g, ` id="${pre}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`).replace(/(xlink:)?href="#([^"]+)"/g, (m, x, id) => `${x || ''}href="#${pre}-${id}"`);
   return s.replace(/<svg\b([^>]*)>/, (m, a) => `<svg${a.replace(/\s(role|aria-labelledby|aria-describedby|aria-label)="[^"]*"/g, '')} role="img" aria-labelledby="${pre}-title" focusable="false"><title id="${pre}-title">${esc(alt)}</title>`);
 }
+// Resource hub tables written before launch say "Draft ..." in a Status cell: show Live with the real count once published.
+function liveStatus(html) {
+  return html.replace(/<tr>[\s\S]*?<\/tr>/g, row => { const href = (row.match(/href="(\/resources\/[^"#]+)"/) || [])[1]; if (!href || !/<td>(?:<strong>)?Draft\b/.test(row)) return row;
+    const [, , t, slug] = href.split('/'); const n = TYPE[t] ? readyDocs(t).length : 0;
+    const live = slug ? (V2[href] && V2[href].ready && !V2[href].draft) : n > 0; if (!live) return row;
+    return row.replace(/<td>(?:<strong>)?Draft\b[^<]*(?:<\/strong>)?<\/td>/, `<td><strong>${slug ? 'Live' : `Live (${n} ${TYPE[t][1].toLowerCase()})`}</strong></td>`); });
+}
 function placeFigures(url, html) {
   const slug = url.split('/').pop();
   for (const f of figureSpecs(slug)) {
@@ -848,13 +856,14 @@ const hasPdf = url => PDF && V2[url] && V2[url].ready && !V2[url].draft;
 function v2Doc(url) {
   const e = V2[url], m = META[url], t = url.split('/')[2];
   let { html, headings, faq } = mdRender(linkRoutes(e.body));
+  const legalLead = (html.match(/^<p>((?:General information, )?not legal advice[\s\S]*?)<\/p>\n?/i) || []); if (legalLead[0]) html = html.slice(legalLead[0].length);
   const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
   html = html.replace('<!--FAQ-->', v2Faq(faq));
   html = placeFigures(url, html);
-  if (COUNSEL.has(url.split('/').pop())) html = `<p class="legal-note" role="note"><b>General information, not legal advice.</b></p>\n` + html;
+  if (legalLead[1] || COUNSEL.has(url.split('/').pop())) html = `<p class="legal-note" role="note">${legalLead[1] ? legalLead[1].replace(/^(General information, not legal advice\.?)/i, '<b>$1</b>') : '<b>General information, not legal advice.</b>'}</p>\n` + html;
   const date = String(e.data.date || TODAY).slice(0, 10), updated = String(e.data.updated || date).slice(0, 10);
   const words = plainText(html).split(' ').length, mins = Math.max(1, Math.round(words / 220));
-  const h2s = headings.filter(h => h.level === 2), n2 = i => String(i + 1).padStart(2, '0');
+  const h2s = headings.filter(h => h.level === 2 && !/^(table of )?contents$/i.test(h.text.trim())), n2 = i => String(i + 1).padStart(2, '0');
   const tocList = `<ol>${h2s.map((h, i) => `<li><a href="#${h.id}"><span class="num">${n2(i)}</span> ${esc(h.text.replace(/^Chapter \d+\.\s*/, ''))}</a></li>`).join('')}</ol>`;
   const toc = `<nav class="toc big" aria-label="Chapters"><details open><summary>Contents</summary>${tocList}</details><p class="back"><a href="/resources/${t}">All ${TYPE[t][1]}</a></p></nav>
 <nav class="toc small" aria-label="Chapters, compact list"><details><summary>Contents</summary>${tocList}</details></nav>`;
