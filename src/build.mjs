@@ -821,6 +821,14 @@ function figureSpecs(slug) {
   return out.map(o => ({ ...o, path: path.join(d, o.file) }));
 }
 const normH = x => String(x).replace(/<a class="anchor"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/^(?:Chapter\s+)?\d+[.:)]\s*/i, '').replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+// SVG figures go inline so their text uses the page's web fonts (an SVG in <img> cannot). Ids get a per-figure prefix;
+// the accessible name is a <title> holding the alt text (role=img), and the drawing's own title/desc are dropped.
+function inlineSvg(src, alt, pre) {
+  let s = src.replace(/<\?xml[\s\S]*?\?>|<!DOCTYPE[\s\S]*?>|<!--[\s\S]*?-->/g, '').trim();
+  s = s.replace(/<title\b[\s\S]*?<\/title>|<desc\b[\s\S]*?<\/desc>/g, '');
+  s = s.replace(/\sid="([^"]+)"/g, ` id="${pre}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pre}-$1)`).replace(/(xlink:)?href="#([^"]+)"/g, (m, x, id) => `${x || ''}href="#${pre}-${id}"`);
+  return s.replace(/<svg\b([^>]*)>/, (m, a) => `<svg${a.replace(/\s(role|aria-labelledby|aria-describedby|aria-label)="[^"]*"/g, '')} role="img" aria-labelledby="${pre}-title" focusable="false"><title id="${pre}-title">${esc(alt)}</title>`);
+}
 function placeFigures(url, html) {
   const slug = url.split('/').pop();
   for (const f of figureSpecs(slug)) {
@@ -829,7 +837,7 @@ function placeFigures(url, html) {
     const hit = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].find(m => normH(m[1]) === normH(f.after));
     if (!hit) { FIG_LOG.push([url, f.file, `heading not found: ${f.after}`]); continue; }
     fs.mkdirSync(path.join(OUT, 'figures', slug), { recursive: true }); fs.copyFileSync(f.path, path.join(OUT, 'figures', slug, f.file));
-    const fig = `\n<figure class="doc-fig"><img src="/figures/${slug}/${f.file}" width="${Math.round(size[0])}" height="${Math.round(size[1])}" alt="${esc(f.alt)}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${mdInline(f.caption)}</figcaption>` : ''}</figure>`;
+    const fig = `\n<figure class="doc-fig">${/\.svg$/i.test(f.file) ? inlineSvg(fs.readFileSync(f.path, 'utf8'), f.alt, `${slug}-${f.file.replace(/\W+/g, '-')}`) : `<img src="/figures/${slug}/${f.file}" width="${Math.round(size[0])}" height="${Math.round(size[1])}" alt="${esc(f.alt)}" loading="lazy" decoding="async">`}${f.caption ? `<figcaption>${mdInline(f.caption)}</figcaption>` : ''}</figure>`;
     const at = hit.index + hit[0].length; html = html.slice(0, at) + fig + html.slice(at);
   }
   return html;
