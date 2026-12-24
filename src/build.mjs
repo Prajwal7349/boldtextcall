@@ -135,7 +135,7 @@ const ld = nodes => `<script type="application/ld+json">${JSON.stringify({ '@con
 // ---------- layout ----------
 // Social cards from Phyllis (og/<page>.png, 1200x630) for the core pages; copied to site/og/.
 const OG_DIR = path.join(ROOT, 'og');
-const ogCard = url => { const n = url === '/' ? 'index' : url.slice(1); if (fs.existsSync(path.join(OG_DIR, n + '.png'))) return n; const v = 'v2/' + url.split('/').pop(); return META[url]?.status && /^new/.test(META[url].status) && fs.existsSync(path.join(OG_DIR, v + '.png')) ? v : null; };
+const ogCard = url => { const n = url === '/' ? 'index' : url.slice(1); if (fs.existsSync(path.join(OG_DIR, n + '.png'))) return n; const v = 'v2/' + url.split('/').pop(); return fs.existsSync(path.join(OG_DIR, v + '.png')) ? v : null; };
 for (const sub of ['', 'v2']) { const d = path.join(OG_DIR, sub); if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.png'))) { fs.mkdirSync(path.join(OUT, 'og', sub), { recursive: true }); fs.copyFileSync(path.join(d, f), path.join(OUT, 'og', sub, f)); } }
 function page({ url, file, title: t0, desc: d0, body, nodes = [], headExtra = '', rawHead = null, announce = false, ogImage = `${SITE}/brand/logo.png`, ogAlt = 'Bold Text & Call logo', ogType = 'website', noindex = false }) {
   const title = META[url]?.title || t0, desc = META[url]?.desc || d0;
@@ -205,6 +205,8 @@ const add = p => { PAGES.push(p); page(p); };
 // ---------- HOME ----------
 const msgDemos = json('msgdemos.json');
 const ind = json('industries.json');
+// AEO QA (Holly, BTC-9): an unqualified compliance claim from the live text, qualified wherever it is shown.
+for (const v of Object.values(ind)) v.paragraphs = v.paragraphs.map(x => x.replace('satisfying record-keeping obligations like FINRA Rule 4511 and the UK\'s FCA SYSC 10A', 'which can help support record-keeping obligations such as FINRA Rule 4511 and the UK\'s FCA SYSC 10A'));
 const indShort = { 'Sales teams': 'Follow up the minute a lead raises a hand.', 'Healthcare and wellness': 'Appointment reminders and confirmations by text.', 'Real estate': 'Qualify buyers and book tours around the clock.', Education: 'Reach applicants on the channel they answer.', Legal: 'Keep client contact attached to the matter.', Insurance: 'Quote follow-ups and renewal nudges, logged.', 'Finance and mortgage': 'Document requests and rate calls on the record.' };
 const indOrder = ['Sales teams', 'Healthcare and wellness', 'Real estate', 'Education', 'Legal', 'Insurance', 'Finance and mortgage'];
 const CARDS = {};
@@ -511,6 +513,7 @@ add({ url: '/salesforce-texting', file: 'salesforce-texting.html', title: 'Sales
 
 // ---------- PRICING ----------
 const pricingFaq = [
+  ['Does texting work on custom objects?', 'Yes. Messaging and calling work from standard or custom Salesforce objects and their phone fields, with the history kept on the record you are working in.'],
   ['Why is my quote split into different parts?', 'Every quote has up to four parts: licenses (who can use it, yearly), phone numbers (yearly), texting credits (pay as you go), and setup (one time). Splitting them out means you only pay for what you use.'],
   ["What's a texting credit?", 'One credit sends one standard text up to 160 characters. Longer texts use 2 or more credits. Picture messages (MMS) cost $0.04 to send and $0.02 to receive.'],
   ['Do replies cost anything?', 'No. Incoming text replies are free. Outgoing texts use credits at $0.02 each, and picture messages (MMS) cost $0.04 to send and $0.02 to receive.'],
@@ -719,6 +722,8 @@ console.log(EDIT_LOG.map(e => e.join(' | ')).join('\n'));
 if (FIX_LOG.length !== TEXT_FIXES.length) throw new Error(`text fixes: ${FIX_LOG.length} of ${TEXT_FIXES.length}`);
 // ---------- V2 PAGES (BTC-9): templates from research/THEME-RESEARCH.md + wireframes ----------
 const V2_LOG = [];
+const routeLabel = r => r === '/pricing' ? 'the pricing page' : r === '/contact' ? 'our contact page' : r.startsWith('/blog/') && CARDS[r.slice(6)] ? CARDS[r.slice(6)].h.replace(/&amp;/g, '&') : null;
+const linkRoutes = md => md.replace(/(^|[\s"“])(\/(?:pricing|contact|blog\/[a-z0-9-]+))(?=[\s.,;:)!?"”]|$)/gm, (m, pre, r) => { const l = routeLabel(r); return l ? `${pre}[${l}](${r})` : m; });
 const markVerify = html => html.replace(/\[(CLIENT )?VERIFY(?::?\s*([^\]]*))?\]/g, (m, c, t) => `<mark class="verify">${c ? 'Client verify' : 'Verify'}${t ? ': ' + t.trim() : ''}</mark>`);
 const draftBanner = e => e && e.draft ? `<p class="draft-banner" role="note"><b>Draft: not yet approved.</b> ${esc(e.why)}. Preview only: not indexed, not in the sitemap.</p>` : '';
 const publish = (e, p) => e && e.draft ? page({ ...p, noindex: true, body: draftBanner(e) + markVerify(p.body) }) : add(p);
@@ -726,7 +731,7 @@ const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { y
 const crumbList = url => { const m = META[url]; const parts = [['Home', '/']];
   if (url.startsWith('/resources')) { parts.push(['Resources', '/resources']); const t = url.split('/')[2]; if (t && TYPE[t]) parts.push([TYPE[t][1], `/resources/${t}`]); }
   else if (url.startsWith('/industries/')) parts.push(['Industries', '/#industries']);
-  else if (url.startsWith('/solutions/')) parts.push(['Solutions', '/#messaging']);
+  else if (url.startsWith('/solutions/')) parts.push(['Solutions', url === '/solutions/calling-ai' ? '/#calling' : '/#messaging']);
   else parts.push(['About Us', '/about']);
   const label = MENU_LINKS.find(([, h]) => h === url);
   if (parts[parts.length - 1][1] !== url) parts.push([label ? label[0] : m.h1.replace(/:.*$/, ''), url]);
@@ -771,7 +776,7 @@ const otherIndustries = slug => `<section class="vband white pills-band" aria-la
 function v2Page(url, { extraBefore = '', extraAfter = '' } = {}) {
   const e = V2[url], m = META[url], kind = kindOf(url), slug = url.split('/').pop();
   if (kind === 'doc') return v2Doc(url);
-  let { html, faq } = mdRender(e.body);
+  let { html, faq } = mdRender(linkRoutes(e.body));
   const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
   html = html.replace('<!--FAQ-->', v2Faq(faq));
   if (extraBefore) { const i = html.search(/<h2 id="faq"/); html = i < 0 ? html + extraBefore : html.slice(0, i) + extraBefore + html.slice(i); }
@@ -788,7 +793,7 @@ ${endCta(b.end ? b.end.h : 'See it running in your Salesforce org', b.end ? (b.e
 // Long-form (whitepaper, guide, e-book): split hero with format pill and print button, sticky chapter TOC, related strip.
 function v2Doc(url) {
   const e = V2[url], m = META[url], t = url.split('/')[2];
-  let { html, headings, faq } = mdRender(e.body);
+  let { html, headings, faq } = mdRender(linkRoutes(e.body));
   const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
   html = html.replace('<!--FAQ-->', v2Faq(faq));
   const date = String(e.data.date || TODAY).slice(0, 10), updated = String(e.data.updated || date).slice(0, 10);
@@ -831,7 +836,7 @@ function v2Placeholder(url, why) {
 function industryFallback(url, name) {
   const v = ind[name], slug = url.split('/').pop();
   const body = `${splitHero(url, esc(v.summary), { eyebrow: `Industry · ${name}`, actions: heroActions })}
-<section class="vband light" aria-label="${esc(name)} use cases"><div class="wrap narrow post prose-v2"><ul class="pills" aria-label="${esc(name)} use cases">${v.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${v.paragraphs.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>
+<section class="vband light" aria-label="${esc(name)} use cases"><div class="wrap narrow post prose-v2"><ul class="pills" aria-label="${esc(name)} use cases">${v.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${v.paragraphs.map(x => `<p>${esc(x)}</p>`).join('')}<p class="note legal-note">General information, not legal advice. Messaging rules vary by industry and location: confirm requirements with your compliance officer and legal counsel.</p></div></section>
 ${relatedStrip(slug)}${otherIndustries(slug)}
 ${endCta('See it running in your Salesforce org', 'Short walkthrough tailored to your team.')}`;
   add({ url, file: url.slice(1) + '.html', title: META[url].title, desc: META[url].desc, body, nodes: [ORG, pageLd(url), crumbs(crumbList(url))] });

@@ -45,6 +45,15 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - **Not done:** the wireframe's compliance callout and example-conversation mockups on industry pages would need new copy. They appear only where the writers' markdown has them.
 - **Checks:** check.mjs passes; html-validate 0; axe 0 on all 56 pages and on preview builds of long-form drafts. Tested in a browser: keyboard dropdowns, drawer, tabs and hash links, industry pills, resource filter, and print-to-PDF.
 
+## QA pass 2 fixes (BTC-9, Oscar SEO-SIGNOFF-v2 + Holly AEO-REPORT-v2)
+- /sms-terms: og:image is now `og/v2/sms-terms.png`. Any page without `og/<page>.png` falls back to `og/v2/<last segment>.png` if it exists.
+- Breadcrumbs: /solutions/calling-ai's "Solutions" item now points to `/#calling`. Solutions and Industries have no index page, so they stay home anchors (Oscar's option B). Resources uses the `/resources` hub. No visible breadcrumbs added to the top pages (optional, skipped).
+- Writer prose: plain route strings (`/pricing`, `/contact`, `/blog/<slug>`) become links with descriptive text ("the pricing page", "our contact page", the post title). This is done in the markdown before rendering, so the FAQPage JSON-LD stays word for word the same. Code-formatted `/pricing` in a heading and a table header is left for the writers.
+- Industry fallback (the 3 held pages in production): a "General information, not legal advice ..." line was added. The FINRA 4511 / FCA SYSC 10A sentence from industries.json now reads "which can help support record-keeping obligations", wherever it shows (also on the home industries panel). In the DRAFTS preview these pages render from content-v2/pages/industries-*.md.
+- /pricing: new FAQ "Does texting work on custom objects?" (fact from the home page), visible and in FAQPage.
+- Not done, needs the client: VideoObject uploadDate (#5), the SMS consent wording "Bold Text and Call" (#9). Optional llms.txt (#10) skipped. The "most buyers move on within minutes" line in the real-estate fallback is live-site text and unchanged.
+- Captions: Andy regenerated the .vtt files with "360 CTI" (human decision); site/media has 0 "360CTI", and the [VERIFY] spelling note is removed from media-out/MANIFEST.md.
+
 ## Draft preview mode (BTC-9 stage 2)
 - **Production** (`node src/build.mjs` -> `site/`, committed): unchanged rule. A file with a `status:` line, or with a visible `[VERIFY` / `[CLIENT VERIFY` marker (the client marker is now counted too), gets a noindex placeholder outside the sitemap.
 - **Local review** (`node src/preview.mjs [port]` = `DRAFTS=1` build into `preview/`, git-ignored, then served): every draft renders in full. Each has a sticky "Draft: not yet approved" banner giving the reason, `noindex`, no sitemap entry, and `[VERIFY: ...]` / `[CLIENT VERIFY: ...]` shown as small highlighted `<mark class="verify">` markers. The hubs, menu counts and Resources featured card include drafts, tagged "Draft". The 3 held industry pages (real estate, legal, finance and mortgage) render from their markdown the same way. Static assets are copied from `site/`.
