@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 427" width="760" height="427" role="img" aria-labelledby="t t-d">
+  <title id="t">Before you install: 4 readiness checks</title>
+  <desc id="t-d">Complete these first — they take calendar time and involve other departments.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="426" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 3 PRE-INSTALL</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Before you install: 4 readiness checks</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Complete these first — they take calendar time and involve other departments.</text>
+  <rect x="32" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="128" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="64.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">01</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="173">Consent fields on record</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="195">Add Status, Date/Time, Source and Wording</tspan><tspan x="46" y="214">Version to Lead and Contact.</tspan></text>
+  <rect x="388" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="128" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="420.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">02</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="173">Audit existing contacts</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="195">Report contacts with mobile + consent</tspan><tspan x="402" y="214">status. Mark unproven records untextable.</tspan></text>
+  <rect x="32" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="260" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="64.0" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">03</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="305">Gather brand &amp; campaign info</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="327">Legal name, tax ID, address, website, use</tspan><tspan x="46" y="346">case, opt-in flow, sample texts.</tspan></text>
+  <rect x="388" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="260" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="420.0" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">04</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="305">Start carrier registration</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="327">Begin early — carrier approval timing is</tspan><tspan x="402" y="346">outside your control.</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="388">Optional and unchecked by default: record consent per channel and per purpose where possible.</tspan></text>
+</svg>

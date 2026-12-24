@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 359" width="760" height="359" role="img" aria-labelledby="t t-d">
+  <title id="t">Four steps to build a calling list</title>
+  <desc id="t-d">Start with clean data and a Salesforce source you can explain in one sentence.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="358" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · LIST DESIGN</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Four steps to build a calling list</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Start with clean data and a Salesforce source you can explain in one sentence.</text>
+  <rect x="32" y="118" width="157" height="158" rx="12" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.5"/>
+  <rect x="44" y="130" width="68" height="24" rx="12" fill="#ffffff"/>
+  <text x="78.0" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">SOURCE</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="44" y="175">Pick CRM source</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="44" y="197">List view (rep),</tspan><tspan x="44" y="216">Report (manager)</tspan><tspan x="44" y="235">or Campaign</tspan><tspan x="44" y="254">(push).</tspan></text>
+  <line x1="191" y1="197.0" x2="207" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="211" y="118" width="157" height="158" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="223" y="130" width="77" height="24" rx="12" fill="#ffffff"/>
+  <text x="261.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">QUALIFY</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="223" y="175">Filter by fields</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="223" y="197">Status, last</tspan><tspan x="223" y="216">activity, owner,</tspan><tspan x="223" y="235">region and</tspan><tspan x="223" y="254">consent.</tspan></text>
+  <line x1="370" y1="197.0" x2="386" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="390" y="118" width="157" height="158" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="402" y="130" width="50" height="24" rx="12" fill="#ffffff"/>
+  <text x="427.0" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">SIZE</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="175">Right-size daily</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="197">Finishable in one</tspan><tspan x="402" y="216">block — beats a</tspan><tspan x="402" y="235">2,000-record pile.</tspan></text>
+  <line x1="549" y1="197.0" x2="565" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="569" y="118" width="157" height="158" rx="12" fill="#0c2f3e" stroke="#0c2f3e" stroke-width="1.5"/>
+  <rect x="581" y="130" width="50" height="24" rx="12" fill="#8ed8f8"/>
+  <text x="606.0" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#06222f" text-anchor="middle">RANK</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="581" y="175">Set clear order</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#c5d4d8" text-anchor="start"><tspan x="581" y="197">Newest inbound</tspan><tspan x="581" y="216">first, highest</tspan><tspan x="581" y="235">score, or oldest</tspan><tspan x="581" y="254">untouched.</tspan></text>
+  <rect x="32" y="294" width="696" height="39" rx="10" fill="#e7f3f7"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="48" y="317">Verify phone numbers first so reps stop wasting dials on wrong numbers.</tspan></text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 511" width="760" height="511" role="img" aria-labelledby="t t-d">
+  <title id="t">10-step leaver offboarding checklist</title>
+  <desc id="t-d">Run the same steps with HR and IT every time a rep leaves or changes roles.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="510" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">WHITEPAPER · OFFBOARDING</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">10-step leaver offboarding checklist</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Run the same steps with HR and IT every time a rep leaves or changes roles.</text>
+  <rect x="32" y="114" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="126" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="144" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">1</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="143">List numbers, lines and apps used</tspan><tspan x="80" y="162">(Manager)</tspan></text>
+  <rect x="32" y="182" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="194" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="212" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">2</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="211">Reassign open Leads, Contacts, Opps &amp;</tspan><tspan x="80" y="230">Cases (Mgr/Admin)</tspan></text>
+  <rect x="32" y="250" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="262" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="280" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">3</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="279">Reassign or release business number</tspan><tspan x="80" y="298">(Admin)</tspan></text>
+  <rect x="32" y="318" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="330" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="348" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">4</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="347">Move open threads &amp; scheduled</tspan><tspan x="80" y="366">messages (Admin)</tspan></text>
+  <rect x="32" y="386" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="398" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="416" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">5</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="415">Remove access; keep record history</tspan><tspan x="80" y="434">(Admin)</tspan></text>
+  <rect x="387" y="114" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="399" y="126" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="412" y="144" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">6</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="435" y="143">Confirm history remains after</tspan><tspan x="435" y="162">deactivation (Admin)</tspan></text>
+  <rect x="387" y="182" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="399" y="194" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="412" y="212" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">7</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="435" y="211">Confirm no threads held outside</tspan><tspan x="435" y="230">systems (Manager)</tspan></text>
+  <rect x="387" y="250" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="399" y="262" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="412" y="280" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">8</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="435" y="279">Document any personal-phone history</tspan><tspan x="435" y="298">(Mgr/Counsel)</tspan></text>
+  <rect x="387" y="318" width="341" height="58" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="399" y="330" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="412" y="348" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">9</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="435" y="347">Tell key customers their new contact</tspan><tspan x="435" y="366">(Manager)</tspan></text>
+  <rect x="387" y="386" width="341" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="399" y="398" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="412" y="416" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">10</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="435" y="415">Log date and completed steps (Admin)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="472">Test this checklist on a test user before you need it for a real departure.</tspan></text>
+</svg>

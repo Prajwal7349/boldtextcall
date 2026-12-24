@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 615" width="760" height="615" role="img" aria-labelledby="t t-d">
+  <title id="t">RCS, SMS and MMS compared</title>
+  <desc id="t-d">Features vary by phone, carrier and messaging platform.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="614" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · CHANNEL COMPARISON</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">RCS, SMS and MMS compared</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Features vary by phone, carrier and messaging platform.</text>
+  <rect x="32" y="114" width="696" height="46" rx="10" fill="#0c2f3e"/>
+  <rect x="32" y="150" width="696" height="10" fill="#0c2f3e"/>
+  <text x="44" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Feature</text>
+  <text x="180" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">SMS</text>
+  <text x="346" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">MMS</text>
+  <text x="520" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#8ed8f8">RCS</text>
+  <rect x="32" y="160" width="696" height="66" fill="#ffffff"/>
+  <rect x="508" y="160" width="220" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="160" x2="728" y2="160" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="187">Content</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="187">Plain text</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="187">Text + media/short</tspan><tspan x="346" y="206">video</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="187">Text, media, buttons,</tspan><tspan x="520" y="206">carousels</tspan></text>
+  <rect x="32" y="226" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="226" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="226" x2="728" y2="226" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="253">Sender ID</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="253">Phone number</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="253">Phone number</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="253">Verified name &amp; logo*</tspan></text>
+  <rect x="32" y="274" width="696" height="66" fill="#ffffff"/>
+  <rect x="508" y="274" width="220" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="274" x2="728" y2="274" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="301">Network</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="301">Carrier text</tspan><tspan x="180" y="320">channel</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="301">Carrier text channel</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="301">Wi-Fi or mobile data</tspan></text>
+  <rect x="32" y="340" width="696" height="66" fill="#f8fbfc"/>
+  <rect x="508" y="340" width="220" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="340" x2="728" y2="340" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="367">Reach</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="367">Nearly every phone</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="367">Nearly every phone</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="367">Supported phones &amp;</tspan><tspan x="520" y="386">carriers</tspan></text>
+  <rect x="32" y="406" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="406" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="406" x2="728" y2="406" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="433">Read receipts</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="433">Generally no</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="433">Generally no</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="433">Yes, where supported</tspan></text>
+  <rect x="32" y="454" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="454" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="454" x2="728" y2="454" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="481">Fallback</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="481">None needed</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="481">SMS in some cases</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="481">SMS or MMS fallback</tspan></text>
+  <rect x="32" y="502" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="502" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="502" x2="728" y2="502" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="529">Registration</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="180" y="529">10DLC or toll-free</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="346" y="529">Same as SMS</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="529">Separate RCS agent</tspan></text>
+  <rect x="32" y="114" width="696" height="436" rx="10" fill="none" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="576">*When approved. Write your SMS fallback first — it is the version everyone can receive.</tspan></text>
+</svg>

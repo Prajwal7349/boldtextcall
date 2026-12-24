@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 645" width="760" height="645" role="img" aria-labelledby="t t-d">
+  <title id="t">Which channel first? Decision table</title>
+  <desc id="t-d">Start here — then let your own reply data decide what works best.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="644" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · CHANNEL CHOICE</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Which channel first? Decision table</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Start here — then let your own reply data decide what works best.</text>
+  <rect x="32" y="114" width="696" height="46" rx="10" fill="#0c2f3e"/>
+  <rect x="32" y="150" width="696" height="10" fill="#0c2f3e"/>
+  <text x="44" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Message scenario</text>
+  <text x="238" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#8ed8f8">Best first</text>
+  <text x="356" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Why</text>
+  <text x="568" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Pair with</text>
+  <rect x="32" y="160" width="696" height="48" fill="#ffffff"/>
+  <rect x="226" y="160" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="160" x2="728" y2="160" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="187">Appointment reminder</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="187">SMS</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="187">Short, timely, one reply</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="187">Email with details</tspan></text>
+  <rect x="32" y="208" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="226" y="208" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="208" x2="728" y2="208" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="235">Quote or contract</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="235">Email</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="235">Attachment &amp; record</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="235">SMS sent alert</tspan></text>
+  <rect x="32" y="256" width="696" height="48" fill="#ffffff"/>
+  <rect x="226" y="256" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="256" x2="728" y2="256" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="283">New lead reply</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="283">SMS → call</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="283">Fast and personal</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="283">Email detail</tspan></text>
+  <rect x="32" y="304" width="696" height="66" fill="#f8fbfc"/>
+  <rect x="226" y="304" width="118" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="304" x2="728" y2="304" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="331">Newsletter / long</tspan><tspan x="44" y="350">update</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="331">Email</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="331">Length and links</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="331">None</tspan></text>
+  <rect x="32" y="370" width="696" height="66" fill="#ffffff"/>
+  <rect x="226" y="370" width="118" height="66" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="370" x2="728" y2="370" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="397">Delivery / status</tspan><tspan x="44" y="416">update</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="397">SMS</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="397">Short and urgent</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="397">Email receipt</tspan></text>
+  <rect x="32" y="436" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="226" y="436" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="436" x2="728" y2="436" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="463">Abroad on WhatsApp</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="463">WhatsApp</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="463">Where they already are</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="463">SMS fallback*</tspan></text>
+  <rect x="32" y="484" width="696" height="48" fill="#ffffff"/>
+  <rect x="226" y="484" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="484" x2="728" y2="484" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="511">Complaint / sensitive</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="511">Call</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="511">Tone and nuance</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="511">Email summary</tspan></text>
+  <rect x="32" y="532" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="226" y="532" width="118" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="532" x2="728" y2="532" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="559">Missed call</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="238" y="559">SMS</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="356" y="559">Reply when free</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="568" y="559">Call back</tspan></text>
+  <rect x="32" y="114" width="696" height="466" rx="10" fill="none" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="606">*If allowed. Honor opt-outs separately on each channel and write them to the record.</tspan></text>
+</svg>

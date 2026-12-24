@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 427" width="760" height="427" role="img" aria-labelledby="t t-d">
+  <title id="t">Four habits that make a template work</title>
+  <desc id="t-d">Leave room for the rep to add one personal line so messages stay human.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="426" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · MESSAGE ANATOMY</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Four habits that make a template work</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Leave room for the rep to add one personal line so messages stay human.</text>
+  <rect x="32" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="128" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="64.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">01</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="173">Say who you are</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="195">Open with your name and company. Unknown</tspan><tspan x="46" y="214">numbers get ignored or reported.</tspan></text>
+  <rect x="388" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="128" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="420.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">02</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="173">One ask per message</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="195">Confirm a time, OR answer a question, OR</tspan><tspan x="402" y="214">open a link — not all three.</tspan></text>
+  <rect x="32" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="260" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="64.0" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">03</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="305">Sound like a person</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="327">First name, plain words, short sentences.</tspan><tspan x="46" y="346">Skip all-caps and exclamation marks.</tspan></text>
+  <rect x="388" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="260" width="36" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="420.0" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">04</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="305">Give a way out</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="327">State how to stop messages (e.g., STOP),</tspan><tspan x="402" y="346">at least in the first text.</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="388">Consistent structure saves time without making every reply sound robotic.</tspan></text>
+</svg>

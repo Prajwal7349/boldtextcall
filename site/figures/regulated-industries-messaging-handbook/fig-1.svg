@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 484" width="760" height="484" role="img" aria-labelledby="t t-d">
+  <title id="t">Four shared rules for regulated teams</title>
+  <desc id="t-d">These apply across healthcare, legal, finance, mortgage and insurance — before industry rules.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="483" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 2 CORE RULES</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Four shared rules for regulated teams</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">These apply across healthcare, legal, finance, mortgage and insurance — before industry rules.</text>
+  <rect x="32" y="114" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="128" width="70" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="81.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">RULE 1</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="173">Consent</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="195">Specific, optional and unchecked by</tspan><tspan x="46" y="214">default. Record date, time, method,</tspan><tspan x="46" y="233">wording, version and number.</tspan></text>
+  <rect x="388" y="114" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="128" width="70" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="437.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">RULE 2</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="173">Records</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="195">Log every message and call (content,</tspan><tspan x="402" y="214">direction, time, sender, status) plus</tspan><tspan x="402" y="233">consent &amp; opt-out history.</tspan></text>
+  <rect x="32" y="265" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="279" width="70" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="81.0" y="296" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">RULE 3</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="324">Opt-out</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="346">Honor STOP and free-text opt-outs across</tspan><tspan x="46" y="365">every send path — one-to-one, Flow, bulk</tspan><tspan x="46" y="384">and drip.</tspan></text>
+  <rect x="388" y="265" width="340" height="135" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="279" width="70" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="437.0" y="296" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">RULE 4</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="324">Minimum necessary</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="346">Keep ordinary messages ordinary. Move</tspan><tspan x="402" y="365">sensitive details to a secure portal or</tspan><tspan x="402" y="384">phone call.</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="426">Not legal advice. Industry-specific obligations (e.g., HIPAA, confidentiality, financial</tspan><tspan x="32" y="445">rules) sit on top of these four.</tspan></text>
+</svg>

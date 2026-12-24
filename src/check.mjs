@@ -57,7 +57,7 @@ for (const f of files) {
     if (!tf) { bad(u, 'broken link ' + href); continue; }
     if (frag && tf.endsWith('.html') && !ids[urlOf(tf)]?.has(frag)) bad(u, 'missing anchor ' + href);
   }
-  for (const m of h.matchAll(/(?:href|src)="(\/(?!api\/)[^"#?]+\.(?:css|js|png|webp|avif|jpg|woff2|webmanifest|mp4))/g)) if (!fileOf(m[1])) bad(u, 'missing asset ' + m[1]);
+  for (const m of h.matchAll(/(?:href|src)="(\/(?!api\/)[^"#?]+\.(?:css|js|png|webp|avif|jpg|svg|woff2|webmanifest|mp4|pdf))/g)) { const f = fileOf(m[1]); if (!f) bad(u, 'missing asset ' + m[1]); else if (m[1].endsWith('.pdf') && fs.readFileSync(f).subarray(0, 5).toString() !== '%PDF-') bad(u, 'not a PDF ' + m[1]); }
   const dupe = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).filter((x, i, a) => a.indexOf(x) !== i); if (dupe.length) bad(u, 'duplicate ids ' + dupe.join(','));
 }
 // sitemap

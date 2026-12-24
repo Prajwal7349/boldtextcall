@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 513" width="760" height="513" role="img" aria-labelledby="t t-d">
+  <title id="t">Pick the first touch by lead action</title>
+  <desc id="t-d">Three rules: consent decides channel · follow lead&#x27;s channel · calls for complexity.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="512" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 2 FIRST TOUCH</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Pick the first touch by lead action</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Three rules: consent decides channel · follow lead&#x27;s channel · calls for complexity.</text>
+  <rect x="32" y="114" width="696" height="46" rx="10" fill="#0c2f3e"/>
+  <rect x="32" y="150" width="696" height="10" fill="#0c2f3e"/>
+  <text x="44" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">What the lead did</text>
+  <text x="296" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#8ed8f8">First touch</text>
+  <text x="530" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Follow with</text>
+  <rect x="32" y="160" width="696" height="48" fill="#ffffff"/>
+  <rect x="284" y="160" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="160" x2="728" y2="160" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="187">Filled &quot;talk to us&quot; form</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="187">Call (+ text if no answer)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="187">Email with detail</tspan></text>
+  <rect x="32" y="208" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="284" y="208" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="208" x2="728" y2="208" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="235">Requested a quote</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="235">Text to confirm → email</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="235">Call to walk through</tspan></text>
+  <rect x="32" y="256" width="696" height="48" fill="#ffffff"/>
+  <rect x="284" y="256" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="256" x2="728" y2="256" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="283">Downloaded content</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="283">Email (they used email)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="283">Text only if consented</tspan></text>
+  <rect x="32" y="304" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="284" y="304" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="304" x2="728" y2="304" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="331">Called and missed</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="331">Text back, then call</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="331">Log thread on record</tspan></text>
+  <rect x="32" y="352" width="696" height="48" fill="#ffffff"/>
+  <rect x="284" y="352" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="352" x2="728" y2="352" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="379">Customer referral</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="379">Call directly</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="379">Short text recap</tspan></text>
+  <rect x="32" y="400" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="284" y="400" width="234" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="400" x2="728" y2="400" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="427">Event attendee</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="296" y="427">Email within a day</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="530" y="427">Text if opted in + call</tspan></text>
+  <rect x="32" y="114" width="696" height="334" rx="10" fill="none" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="474">Always check the Lead record for texting consent before sending the first text.</tspan></text>
+</svg>

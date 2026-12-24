@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 559" width="760" height="559" role="img" aria-labelledby="t t-d">
+  <title id="t">12-month cost lines to compare equally</title>
+  <desc id="t-d">Fill every row for all three routes using your own volumes and rates.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="558" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">WHITEPAPER · COST MODEL</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">12-month cost lines to compare equally</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Fill every row for all three routes using your own volumes and rates.</text>
+  <rect x="32" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="128" width="88" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="90.0" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">LICENSES</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="173">User licenses &amp; platform</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="195">Users × price × 12 (or API provider</tspan><tspan x="46" y="214">fees). Salesforce licenses are separate.</tspan></text>
+  <rect x="388" y="114" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="128" width="79" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="441.5" y="145" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">NUMBERS</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="173">Business phone numbers</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="195">Count × yearly price plus one-time</tspan><tspan x="402" y="214">carrier registration.</tspan></text>
+  <rect x="32" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="260" width="61" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="76.5" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">USAGE</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="305">Message &amp; add-on usage</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="327">Messages × price, plus drip, link</tspan><tspan x="46" y="346">tracking, AI or custom build work.</tspan></text>
+  <rect x="388" y="246" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="402" y="260" width="61" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="432.5" y="277" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">SETUP</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="305">One-time setup &amp; services</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="327">Developer hours, admin hours, or partner</tspan><tspan x="402" y="346">fees — in writing.</tspan></text>
+  <rect x="32" y="378" width="340" height="116" rx="12" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="46" y="392" width="70" height="24" rx="12" fill="#e7f3f7"/>
+  <text x="81.0" y="409" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">UPKEEP</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#103746" text-anchor="start"><tspan x="46" y="437">Ongoing admin &amp; upkeep</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="46" y="459">Year two matters: maintenance does not</tspan><tspan x="46" y="478">stop at launch.</tspan></text>
+  <rect x="388" y="378" width="340" height="116" rx="12" fill="#0c2f3e" stroke="#0c2f3e"/>
+  <rect x="402" y="392" width="70" height="24" rx="12" fill="#8ed8f8"/>
+  <text x="437.0" y="409" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#06222f" text-anchor="middle">TOTALS</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="402" y="437">Year 1 &amp; Year 2 totals</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#c5d4d8" text-anchor="start"><tspan x="402" y="459">Compare both years side by side before</tspan><tspan x="402" y="478">choosing a route.</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="520">Mark a row &quot;included&quot; only if you have seen it in writing.</tspan></text>
+</svg>

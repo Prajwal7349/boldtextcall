@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" width="760" height="378" role="img" aria-labelledby="t t-d">
+  <title id="t">Two-reminder baseline timeline</title>
+  <desc id="t-d">Adapt timing to the appointment type; send in the recipient&#x27;s local time zone.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="377" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">GUIDE · REMINDER TIMING</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Two-reminder baseline timeline</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Adapt timing to the appointment type; send in the recipient&#x27;s local time zone.</text>
+  <rect x="32" y="118" width="157" height="158" rx="12" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.5"/>
+  <rect x="44" y="130" width="77" height="24" rx="12" fill="#ffffff"/>
+  <text x="82.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">BOOKING</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="44" y="175">Confirmation</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="44" y="197">Right after</tspan><tspan x="44" y="216">booking. Confirm</tspan><tspan x="44" y="235">details + how to</tspan><tspan x="44" y="254">change.</tspan></text>
+  <line x1="191" y1="197.0" x2="207" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="211" y="118" width="157" height="158" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="223" y="130" width="86" height="24" rx="12" fill="#ffffff"/>
+  <text x="266.0" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">3–7 DAYS</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="223" y="175">First reminder</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="223" y="197">Time to</tspan><tspan x="223" y="216">reschedule, plan</tspan><tspan x="223" y="235">travel or gather</tspan><tspan x="223" y="254">items.</tspan></text>
+  <line x1="370" y1="197.0" x2="386" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="390" y="118" width="157" height="158" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="402" y="130" width="77" height="24" rx="12" fill="#ffffff"/>
+  <text x="440.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">~24 HRS</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="175">Second reminder</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="197">Final</tspan><tspan x="402" y="216">confirmation, time</tspan><tspan x="402" y="235">and location.</tspan></text>
+  <line x1="549" y1="197.0" x2="565" y2="197.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="569" y="118" width="157" height="158" rx="12" fill="#0c2f3e" stroke="#0c2f3e" stroke-width="1.5"/>
+  <rect x="581" y="130" width="86" height="24" rx="12" fill="#8ed8f8"/>
+  <text x="624.0" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#06222f" text-anchor="middle">OPTIONAL</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="581" y="175">Same-day nudge</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#c5d4d8" text-anchor="start"><tspan x="581" y="197">A few hours</tspan><tspan x="581" y="216">before, for high</tspan><tspan x="581" y="235">no-show types.</tspan></text>
+  <rect x="32" y="294" width="696" height="58" rx="10" fill="#e7f3f7"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="48" y="317">Timing guidance varies by vendor and is not a rule. Test your own timing and keep sends inside</tspan><tspan x="48" y="336">reasonable local hours.</tspan></text>
+</svg>

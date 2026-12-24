@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="t t-d">
+  <title id="t">Five WhatsApp recruiting requirements</title>
+  <desc id="t-d">For international students in regions where WhatsApp is commonly used.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="479" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 5 WHATSAPP</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Five WhatsApp recruiting requirements</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">For international students in regions where WhatsApp is commonly used.</text>
+  <rect x="32" y="114" width="696" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="126" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="144" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">1</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="143">Approved WhatsApp Business account (Meta review)</tspan></text>
+  <rect x="32" y="172" width="696" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="184" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="202" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">2</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="201">Explicit student opt-in for WhatsApp messages</tspan></text>
+  <rect x="32" y="230" width="696" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="242" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="260" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">3</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="259">Meta-approved templates outside open reply window</tspan></text>
+  <rect x="32" y="288" width="696" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="300" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="318" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">4</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="317">Business phone number set up under Meta rules</tspan></text>
+  <rect x="32" y="346" width="696" height="48" rx="10" fill="#f8fbfc" stroke="#d7e3ea"/>
+  <rect x="44" y="358" width="26" height="26" rx="7" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.2"/>
+  <text x="57" y="376" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">5</text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="80" y="375">Licenses &amp; setup (BTC: $15/user/mo + $2,500 one-time)</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="422">Not legal advice. Meta&#x27;s own pricing &amp; policies govern template charges and change over time —</tspan><tspan x="32" y="441">check live docs.</tspan></text>
+</svg>

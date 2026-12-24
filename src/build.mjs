@@ -47,8 +47,9 @@ const META = {};
   for (const l of rows) { const [u, parent, status, title, desc, h1] = parse(l); META[u.replace(SITE, '') || '/'] = { title, desc, h1, parent, status }; }
 }
 // ---------- V2 CONTENT (BTC-9): content-v2/*.md, keyed by their ia-v2.csv URL ----------
-// A file is published only when it has no `status:` line and no visible [VERIFY] (HTML comments are dropped).
+// A file is published only when its `status:` is absent or `published` and it has no visible [VERIFY] (HTML comments are dropped).
 // Anything else gets a placeholder page: noindex, left out of the sitemap, built from the CSV only.
+const PDF = !DRAFTS && !process.env.NOPDF; // production builds print one PDF per published resource (src/pdf.mjs)
 const V2_DIR = path.join(ROOT, 'content-v2');
 const V2 = {}; // url -> { data, body, file, ready, why }
 for (const dir of ['pages', 'whitepapers', 'guides', 'ebooks']) {
@@ -57,7 +58,7 @@ for (const dir of ['pages', 'whitepapers', 'guides', 'ebooks']) {
     const src = fs.readFileSync(path.join(dp, f), 'utf8'), { data, body } = frontMatter(src);
     const url = String(data.url || '').replace(SITE, '') || null; if (!url || !META[url]) { console.warn(`content-v2/${dir}/${f}: url "${data.url}" not in ia-v2.csv, skipped`); continue; }
     const visible = body.replace(/<!--[\s\S]*?-->/g, ''), verify = (visible.match(/\[(?:CLIENT )?VERIFY/gi) || []).length;
-    const why = data.status ? `status: ${data.status}` : verify ? `${verify} [VERIFY] note(s)` : '';
+    const st = String(data.status || '').trim().replace(/^"|"$/g, ''), why = st && !/^published$/i.test(st) ? `status: ${st}` : verify ? `${verify} [VERIFY] note(s)` : '';
     // In DRAFTS mode a draft renders in full (banner, noindex, not in the sitemap); in production it gets a placeholder.
     V2[url] = { data, body, file: `content-v2/${dir}/${f}`, ready: !why || DRAFTS, draft: !!why, why };
   }
@@ -249,7 +250,7 @@ const TYPE = { whitepapers: ['Whitepaper', 'Whitepapers'], guides: ['Guide', 'Gu
 const cover = url => { const n = url.split('/').pop(); return fs.existsSync(path.join(OG_DIR, 'v2', n + '.png')) ? `/og/v2/${n}.png` : null; };
 const BLOG_TOPIC = s => /10dlc|personal-phones|pricing|implementation/.test(s) ? 'Setup and compliance' : /cti|dialer|voice/.test(s) ? 'Calling' : 'Messaging';
 const blogCard = s => CARDS[s] ? `<li data-format="blog"><a href="/blog/${s}"><img src="/blog/images/${s}-0-card.webp" width="800" height="420" alt="" loading="lazy" decoding="async"><div><p class="fmt">Blog · ${BLOG_TOPIC(s)}</p><h3>${CARDS[s].h}</h3><p>${CARDS[s].p}</p></div></a></li>` : '';
-const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}">${V2[u] && V2[u].draft ? '<span class="draft-tag">Draft</span>' : ''}<img src="${cover(u) || '/og/v2/resources.png'}" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a></li>`; };
+const docCard = u => { const t = u.split('/')[2]; return `<li data-format="${t}"><a href="${u}">${V2[u] && V2[u].draft ? '<span class="draft-tag">Draft</span>' : ''}<img src="${cover(u) || '/og/v2/resources.png'}" width="1200" height="630" alt="" loading="lazy" decoding="async"><div><p class="fmt">${TYPE[t][0]} · Open page</p><h3>${esc(META[u].h1)}</h3><p>${esc(META[u].desc)}</p></div></a>${PDF && V2[u] && V2[u].ready && !V2[u].draft ? `<a class="card-pdf" href="${u}.pdf" download>Download PDF<span class="sr-only">: ${esc(META[u].h1)}</span></a>` : ''}</li>`; };
 
 const footer = () => `<footer class="site-footer"><div class="wrap">
 <div class="cols">
@@ -797,19 +798,59 @@ ${endCta(b.end ? b.end.h : 'See it running in your Salesforce org', b.end ? (b.e
   publish(e, { url, file: url.slice(1) + '.html', title: m.title, desc: m.desc, body, lastmod: updated, nodes: [ORG, pageLd(url, kind === 'hub' ? 'CollectionPage' : 'WebPage'), crumbs(crumbList(url)), ...faqLdNode(faq)] });
   V2_LOG.push([url, e.draft ? 'DRAFT preview (noindex, not in sitemap)' : 'published', e.file]);
 }
+// Counsel-review documents carry a visible "not legal advice" note near the top (god, BTC-resources).
+const COUNSEL = new Set(['texting-compliance-salesforce', 'conversation-data-governance-salesforce', 'regulated-industries-messaging-handbook', 'student-recruiting-by-text-and-whatsapp']);
+// Phyllis's figures: content-v2/figures/<slug>/FIGURES.md, one block per image:
+//   ## <file name>   then lines   after: <H2 text>   alt: <text>   caption: <text>
+// (a table | file | after | alt | caption | also works). Each goes in right after the named H2, copied to /figures/<slug>/.
+const FIG_DIR = path.join(V2_DIR, 'figures'), FIG_LOG = [];
+function imgSize(f) {
+  const b = fs.readFileSync(f);
+  if (/\.svg$/i.test(f)) { const t = b.toString('utf8', 0, 4000), w = t.match(/<svg[^>]*\swidth="([\d.]+)/), h = t.match(/<svg[^>]*\sheight="([\d.]+)/), vb = t.match(/viewBox="[\d.\s-]*?([\d.]+)[\s,]+([\d.]+)"/); return w && h ? [+w[1], +h[1]] : vb ? [+vb[1], +vb[2]] : null; }
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') { const k = b.toString('ascii', 12, 16); if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; if (k === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; } }
+  if (b[0] === 0xff && b[1] === 0xd8) for (let i = 2; i < b.length - 8;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1], len = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + len; }
+  return null;
+}
+function figureSpecs(slug) {
+  const d = path.join(FIG_DIR, slug), fm = path.join(d, 'FIGURES.md'); if (!fs.existsSync(fm)) return [];
+  const txt = fs.readFileSync(fm, 'utf8'), out = [];
+  for (const row of txt.split('\n').filter(l => /^\|/.test(l) && !/^\|\s*-/.test(l))) { const c = row.split('|').slice(1, -1).map(x => x.trim().replace(/^`|`$/g, '')); if (c.length >= 4 && /\.(svg|png|webp|jpe?g)$/i.test(c[0])) out.push({ file: c[0], after: c[1], alt: c[2], caption: c[3] }); }
+  for (const blk of txt.split(/^#{2,3}\s+/m).slice(1)) { const file = (blk.split('\n')[0].match(/[\w.-]+\.(?:svg|png|webp|jpe?g)/i) || [])[0]; if (!file || out.some(o => o.file === file)) continue;
+    const g = k => ((blk.match(new RegExp(`^[-*\\s]*\\**\\s*(?:${k})[^:\\n]*:\\**\\s*(.+)$`, 'im')) || [])[1] || '').trim().replace(/^[`"“]+|[`"”]+$/g, '').trim(); out.push({ file, after: g('insert after|place after|after|heading'), alt: g('alt'), caption: g('caption') }); }
+  return out.map(o => ({ ...o, path: path.join(d, o.file) }));
+}
+const normH = x => String(x).replace(/<a class="anchor"[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/^(?:Chapter\s+)?\d+[.:)]\s*/i, '').replace(/[“”"']/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+function placeFigures(url, html) {
+  const slug = url.split('/').pop();
+  for (const f of figureSpecs(slug)) {
+    const size = fs.existsSync(f.path) && imgSize(f.path);
+    if (!size || !f.alt || !f.after) { FIG_LOG.push([url, f.file, !size ? 'image missing or unreadable' : 'no alt or heading']); continue; }
+    const hit = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].find(m => normH(m[1]) === normH(f.after));
+    if (!hit) { FIG_LOG.push([url, f.file, `heading not found: ${f.after}`]); continue; }
+    fs.mkdirSync(path.join(OUT, 'figures', slug), { recursive: true }); fs.copyFileSync(f.path, path.join(OUT, 'figures', slug, f.file));
+    const fig = `\n<figure class="doc-fig"><img src="/figures/${slug}/${f.file}" width="${Math.round(size[0])}" height="${Math.round(size[1])}" alt="${esc(f.alt)}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${mdInline(f.caption)}</figcaption>` : ''}</figure>`;
+    const at = hit.index + hit[0].length; html = html.slice(0, at) + fig + html.slice(at);
+  }
+  return html;
+}
+// PDFs: one per published resource, printed by src/pdf.mjs after the build (production only; NOPDF=1 skips).
+const hasPdf = url => PDF && V2[url] && V2[url].ready && !V2[url].draft;
 // Long-form (whitepaper, guide, e-book): split hero with format pill and print button, sticky chapter TOC, related strip.
 function v2Doc(url) {
   const e = V2[url], m = META[url], t = url.split('/')[2];
   let { html, headings, faq } = mdRender(linkRoutes(e.body));
   const dek = (html.match(/^<p>([\s\S]*?)<\/p>/) || [])[1]; if (dek) html = html.replace(/^<p>[\s\S]*?<\/p>\n?/, '');
   html = html.replace('<!--FAQ-->', v2Faq(faq));
+  html = placeFigures(url, html);
+  if (COUNSEL.has(url.split('/').pop())) html = `<p class="legal-note" role="note"><b>General information, not legal advice.</b></p>\n` + html;
   const date = String(e.data.date || TODAY).slice(0, 10), updated = String(e.data.updated || date).slice(0, 10);
   const words = plainText(html).split(' ').length, mins = Math.max(1, Math.round(words / 220));
   const h2s = headings.filter(h => h.level === 2), n2 = i => String(i + 1).padStart(2, '0');
   const tocList = `<ol>${h2s.map((h, i) => `<li><a href="#${h.id}"><span class="num">${n2(i)}</span> ${esc(h.text.replace(/^Chapter \d+\.\s*/, ''))}</a></li>`).join('')}</ol>`;
   const toc = `<nav class="toc big" aria-label="Chapters"><details open><summary>Contents</summary>${tocList}</details><p class="back"><a href="/resources/${t}">All ${TYPE[t][1]}</a></p></nav>
 <nav class="toc small" aria-label="Chapters, compact list"><details><summary>Contents</summary>${tocList}</details></nav>`;
-  const meta = `<p class="doc-meta"><span>By ${esc(e.data.author || 'Bold Text & Call team')}</span><span>Updated <time datetime="${updated}">${longDate(updated)}</time></span><span>${mins} min read</span></p><p class="print-row"><button class="btn line print-btn" type="button" hidden>Print / Save PDF</button></p>`;
+  const meta = `<p class="doc-meta"><span>By ${esc(e.data.author || 'Bold Text & Call team')}</span><span>Updated <time datetime="${updated}">${longDate(updated)}</time></span><span>${mins} min read</span></p><p class="print-row"><button class="btn line print-btn" type="button" hidden>Print / Save PDF</button>${hasPdf(url) ? ` <a class="btn line" href="${url}.pdf" download>Download PDF</a>` : ''}</p>`;
   const others = readyDocs(t).filter(u => u !== url).slice(0, 2).map(docCard).join('');
   const blogs = (RELATED[{ whitepapers: 'legal', guides: 'messaging-ai', ebooks: 'sales-teams' }[t]] || []).slice(0, others ? 1 : 3).map(blogCard).join('');
   const body = `<div class="progress" aria-hidden="true"><span></span></div><article class="longform">${splitHero(url, dek, { eyebrow: `${TYPE[t][0]} · Open web page`, meta })}
@@ -863,6 +904,7 @@ for (const url of Object.keys(META).filter(u => META[u].status && /^new/.test(ME
   v2Page(url);
 }
 console.log(V2_LOG.map(x => x.join(' | ')).join('\n'));
+if (FIG_LOG.length) console.warn('FIGURES not placed:\n' + FIG_LOG.map(x => x.join(' | ')).join('\n'));
 
 // ---------- demo videos (BTC-2/BTC-9): media-out/*.mp4 + *.vtt -> site/media/ ----------
 if (fs.existsSync(MEDIA_SRC)) { fs.mkdirSync(path.join(OUT, 'media'), { recursive: true });
@@ -900,3 +942,7 @@ redirectPage('btchub.html', BTCHUB);
 // Thank-you page: Web-to-Lead retURL. noindex, not in the sitemap or menus. Salesforce sends people here even if a lead is rejected, so it does not say "confirmed".
 page({ url: '/thank-you', file: 'thank-you.html', title: 'Thank you | Bold Text & Call', desc: 'Thanks for contacting Bold Text & Call.', noindex: true, body: `<section class="hero page-hero" aria-labelledby="ty-h1"><div class="wrap"><p class="kicker">Thank you</p><h1 id="ty-h1" class="h2">Thanks for getting in touch.</h1><p class="lead">Your details have been sent to the Bold Text &amp; Call team. We will be in touch by email. If you do not hear from us, write to <a href="mailto:sales@boldercrm.com">sales@boldercrm.com</a>.</p><div class="row"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/blog">Read the blog</a></div></div></section>` });
 console.log(`built ${PAGES.length + 2} pages + 1 redirect page (css ${css.length} B, js ${js.length} B, v=${ver})`);
+// PDFs from the print stylesheet with headless Chrome (puppeteer in qa/tools). Needs Chrome to launch, so run the build outside the sandbox.
+if (PDF) { const list = Object.keys(V2).filter(u => u.startsWith('/resources/') && u.split('/').length === 4 && V2[u].ready && !V2[u].draft);
+  const r = (await import('node:child_process')).spawnSync(process.execPath, [path.join(ROOT, 'src', 'pdf.mjs'), OUT, ...list], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('PDF step failed: linked PDFs are missing. Re-run outside the sandbox, or NOPDF=1 to build without them.'); process.exitCode = 1; } }

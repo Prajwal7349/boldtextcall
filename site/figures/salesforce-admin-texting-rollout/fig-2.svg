@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 609" width="760" height="609" role="img" aria-labelledby="t t-d">
+  <title id="t">Who does what in a rollout</title>
+  <desc id="t-d">Agree responsibilities in your written agreement before kickoff.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="608" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 10 OWNERSHIP</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Who does what in a rollout</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Agree responsibilities in your written agreement before kickoff.</text>
+  <rect x="32" y="114" width="696" height="46" rx="10" fill="#0c2f3e"/>
+  <rect x="32" y="150" width="696" height="10" fill="#0c2f3e"/>
+  <text x="44" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Rollout task</text>
+  <text x="300" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Your team</text>
+  <text x="520" y="143" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#8ed8f8">Bold Text &amp; Call</text>
+  <rect x="32" y="160" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="160" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="160" x2="728" y2="160" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="187">Use cases &amp; owners</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="187">You decide</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="187">Help scope</tspan></text>
+  <rect x="32" y="208" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="208" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="208" x2="728" y2="208" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="235">Consent wording &amp; policy</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="235">You, with counsel</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="235">No legal advice</tspan></text>
+  <rect x="32" y="256" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="256" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="256" x2="728" y2="256" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="283">Gather registration details</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="283">You provide</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="283">We guide it</tspan></text>
+  <rect x="32" y="304" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="304" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="304" x2="728" y2="304" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="331">Submit &amp; track 10DLC</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="331">You, with us</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="331">Guide (carriers approve)</tspan></text>
+  <rect x="32" y="352" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="352" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="352" x2="728" y2="352" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="379">Install &amp; permissions</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="379">Your admin</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="379">Install &amp; configure</tspan></text>
+  <rect x="32" y="400" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="400" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="400" x2="728" y2="400" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="427">Flows &amp; templates</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="427">Admin &amp; managers</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="427">Build what you agree</tspan></text>
+  <rect x="32" y="448" width="696" height="48" fill="#ffffff"/>
+  <rect x="508" y="448" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="448" x2="728" y2="448" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="475">Training &amp; support</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="475">Your managers</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="475">Per agreement</tspan></text>
+  <rect x="32" y="496" width="696" height="48" fill="#f8fbfc"/>
+  <rect x="508" y="496" width="220" height="48" fill="#e7f3f7" fill-opacity="0.72"/>
+  <line x1="32" y1="496" x2="728" y2="496" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#103746" text-anchor="start"><tspan x="44" y="523">Ongoing ownership</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="300" y="523">You own data</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="520" y="523">Post-launch support</tspan></text>
+  <rect x="32" y="114" width="696" height="430" rx="10" fill="none" stroke="#d7e3ea"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#5f7077" text-anchor="start"><tspan x="32" y="570">Not promised: fixed launch date, carrier approval, legal compliance, or specific outcomes.</tspan></text>
+</svg>

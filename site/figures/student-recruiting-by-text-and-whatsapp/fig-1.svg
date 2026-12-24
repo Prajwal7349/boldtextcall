@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" width="760" height="398" role="img" aria-labelledby="t t-d">
+  <title id="t">Inquiry to enrollment channel mix</title>
+  <desc id="t-d">Match the right channel to each stage — logged to the student record.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#0a5c80"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1l8 4-8 4z" fill="#18a0db"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="397" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+  <rect x="1" y="1" width="758" height="6" rx="3" fill="#0c2f3e"/>
+  <text x="32" y="38" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" letter-spacing="0.04em">E-BOOK · CH. 3 STUDENT JOURNEY</text>
+  <text x="32" y="68" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="22" font-weight="800" fill="#103746" letter-spacing="-0.015em">Inquiry to enrollment channel mix</text>
+  <text x="32" y="92" font-family="'DM Sans', system-ui, sans-serif" font-size="14.5" fill="#5f7077">Match the right channel to each stage — logged to the student record.</text>
+  <rect x="32" y="118" width="157" height="178" rx="12" fill="#e7f3f7" stroke="#0a5c80" stroke-width="1.5"/>
+  <rect x="44" y="130" width="41" height="24" rx="12" fill="#ffffff"/>
+  <text x="64.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">1–2</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="44" y="175">Inquiry &amp; info</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="44" y="197">Text first</tspan><tspan x="44" y="216">(consented) → call</tspan><tspan x="44" y="235">or email program</tspan><tspan x="44" y="254">details.</tspan></text>
+  <line x1="191" y1="207.0" x2="207" y2="207.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="211" y="118" width="157" height="178" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="223" y="130" width="41" height="24" rx="12" fill="#ffffff"/>
+  <text x="243.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">3–4</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="223" y="175">Counseling &amp; app</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="223" y="197">Text to schedule &amp;</tspan><tspan x="223" y="216">nudge; call to</tspan><tspan x="223" y="235">counsel; email</tspan><tspan x="223" y="254">details.</tspan></text>
+  <line x1="370" y1="207.0" x2="386" y2="207.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="390" y="118" width="157" height="178" rx="12" fill="#f8fbfc" stroke="#d7e3ea" stroke-width="1.5"/>
+  <rect x="402" y="130" width="41" height="24" rx="12" fill="#ffffff"/>
+  <text x="422.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#0a5c80" text-anchor="middle">5–6</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#103746" text-anchor="start"><tspan x="402" y="175">Complete &amp;</tspan><tspan x="402" y="195">decision</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#344b54" text-anchor="start"><tspan x="402" y="217">Email official</tspan><tspan x="402" y="236">notice; SMS</tspan><tspan x="402" y="255">confirms it is</tspan><tspan x="402" y="274">ready.</tspan></text>
+  <line x1="549" y1="207.0" x2="565" y2="207.0" stroke="#0a5c80" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="569" y="118" width="157" height="178" rx="12" fill="#0c2f3e" stroke="#0c2f3e" stroke-width="1.5"/>
+  <rect x="581" y="130" width="41" height="24" rx="12" fill="#8ed8f8"/>
+  <text x="601.5" y="147" font-family="'Spline Sans Mono', ui-monospace, monospace" font-size="14" font-weight="500" fill="#06222f" text-anchor="middle">7–8</text>
+  <text font-family="'Bricolage Grotesque', system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start"><tspan x="581" y="175">Yield &amp; enrolled</tspan></text>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#c5d4d8" text-anchor="start"><tspan x="581" y="197">Calls, texts,</tspan><tspan x="581" y="216">events and portal</tspan><tspan x="581" y="235">prep to arrive.</tspan></text>
+  <rect x="32" y="314" width="696" height="58" rx="10" fill="#e7f3f7"/>
+  <text font-family="'DM Sans', system-ui, sans-serif" font-size="14" font-weight="400" fill="#06222f" text-anchor="start"><tspan x="48" y="337">Ask one useful question per message (program, start term, or top question) and follow up with</tspan><tspan x="48" y="356">a person.</tspan></text>
+</svg>
