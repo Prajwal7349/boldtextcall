@@ -252,4 +252,14 @@
   // Trailing-slash forms land on the 404 page on GitHub Pages; send them to the clean URL.
   if (location.pathname.length > 1 && location.pathname.endsWith('/')) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 
+  // Home hero animation starts as soon as this script runs (muted, looping). Pause button for WCAG 2.2.2; reduced motion: stays paused.
+  const hv = $('.hero-video video'), hb = $('.hero-video .pp');
+  if (hv && hb) {
+    const sync = () => { const p = hv.paused; hb.textContent = p ? 'Play' : 'Pause'; hb.setAttribute('aria-label', p ? 'Play the animation' : 'Pause the animation'); };
+    hv.muted = true; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hv.play().catch(() => {});
+    hb.hidden = false; sync();
+    hb.addEventListener('click', () => { if (hv.paused) hv.play().catch(() => {}); else hv.pause(); });
+    hv.addEventListener('play', sync); hv.addEventListener('pause', sync);
+  }
+
 })();
