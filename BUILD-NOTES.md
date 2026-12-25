@@ -45,10 +45,10 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - **Not done:** the wireframe's compliance callout and example-conversation mockups on industry pages would need new copy. They appear only where the writers' markdown has them.
 - **Checks:** check.mjs passes; html-validate 0; axe 0 on all 56 pages and on preview builds of long-form drafts. Tested in a browser: keyboard dropdowns, drawer, tabs and hash links, industry pills, resource filter, and print-to-PDF.
 
-## Home hero motion (hero-motion)
-- Code-only and CSS-first: keyframes on transform and opacity in theme-v2.css (`hero-rise`, `hero-pop`, `hero-up`, `hero-chip-in`, `hero-float`, `hero-drift`), so the motion also runs without JavaScript. site.js adds only the desktop pointer parallax (`--px` / `--py` on `.hero-stage`).
-- All motion sits inside `@media (prefers-reduced-motion: no-preference)`; with reduced motion the hero is static. The headline stays real text: each word is wrapped in `span.hw > span` for the mask.
-- The poster stays the LCP: not animated, still preloaded with fetchpriority=high. Channel chips are aria-hidden decoration, hidden in print. Before and after numbers and screenshots are in qa/hero-motion/.
+## Home hero (live-site layout)
+- At the human's request the hero copies the live boldtextcall.com layout, keeping the v2 fonts and colours. Copy sits on the left (kicker, then "Text. Call. Close." on three lines, then How it works and Book a Demo). The animation sits on the right, bleeding to the edge (grid 29/71 from 900 px; stacked below that). The lead paragraph and the text below the video were removed, as on the live site.
+- The video (/product/hero-overview-v5.mp4, 2.4 MB, silent) is started by site.js as soon as it runs: muted, looping, preload="auto". It has a Pause/Play button (WCAG 2.2.2) and stays paused with reduced motion. There is no autoplay attribute because html-validate's no-autoplay rule rejects it. The poster webp is preloaded and is the LCP.
+- The headline lines slide in on load, as on the live site (transform and opacity, static with reduced motion). The earlier chip and parallax motion (9e0449b) is removed.
 
 ## Resources go live (BTC-resources)
 - Publishing rule: a resource is published when its `status:` is absent or `published` and it has no visible [VERIFY] / [CLIENT VERIFY]. Everything else still gets the placeholder, or the draft view in DRAFTS mode.

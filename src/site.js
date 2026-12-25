@@ -252,13 +252,14 @@
   // Trailing-slash forms land on the 404 page on GitHub Pages; send them to the clean URL.
   if (location.pathname.length > 1 && location.pathname.endsWith('/')) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
 
-  // Home hero depth: the poster and the channel chips drift a few px against the pointer (desktop, fine pointer, motion allowed).
-  const stage = $('.home-hero .hero-stage');
-  if (stage && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 1001px)').matches) {
-    const hero = stage.closest('.home-hero'); let raf = 0, tx = 0, ty = 0;
-    const paint = () => { raf = 0; stage.style.setProperty('--px', tx.toFixed(1) + 'px'); stage.style.setProperty('--py', ty.toFixed(1) + 'px'); };
-    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * -10; ty = ((e.clientY - r.top) / r.height - .5) * -8; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
-    hero.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(paint); });
+  // Home hero animation starts as soon as this script runs (muted, looping). Pause button for WCAG 2.2.2; reduced motion: stays paused.
+  const hv = $('.hero-video video'), hb = $('.hero-video .pp');
+  if (hv && hb) {
+    const sync = () => { const p = hv.paused; hb.textContent = p ? 'Play' : 'Pause'; hb.setAttribute('aria-label', p ? 'Play the animation' : 'Pause the animation'); };
+    hv.muted = true; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hv.play().catch(() => {});
+    hb.hidden = false; sync();
+    hb.addEventListener('click', () => { if (hv.paused) hv.play().catch(() => {}); else hv.pause(); });
+    hv.addEventListener('play', sync); hv.addEventListener('pause', sync);
   }
 
   // WEBCHAT-START (build.mjs removes this block unless WEBCHAT_KEY is set)
