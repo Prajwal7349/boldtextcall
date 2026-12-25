@@ -45,6 +45,11 @@ Built 2026-12-24 by Ryan-build (temp). Files only: nothing deployed, pushed or s
 - **Not done:** the wireframe's compliance callout and example-conversation mockups on industry pages would need new copy. They appear only where the writers' markdown has them.
 - **Checks:** check.mjs passes; html-validate 0; axe 0 on all 56 pages and on preview builds of long-form drafts. Tested in a browser: keyboard dropdowns, drawer, tabs and hash links, industry pills, resource filter, and print-to-PDF.
 
+## Home hero motion (hero-motion)
+- Code-only and CSS-first: keyframes on transform and opacity in theme-v2.css (`hero-rise`, `hero-pop`, `hero-up`, `hero-chip-in`, `hero-float`, `hero-drift`), so the motion also runs without JavaScript. site.js adds only the desktop pointer parallax (`--px` / `--py` on `.hero-stage`).
+- All motion sits inside `@media (prefers-reduced-motion: no-preference)`; with reduced motion the hero is static. The headline stays real text: each word is wrapped in `span.hw > span` for the mask.
+- The poster stays the LCP: not animated, still preloaded with fetchpriority=high. Channel chips are aria-hidden decoration, hidden in print. Before and after numbers and screenshots are in qa/hero-motion/.
+
 ## Resources go live (BTC-resources)
 - Publishing rule: a resource is published when its `status:` is absent or `published` and it has no visible [VERIFY] / [CLIENT VERIFY]. Everything else still gets the placeholder, or the draft view in DRAFTS mode.
 - Figures: `content-v2/figures/<slug>/FIGURES.md`, one `## \`file\`` block per image with `Insert after H2:`, `Alt text:` and `Caption:` lines (a table also works). Each image goes in right after the named H2 as `<figure class="doc-fig"><img width height alt loading=lazy><figcaption>`, and is copied to `/figures/<slug>/`. SVG figures are inlined so they use the page web fonts: ids get a per-figure prefix, and role="img" has a <title> from the alt text. Missing images, alt text or headings are listed under "FIGURES not placed" in the build output.
