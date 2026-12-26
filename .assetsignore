@@ -1,0 +1,7 @@
+# Repo files that must not be served as public assets (directory is the repo root).
+wrangler.jsonc
+.git
+.github
+.nojekyll
+CNAME
+README.md

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard (Workers Builds checks it).
+  "name": "boldtextcall",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    // The site files sit at the repo root.
+    "directory": ".",
+    // Unknown URLs get 404.html with status 404 instead of an empty body.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
