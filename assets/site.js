@@ -65,7 +65,13 @@
     const closeAll = keep => btns.forEach(b => { if (b !== keep) set(b, false); });
     const links = b => $$('a', b.nextElementSibling);
     btns.forEach(b => {
-      b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; if (wide.matches) closeAll(b); set(b, o); });
+      // Desktop with a mouse (pointerType, so touch taps never trigger it): hover opens, leaving closes after a short delay. A click on a menu that hover just
+      // opened keeps it open (no flicker); click, keyboard and touch work as before.
+      let t = 0, byHover = false;
+      const li = b.parentNode;
+      li.addEventListener('pointerenter', e => { if (!wide.matches || e.pointerType !== 'mouse') return; clearTimeout(t); if (b.getAttribute('aria-expanded') !== 'true') { closeAll(b); set(b, true); byHover = true; } });
+      li.addEventListener('pointerleave', e => { if (!wide.matches || e.pointerType !== 'mouse') return; clearTimeout(t); t = setTimeout(() => { if (!li.contains(d.activeElement) || byHover) { set(b, false); byHover = false; } }, 250); });
+      b.addEventListener('click', () => { clearTimeout(t); const o = byHover ? true : b.getAttribute('aria-expanded') !== 'true'; byHover = false; if (wide.matches) closeAll(b); set(b, o); });
       b.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); if (wide.matches) closeAll(b); set(b, true); const l = links(b); if (l[0]) l[0].focus(); } });
       b.parentNode.addEventListener('focusout', e => { if (wide.matches && !b.parentNode.contains(e.relatedTarget)) set(b, false); });
       b.nextElementSibling.addEventListener('keydown', e => {
